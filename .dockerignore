@@ -1,0 +1,14 @@
+.env
+.git
+.gitignore
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+*.extract_cache.json
+*.rerank_cache.json
+birdid/eval/
+birdid/tests/
+scripts/
+bird1.csv
+bird2.csv

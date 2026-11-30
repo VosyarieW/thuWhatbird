@@ -8,3 +8,7 @@ dist/
 build/
 .idea/
 .vscode/
+.pytest_cache/
+*.extract_cache.json
+*.rerank_cache.json
+.eval_cache.json

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THUWhatBird · 校园鸟类识别</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">🐦 THUWhatBird</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="identify">🔍 识别</button>
+      <button class="nav-item" data-view="guide">📖 图鉴</button>
+    </nav>
+    <button id="reset-btn" class="ghost-btn" title="开始新的识别">新会话</button>
+  </aside>
+
+  <div class="main">
+    <section id="results" class="results-panel" hidden>
+      <div class="results-title" id="results-title">推测结果</div>
+      <div id="results-cards" class="candidates"></div>
+    </section>
+
+    <div id="identify-view" class="view">
+      <main id="chat" class="chat">
+        <div class="msg bot">
+          <div class="bubble">
+            告诉我你看到的鸟是什么样子（颜色、大小、行为、地点、时间），我会给出推测和概率，并追问以缩小范围。<br />
+            <span class="hint">示例：我看到一只黑白相间的鸟，在树上叫</span>
+          </div>
+        </div>
+      </main>
+      <footer class="input-area">
+        <form id="form" class="input-row">
+          <input id="input" type="text" placeholder="描述你看到的鸟…" autocomplete="off" />
+          <button id="send-btn" type="submit">发送</button>
+        </form>
+      </footer>
+    </div>
+
+    <div id="guide-view" class="view" hidden>
+      <div class="guide-toolbar">
+        <input id="guide-search" type="text" placeholder="搜索中文名 / 学名 / 英文名…" autocomplete="off" />
+        <select id="guide-group">
+          <option value="all">全部</option>
+          <option value="wild">野生鸟类</option>
+          <option value="domestic_or_introduced">家禽 / 非自然分布</option>
+        </select>
+        <select id="guide-commonness">
+          <option value="all">常见度：全部</option>
+          <option value="极常见">极常见</option>
+          <option value="常见">常见</option>
+          <option value="偶见">偶见</option>
+          <option value="罕见">罕见</option>
+        </select>
+        <select id="guide-residency">
+          <option value="all">居留型：全部</option>
+          <option value="留鸟">留鸟</option>
+          <option value="夏候鸟">夏候鸟</option>
+          <option value="冬候鸟">冬候鸟</option>
+          <option value="过境鸟">过境鸟</option>
+          <option value="迷鸟">迷鸟</option>
+        </select>
+      </div>
+      <div id="guide" class="guide"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
