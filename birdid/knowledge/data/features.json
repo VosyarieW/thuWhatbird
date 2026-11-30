@@ -1,0 +1,9040 @@
+{
+  "Cygnus cygnus": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "body": "白",
+        "neck": "白",
+        "head": "白",
+        "bill": "黄黑",
+        "leg": "黑",
+        "feet": "黑"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "杂食"
+      ],
+      "voice": "响亮号角般鸣叫",
+      "marks": [
+        "嘴基黄色延伸至鼻孔前",
+        "嘴端黑色",
+        "颈部细长",
+        "体型大"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anser serrirostris": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "neck": "褐",
+        "breast": "褐",
+        "belly": "白",
+        "flanks": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "白",
+        "bill": "黑",
+        "legs": "橙"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "水域",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "似家鹅的响亮鸣叫",
+      "marks": [
+        "喙短而粗壮",
+        "喙基有白色横纹",
+        "尾上覆羽白色",
+        "橙黄色脚"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anser fabalis": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "褐",
+        "灰",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "neck": "褐",
+        "breast": "褐",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "白",
+        "bill": "黑橙",
+        "leg": "橙"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "似家鹅的洪亮叫声",
+      "marks": [
+        "嘴基有橙黄色带",
+        "尾下覆羽白色",
+        "飞行时翼下深色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Aix galericulata": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "橙",
+        "绿",
+        "白"
+      ],
+      "part_colors": {
+        "head": "绿紫",
+        "face": "白色",
+        "breast": "紫褐",
+        "flank": "橙黄",
+        "wing": "绿蓝",
+        "bill": "红色",
+        "eye": "黑色"
+      },
+      "behavior": [
+        "水栖",
+        "树栖",
+        "飞行",
+        "觅食",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "树林"
+      ],
+      "diet": [
+        "杂食",
+        "食谷",
+        "食虫"
+      ],
+      "voice": "柔和哨音及低鸣",
+      "marks": [
+        "雄鸟帆状饰羽",
+        "白色眉纹",
+        "红色喙",
+        "橙黄色胁羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Tadorna ferruginea": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "橙",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "橙",
+        "neck": "橙",
+        "body": "橙褐",
+        "wing": "白绿黑",
+        "tail": "黑",
+        "bill": "黑",
+        "legs": "黑"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "杂食",
+        "食谷",
+        "食虫"
+      ],
+      "voice": "响亮鼻音雁鸣声",
+      "marks": [
+        "橙栗色身体",
+        "白色翼覆羽",
+        "绿色翼镜",
+        "黑色颈环",
+        "黑色嘴脚"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Mergus merganser": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "白",
+        "黑",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "绿黑",
+        "neck": "白",
+        "breast": "白",
+        "flank": "灰",
+        "wing": "灰白",
+        "bill": "红",
+        "leg": "红"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "潜泳",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫"
+      ],
+      "voice": "通常安静，繁殖期发出低沉的咕噜声或哨音",
+      "marks": [
+        "头部墨绿色带金属光泽",
+        "颈部白色",
+        "红色细长喙",
+        "红色脚",
+        "雌鸟头部棕红色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anas platyrhynchos": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "绿",
+        "褐",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "绿",
+        "neck": "白",
+        "chest": "褐",
+        "belly": "灰",
+        "wing": "褐蓝",
+        "tail": "白",
+        "bill": "黄橙",
+        "leg": "橙"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "杂食",
+        "食谷",
+        "食虫"
+      ],
+      "voice": "雌性发出响亮的嘎嘎声，雄性较轻柔",
+      "marks": [
+        "雄性具绿色头部和白色颈环",
+        "翼镜蓝紫色",
+        "尾羽上翘"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anas acuta": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐色",
+        "neck": "白色",
+        "breast": "白色",
+        "back": "灰褐色",
+        "wing": "灰褐色",
+        "tail": "黑色"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "杂食",
+        "食谷"
+      ],
+      "voice": "雄鸟发出轻柔哨声，雌鸟发出低哑嘎嘎声",
+      "marks": [
+        "雄鸟颈部白色细纹延伸至后颈",
+        "雄鸟尾羽中央针状延长",
+        "雌鸟喙部灰黑色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anas crecca": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "绿",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "栗红与绿色",
+        "eye": "深色",
+        "bill": "黑色",
+        "breast": "白色带褐色斑点",
+        "wing": "绿色翼镜",
+        "body": "灰色",
+        "tail": "褐色"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "集群",
+        "鸣叫"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "杂食",
+        "食谷",
+        "食虫"
+      ],
+      "voice": "雄鸟发出清脆的哨声，雌鸟发出低沉的嘎嘎声",
+      "marks": [
+        "绿色翼镜",
+        "头部栗红色带绿色眼罩",
+        "尾下覆羽黄色三角形斑块"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Tachybaptus ruficollis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑褐",
+        "neck": "栗红",
+        "back": "黑褐",
+        "flank": "棕褐",
+        "belly": "白",
+        "bill": "黑"
+      },
+      "behavior": [
+        "水栖",
+        "潜泳",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫"
+      ],
+      "voice": "繁殖期发出连续颤音及尖锐哨声",
+      "marks": [
+        "嘴短尖",
+        "尾极短",
+        "繁殖期颈侧栗红色",
+        "非繁殖期整体偏褐",
+        "眼先及嘴基淡黄"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Eudynamys scolopaceus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "male": "通体蓝黑色",
+        "female": "褐色带白色斑点",
+        "eye": "红色",
+        "bill": "淡黄绿色"
+      },
+      "behavior": [
+        "树栖",
+        "鸣叫",
+        "觅食"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "建筑"
+      ],
+      "diet": [
+        "食果",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "繁殖期发出响亮而有节奏的‘ko-el’声，音调逐渐升高，常彻夜鸣叫",
+      "marks": [
+        "雄鸟通体蓝黑色具光泽",
+        "雌鸟褐色密布白色斑点",
+        "虹膜红色",
+        "尾长",
+        "巢寄生"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Hierococcyx hyperythrus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "wing": "褐",
+        "breast": "棕",
+        "belly": "白",
+        "tail": "灰褐"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "鸣叫",
+        "觅食"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮多变的哨音，似‘kew-kew’或‘pee-pee’",
+      "marks": [
+        "胸腹部棕红色",
+        "尾羽具暗色横斑",
+        "虹膜黄色",
+        "眼圈黄色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Cuculus micropterus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "鸣叫",
+        "觅食"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "四声一度的响亮哨音，似“one more bottle”",
+      "marks": [
+        "尾羽末端具宽阔黑色次端斑",
+        "腹部横斑",
+        "眼周黄色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Cuculus canorus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "褐",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "灰",
+        "belly": "白",
+        "wing": "灰褐",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "鸣叫",
+        "觅食"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮的两音节咕咕声，似“布谷-布谷”",
+      "marks": [
+        "腹部具黑色横斑",
+        "尾羽末端白色",
+        "眼周黄色",
+        "翅尖黑色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Syrrhaptes paradoxus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "黄",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "黄褐",
+        "neck": "灰褐",
+        "breast": "灰褐",
+        "belly": "白",
+        "wing": "褐带黑斑",
+        "tail": "灰褐",
+        "leg": "灰白"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "飞行时发出低沉的哨音或咯咯声",
+      "marks": [
+        "脚趾被羽",
+        "翼尖长而尖",
+        "腹部黑斑",
+        "尾羽延长"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Spilopelia chinensis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "褐",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "neck": "黑",
+        "breast": "粉褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "低沉三音节咕咕声",
+      "marks": [
+        "颈侧黑色块缀白色斑点",
+        "尾羽末端白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Streptopelia orientalis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "灰",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "neck": "红褐",
+        "breast": "红褐",
+        "belly": "灰",
+        "wing": "褐",
+        "back": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "草坪",
+        "建筑"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "低沉咕咕声",
+      "marks": [
+        "颈侧黑斑带白边",
+        "翼覆羽鳞状斑",
+        "尾羽末端灰白"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Streptopelia decaocto": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "neck": "灰",
+        "breast": "灰褐",
+        "belly": "灰白",
+        "wing": "褐灰",
+        "tail": "褐灰"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "建筑",
+        "农田",
+        "草坪",
+        "树林"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "三音节咕咕声，重音在第二音节",
+      "marks": [
+        "颈后黑色半环",
+        "翼覆羽浅灰",
+        "尾羽末端白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Fulica atra": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "bill": "白",
+        "frontal_shield": "白",
+        "legs": "灰绿"
+      },
+      "behavior": [
+        "水栖",
+        "潜泳",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "飞行"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "杂食"
+      ],
+      "voice": "响亮短促的金属音叫声",
+      "marks": [
+        "白色额甲",
+        "白色喙",
+        "趾具瓣蹼",
+        "体羽全黑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Scolopax rusticola": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "灰",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "湿地",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "低沉的咕噜声和尖锐的叫声",
+      "marks": [
+        "长而直的喙",
+        "头部横向条纹",
+        "眼睛位于头部较高位置",
+        "体羽具复杂斑纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Gallinago stenura": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫"
+      ],
+      "habitat": [
+        "湿地",
+        "农田",
+        "水域"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "繁殖期发出低沉的鼓翼声，受惊时发出沙哑的叫声",
+      "marks": [
+        "尾羽外侧针状，尾羽数量较多",
+        "头部中央冠纹浅色",
+        "背部具浅色纵纹",
+        "喙长而直"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Gallinago gallinago": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "tail": "棕"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫"
+      ],
+      "habitat": [
+        "湿地",
+        "水域",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "繁殖期发出类似山羊咩咩的鼓翼声，受惊时发出粗哑的‘scaap’声",
+      "marks": [
+        "喙长而直",
+        "背部具浅色纵纹",
+        "尾羽末端白色",
+        "飞行时脚趾伸出尾羽外"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Actitis hypoleucos": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "belly": "白",
+        "wing": "褐",
+        "back": "褐",
+        "breast": "白"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "尖锐哨声",
+      "marks": [
+        "白色翼带",
+        "尾上下摆动",
+        "白色眼圈"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Tringa ochropus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "rump": "白",
+        "tail": "黑白"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "尖锐的‘tuit-tuit’或‘kik-kik’声",
+      "marks": [
+        "白色腰部",
+        "白色眉纹",
+        "暗色翼下",
+        "尾端黑白横斑",
+        "绿色腿"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turnix tanki": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "棕",
+        "wing": "褐",
+        "belly": "黄",
+        "leg": "黄"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "低沉连续的鸣叫声",
+      "marks": [
+        "黄色脚",
+        "三趾",
+        "背部褐色纵纹",
+        "体型似鹌鹑但无后趾"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Larus mongolicus": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "白",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "白",
+        "back": "灰",
+        "wing": "灰黑白",
+        "belly": "白",
+        "bill": "黄",
+        "leg": "黄"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立",
+        "水栖"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "空中",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食腐",
+        "杂食"
+      ],
+      "voice": "响亮叫声",
+      "marks": [
+        "黄色喙具红点",
+        "翼尖黑色带白斑",
+        "黄色腿"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ciconia nigra": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "neck": "黑",
+        "back": "黑",
+        "wing": "黑",
+        "belly": "白",
+        "bill": "红",
+        "leg": "红"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立",
+        "地栖"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "树林",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "通常安静，繁殖期发出嘶嘶声或喙击声",
+      "marks": [
+        "黑色体羽具金属光泽",
+        "白色腹部",
+        "红色长喙",
+        "红色长腿",
+        "飞行时翼下黑色、腹部白色对比明显"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phalacrocorax carbo": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "cheek": "白",
+        "throat": "白",
+        "wing": "黑"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "集群",
+        "潜泳",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食鱼"
+      ],
+      "voice": "低沉咕噜声或嘶哑叫声",
+      "marks": [
+        "白色脸颊斑",
+        "白色喉斑",
+        "钩状喙",
+        "潜水后常站立展翅晾晒"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Botaurus sinensis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黄",
+        "褐",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "黑褐",
+        "neck": "黄褐",
+        "back": "黄褐",
+        "wing": "黄褐",
+        "belly": "黄白"
+      },
+      "behavior": [
+        "水栖",
+        "站立",
+        "觅食",
+        "飞行"
+      ],
+      "habitat": [
+        "湿地",
+        "水域",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫"
+      ],
+      "voice": "低沉似牛鸣的叫声",
+      "marks": [
+        "头顶黑色纵纹",
+        "颈侧黄褐色纵纹",
+        "站立时喙垂直向上拟态芦苇"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Egretta garzetta": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "白"
+      ],
+      "part_colors": {
+        "head": "白",
+        "neck": "白",
+        "belly": "白",
+        "wing": "白",
+        "bill": "黑",
+        "legs": "黑",
+        "feet": "黄",
+        "lores": "黄"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "站立",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田",
+        "草坪"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫"
+      ],
+      "voice": "繁殖期发出粗哑呱呱声，平时较安静",
+      "marks": [
+        "全身白色",
+        "黑喙",
+        "黑腿黄脚",
+        "繁殖期枕部有两条细长饰羽",
+        "背部和胸部有蓑羽",
+        "眼先黄色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Nycticorax nycticorax": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "crown": "黑",
+        "back": "黑",
+        "wing": "灰",
+        "belly": "白",
+        "eye": "红"
+      },
+      "behavior": [
+        "树栖",
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "水域",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "低沉呱呱声",
+      "marks": [
+        "红色眼睛",
+        "粗壮黑色喙",
+        "短颈缩立",
+        "枕部白色延长羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ardeola bacchus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "白",
+        "belly": "白",
+        "breast": "红棕"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "站立",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫"
+      ],
+      "voice": "粗哑呱呱声",
+      "marks": [
+        "繁殖期背部红棕色",
+        "非繁殖期褐色纵纹",
+        "飞行时白色翅斑明显"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ardea alba": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "白"
+      ],
+      "part_colors": {
+        "head": "白",
+        "neck": "白",
+        "belly": "白",
+        "wing": "白",
+        "bill": "黄",
+        "leg": "黑"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "低沉呱呱声",
+      "marks": [
+        "全身白色",
+        "黄色长喙",
+        "黑色长腿",
+        "繁殖期背部饰羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ardea intermedia": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "白"
+      ],
+      "part_colors": {
+        "head": "白",
+        "neck": "白",
+        "belly": "白",
+        "wing": "白",
+        "bill": "黄",
+        "leg": "黑"
+      },
+      "behavior": [
+        "水栖",
+        "站立",
+        "觅食",
+        "飞行",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫"
+      ],
+      "voice": "粗哑呱呱声",
+      "marks": [
+        "全身白色",
+        "黄色长喙",
+        "黑色长腿",
+        "繁殖期背部蓑羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ardea coromanda": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "白",
+        "橙",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "白",
+        "neck": "橙黄",
+        "back": "白",
+        "wing": "白",
+        "belly": "白",
+        "bill": "黄",
+        "leg": "黑"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "站立",
+        "集群",
+        "飞行"
+      ],
+      "habitat": [
+        "农田",
+        "湿地",
+        "草坪",
+        "水域"
+      ],
+      "diet": [
+        "食虫",
+        "食鱼"
+      ],
+      "voice": "粗哑呱呱声",
+      "marks": [
+        "繁殖期头颈橙黄色",
+        "常跟随牛群",
+        "站立于牛背"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ardea cinerea": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "白",
+        "crown": "黑",
+        "face": "白",
+        "neck": "白",
+        "back": "灰",
+        "wing": "灰",
+        "belly": "白",
+        "leg": "黄",
+        "bill": "黄"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "站立",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食鱼",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "粗哑的呱呱声",
+      "marks": [
+        "头顶黑色冠羽",
+        "颈前有黑色纵纹",
+        "黄色长喙",
+        "黄色长腿",
+        "飞行时颈部缩成S形"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Caprimulgus jotaka": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "灰",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "褐灰",
+        "back": "褐棕",
+        "wing": "褐黑带白斑",
+        "tail": "褐黑带白斑",
+        "throat": "白",
+        "belly": "褐灰"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "连续低沉的颤音鸣叫",
+      "marks": [
+        "喉部白色斑块",
+        "翼上白色斑块",
+        "尾羽白色斑块",
+        "嘴须发达",
+        "夜行性"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Apus pacificus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑褐",
+        "back": "黑褐",
+        "wing": "黑褐",
+        "rump": "白",
+        "belly": "黑褐",
+        "throat": "白"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "空中",
+        "建筑"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐刺耳叫声",
+      "marks": [
+        "白色腰羽",
+        "喉部白色",
+        "镰刀状窄翅",
+        "短叉尾"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Apus apus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "黑褐",
+        "throat": "白",
+        "belly": "黑褐",
+        "wing": "黑褐",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "空中",
+        "建筑"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐高亢的尖叫声",
+      "marks": [
+        "镰刀状窄长翅",
+        "浅色喉斑",
+        "短叉尾",
+        "全身黑褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Athene noctua": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "breast": "褐白纵纹",
+        "belly": "白",
+        "wing": "褐白斑点",
+        "back": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "站立",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "农田",
+        "灌丛",
+        "建筑",
+        "草坪"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "上升哨音及猫叫似声",
+      "marks": [
+        "白色眉纹",
+        "黄色眼睛",
+        "头部平圆",
+        "白色斑点"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Otus sunia": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "face": "棕红",
+        "belly": "灰白",
+        "wing": "棕褐",
+        "tail": "棕褐"
+      },
+      "behavior": [
+        "树栖",
+        "鸣叫",
+        "觅食"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "单调低沉的哨音，重复间隔均匀",
+      "marks": [
+        "耳羽簇明显",
+        "面盘棕红",
+        "体羽具细密虫蠹斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Asio flammeus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "face": "棕褐",
+        "eye": "黄",
+        "belly": "淡褐",
+        "wing": "褐黑",
+        "tail": "褐黑"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "农田",
+        "草坪",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "低沉似吠声或鼓声",
+      "marks": [
+        "面盘显著",
+        "耳羽短小",
+        "黄色眼睛",
+        "翼下具黑色腕斑",
+        "飞行时翅拍缓慢"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Bubo bubo": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "褐",
+        "棕",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "ear_tufts": "黑褐",
+        "eye": "橙黄",
+        "throat": "白",
+        "belly": "棕褐",
+        "wing": "褐黑",
+        "tail": "褐黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "建筑"
+      ],
+      "diet": [
+        "食虫",
+        "杂食",
+        "食腐"
+      ],
+      "voice": "低沉洪亮的呜呜声",
+      "marks": [
+        "耳羽簇",
+        "橙黄色眼睛",
+        "面盘明显",
+        "喉部白斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Pernis ptilorhynchus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "crown": "黑褐",
+        "face": "灰",
+        "eye": "黄",
+        "throat": "白",
+        "breast": "褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "树栖"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐哨声",
+      "marks": [
+        "头部具冠羽",
+        "尾羽具横斑",
+        "眼周黄色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Aegypius monachus": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "灰黑",
+        "body": "黑褐",
+        "wing": "黑褐",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立",
+        "集群"
+      ],
+      "habitat": [
+        "空中",
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食腐"
+      ],
+      "voice": "通常安静，繁殖期发出低沉的咕噜声或嘶嘶声",
+      "marks": [
+        "头部裸露呈灰黑色",
+        "颈部有蓬松的黑色颈领",
+        "翼展极宽，飞行时翼指明显",
+        "楔形尾"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Circaetus gallicus": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "褐",
+        "白",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮哨声或吠声",
+      "marks": [
+        "头部宽圆似猫头鹰",
+        "翼下白色带褐色横斑",
+        "尾羽具深色横斑",
+        "飞行时翼长而宽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Clanga clanga": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "褐",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "belly": "褐",
+        "wing": "褐黑",
+        "tail": "褐白"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "湿地",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫",
+        "食鱼",
+        "食腐"
+      ],
+      "voice": "尖锐哨声或吠声",
+      "marks": [
+        "翼下覆羽深色",
+        "尾上覆羽白色",
+        "鼻孔圆形"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Tachyspiza virgata": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "树栖",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐哨声",
+      "marks": [
+        "白色眉纹",
+        "横斑尾羽",
+        "翼指明显"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Tachyspiza gularis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "灰",
+        "eye": "黄",
+        "cere": "黄",
+        "leg": "黄"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "繁殖期发出尖锐的“kyo-kyo”声，平时较少鸣叫",
+      "marks": [
+        "成年雄鸟上体石板灰，胸腹具红褐色横斑",
+        "成年雌鸟上体褐色，胸腹具褐色横斑",
+        "尾羽具4-5道暗色横斑",
+        "喉部中央具深色纵纹",
+        "翼下覆羽白色，飞羽具暗色横斑",
+        "虹膜黄色，喙黑色，蜡膜黄色",
+        "腿黄色，爪黑色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Tachyspiza soloensis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "褐",
+        "红"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "褐",
+        "breast": "红",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "灰"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐高亢的叫声",
+      "marks": [
+        "胸部红褐色",
+        "翼尖黑色",
+        "尾羽横斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Accipiter nisus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "白",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "树栖",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的“kek-kek-kek”声",
+      "marks": [
+        "黄色眼睛",
+        "白色眉纹",
+        "横斑胸腹",
+        "长尾",
+        "短圆翅"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Astur gentilis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "树栖",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的“kak-kak-kak”声",
+      "marks": [
+        "黄色眼睛",
+        "白色眉纹",
+        "深色横斑胸腹",
+        "短圆翅",
+        "长尾"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Circus cyaneus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "灰",
+        "wing": "灰黑白",
+        "belly": "白",
+        "tail": "白",
+        "rump": "白"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "农田",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "通常安静，繁殖期发出尖锐叫声",
+      "marks": [
+        "白色腰部",
+        "翼尖黑色",
+        "雌鸟褐色带条纹",
+        "雄鸟灰色带黑色翼尖"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Circus melanoleucos": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "back": "黑",
+        "belly": "白",
+        "wing": "灰",
+        "tail": "灰"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "农田",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "通常安静，繁殖期发出尖锐哨声",
+      "marks": [
+        "雄鸟黑白分明",
+        "雌鸟褐色带斑",
+        "翼尖黑色",
+        "腰部白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Circus spilonotus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "belly": "白",
+        "wing": "褐灰",
+        "tail": "灰"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "农田",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫",
+        "食鱼"
+      ],
+      "voice": "通常安静，繁殖期发出尖锐叫声",
+      "marks": [
+        "白色腰部",
+        "翼下白色",
+        "黑色翼尖",
+        "雌鸟褐色带斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Milvus migrans": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "褐",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "褐白",
+        "body": "褐",
+        "wing": "褐黑",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "集群",
+        "鸣叫"
+      ],
+      "habitat": [
+        "空中",
+        "树林",
+        "湿地",
+        "农田",
+        "建筑"
+      ],
+      "diet": [
+        "食腐",
+        "食鱼",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "尖锐哨声或颤鸣",
+      "marks": [
+        "浅色头部",
+        "深色眼纹",
+        "叉状尾",
+        "翼下白斑",
+        "指状翼尖"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Butastur indicus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "face": "灰",
+        "eye": "黄",
+        "upperparts": "褐",
+        "wing": "褐",
+        "tail": "褐",
+        "throat": "白",
+        "belly": "白",
+        "breast": "棕"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "繁殖期发出响亮哨声，似‘pi-yu’或‘pee-yee’",
+      "marks": [
+        "灰色脸部",
+        "白色眉纹",
+        "喉部中央深色纵纹",
+        "黄色虹膜",
+        "翼指明显",
+        "尾羽横斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Buteo japonicus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "站立",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "农田",
+        "空中",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "尖锐的“pee-yah”叫声",
+      "marks": [
+        "翼下腕部黑斑",
+        "腹部深色横斑",
+        "尾羽横斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Upupa epops": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "棕",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "橙",
+        "crest": "橙黑",
+        "belly": "白",
+        "wing": "黑白",
+        "tail": "黑"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "农田",
+        "建筑"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "低沉三音节呼叫声",
+      "marks": [
+        "橙褐色羽冠",
+        "黑白相间翅膀",
+        "细长下弯喙",
+        "黑色尾羽白斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Alcedo atthis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "橙",
+        "绿"
+      ],
+      "part_colors": {
+        "head": "蓝绿",
+        "back": "蓝绿",
+        "wing": "蓝绿",
+        "belly": "橙",
+        "throat": "白",
+        "bill": "黑"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "潜泳",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食鱼"
+      ],
+      "voice": "尖锐的哨声",
+      "marks": [
+        "长而尖的喙",
+        "蓝色背部",
+        "橙色腹部",
+        "白色喉部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Megaceryle lugubris": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "crest": "黑",
+        "belly": "白",
+        "wing": "黑白",
+        "tail": "黑白"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "潜泳",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食鱼"
+      ],
+      "voice": "尖锐刺耳的哨声或咔嗒声",
+      "marks": [
+        "黑白相间的冠羽",
+        "白色颈圈",
+        "黑白斑驳的翼羽",
+        "粗壮的黑色喙"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Jynx torquilla": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的连续叫声",
+      "marks": [
+        "背部有深色纵纹",
+        "腹部有横斑",
+        "尾羽有横斑",
+        "喙直而尖"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Picus canus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "绿",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "crown": "红",
+        "nape": "灰",
+        "face": "灰",
+        "throat": "灰",
+        "breast": "灰绿",
+        "belly": "灰绿",
+        "back": "橄榄绿",
+        "wing": "橄榄绿",
+        "tail": "橄榄绿",
+        "rump": "黄绿",
+        "vent": "灰绿"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮尖锐的叫声，类似‘kya-kya-kya’",
+      "marks": [
+        "灰色头部",
+        "红色顶冠（雄鸟）",
+        "橄榄绿色背部",
+        "黄色臀部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Yungipicus canicapillus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "白",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰黑",
+        "face": "灰白",
+        "belly": "灰白",
+        "wing": "黑白",
+        "tail": "黑",
+        "crown": "红"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的啄木声和短促叫声",
+      "marks": [
+        "头部灰白具黑色纵纹",
+        "后颈无红色",
+        "雄鸟头顶两侧具红色小斑",
+        "背部黑白相间"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Dendrocopos hyperythrus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "棕",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "face": "白",
+        "belly": "棕",
+        "wing": "黑白",
+        "tail": "黑",
+        "underparts": "棕",
+        "vent": "红"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的啄木声和叫声",
+      "marks": [
+        "棕色腹部",
+        "红色臀部和下腹部",
+        "黑白相间的头部和背部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Dendrocopos major": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白",
+        "红"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "face": "白",
+        "nape": "红",
+        "back": "黑",
+        "wing": "黑白",
+        "belly": "白",
+        "undertail": "红"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫",
+        "飞行"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "杂食",
+        "食果"
+      ],
+      "voice": "尖锐的“kik”声及快速敲击声",
+      "marks": [
+        "肩部大白斑",
+        "红色尾下覆羽",
+        "黑白斑驳翼纹",
+        "雄鸟后枕红色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Falco tinnunculus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "棕",
+        "褐",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "crown": "灰",
+        "face": "白",
+        "moustache": "黑",
+        "back": "红棕",
+        "wing": "红棕",
+        "wingtip": "黑",
+        "tail": "红棕",
+        "belly": "棕",
+        "breast": "棕",
+        "leg": "黄"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "农田",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的“kii-kii-kii”叫声",
+      "marks": [
+        "红棕色背部和翼上",
+        "翼尖黑色",
+        "雄鸟灰色头部和尾羽",
+        "眼下黑色髭纹",
+        "悬停飞行"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Falco amurensis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "belly": "白",
+        "wing": "灰",
+        "tail": "灰",
+        "leg": "红",
+        "eye": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐急促的叫声",
+      "marks": [
+        "红色脚",
+        "白色翼下覆羽",
+        "雄鸟灰色",
+        "雌鸟褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Falco subbuteo": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "灰黑",
+        "back": "灰褐",
+        "wing": "灰黑",
+        "belly": "白",
+        "throat": "白",
+        "tail": "灰褐",
+        "legs": "红"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐急促的叫声",
+      "marks": [
+        "白色喉部",
+        "红色腿部",
+        "翼尖黑色",
+        "尾下覆羽红褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Falco peregrinus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "cheek": "白",
+        "back": "灰",
+        "wing": "灰",
+        "belly": "白",
+        "tail": "灰"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "空中",
+        "建筑",
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食虫",
+        "食鱼"
+      ],
+      "voice": "尖锐急促的叫声",
+      "marks": [
+        "黑色头盔状头部",
+        "白色脸颊",
+        "深色髭纹",
+        "胸部细横斑",
+        "腹部横斑",
+        "翼尖黑色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Pericrocotus ethologus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "红"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "back": "黑",
+        "wing": "黑红",
+        "tail": "红",
+        "belly": "红橙",
+        "throat": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的哨音或颤鸣",
+      "marks": [
+        "长尾",
+        "雄鸟红黑对比鲜明",
+        "雌鸟黄绿色",
+        "翼斑红色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Pericrocotus divaricatus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "throat": "白",
+        "breast": "灰",
+        "belly": "白",
+        "wing": "黑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐而清脆的鸣叫声",
+      "marks": [
+        "翼上白斑",
+        "尾羽白色端斑",
+        "雄鸟头部黑色",
+        "雌鸟头部灰色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Oriolus chinensis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黄",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黄",
+        "wing": "黑黄",
+        "tail": "黑黄",
+        "bill": "粉红",
+        "eye": "红"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食果"
+      ],
+      "voice": "响亮悦耳的笛声",
+      "marks": [
+        "黑色贯眼纹",
+        "黄色体羽",
+        "红色虹膜"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Dicrurus hottentottus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑灰",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "多变而响亮的鸣叫，常模仿其他鸟声",
+      "marks": [
+        "头顶具显著发冠状羽饰",
+        "尾羽长而外侧上翘",
+        "通体黑色带蓝绿金属光泽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Dicrurus macrocercus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮多变鸣叫，常模仿其他鸟叫",
+      "marks": [
+        "全身黑色",
+        "尾羽深叉呈鱼尾状",
+        "外侧尾羽末端微卷",
+        "喙黑色",
+        "眼暗色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Terpsiphone incei": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "白",
+        "黑",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "白",
+        "eye": "黑",
+        "bill": "蓝"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆多变鸣叫",
+      "marks": [
+        "雄鸟中央尾羽极长",
+        "蓝色眼圈",
+        "蓝色喙",
+        "白色型与红褐色型"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Lanius sphenocercus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "灰",
+        "wing": "黑",
+        "belly": "白",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "站立",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "农田",
+        "树林"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "粗哑叫声",
+      "marks": [
+        "楔形长尾",
+        "黑色眼罩",
+        "白色翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Lanius tigrinus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "棕褐",
+        "wing": "棕褐带黑色横纹",
+        "belly": "白",
+        "tail": "棕褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "粗哑叫声",
+      "marks": [
+        "背部及翼具黑色虎斑状横纹",
+        "白色眉纹",
+        "黑色眼罩"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Lanius schach": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "棕",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "棕",
+        "wing": "黑",
+        "tail": "黑",
+        "belly": "白",
+        "face": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "农田",
+        "树林"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "粗哑刺耳叫声，善模仿其他鸟鸣",
+      "marks": [
+        "黑色眼罩",
+        "白色翼斑",
+        "长尾",
+        "钩状喙"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Lanius cristatus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "棕褐",
+        "wing": "黑褐",
+        "tail": "红棕",
+        "belly": "白",
+        "face": "黑白"
+      },
+      "behavior": [
+        "树栖",
+        "站立",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "粗哑刺耳叫声，亦能模仿其他鸟鸣",
+      "marks": [
+        "黑色眼罩",
+        "白色眉纹",
+        "红棕色尾羽",
+        "喙端具钩"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Lanius bucephalus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "棕红",
+        "crown": "棕红",
+        "eye_stripe": "黑",
+        "cheek": "白",
+        "back": "褐",
+        "wing": "黑褐带白斑",
+        "tail": "黑褐",
+        "belly": "白",
+        "flank": "橙棕"
+      },
+      "behavior": [
+        "树栖",
+        "站立",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "粗哑刺耳叫声，也会模仿其他鸟类鸣声",
+      "marks": [
+        "黑色眼纹",
+        "白色眉纹",
+        "棕红色头顶",
+        "白色翼斑",
+        "钩状喙"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Urocissa erythroryncha": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "蓝",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "back": "蓝",
+        "wing": "蓝",
+        "tail": "蓝",
+        "belly": "白",
+        "bill": "红",
+        "leg": "红"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食果"
+      ],
+      "voice": "尖锐嘈杂的叫声",
+      "marks": [
+        "红色嘴和脚",
+        "长尾",
+        "黑色头胸",
+        "白色腹部",
+        "蓝色背翼"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Cyanopica cyanus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "蓝",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "crown": "黑",
+        "nape": "白",
+        "back": "灰",
+        "wing": "蓝",
+        "tail": "蓝",
+        "belly": "灰白",
+        "throat": "白"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食果",
+        "食谷"
+      ],
+      "voice": "响亮嘈杂的金属音叫声",
+      "marks": [
+        "黑色头冠",
+        "白色颈背",
+        "蓝色长尾",
+        "翼上蓝斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Pica serica": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "chest": "黑",
+        "belly": "白",
+        "wing": "黑",
+        "tail": "黑",
+        "bill": "黑",
+        "leg": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食谷",
+        "食腐",
+        "食果"
+      ],
+      "voice": "响亮连续的嘎嘎声",
+      "marks": [
+        "肩部及翼上具白斑",
+        "腹部白色",
+        "尾长呈楔形",
+        "翼尾具蓝绿色金属光泽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Coloeus dauuricus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "face": "灰白",
+        "nape": "灰白",
+        "breast": "灰白",
+        "belly": "灰白",
+        "back": "黑",
+        "wing": "黑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食谷",
+        "食腐",
+        "食果"
+      ],
+      "voice": "短促金属般叫声",
+      "marks": [
+        "浅色颈背与胸腹对比深色头胸",
+        "浅色虹膜",
+        "黑色喙与足"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Corvus frugilegus": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑",
+        "bill": "黑",
+        "face": "灰白"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "农田",
+        "草坪",
+        "建筑",
+        "空中"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食谷",
+        "食腐"
+      ],
+      "voice": "粗哑的嘎嘎声",
+      "marks": [
+        "成鸟脸部裸皮灰白色",
+        "嘴基裸露",
+        "全身黑色带光泽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Corvus torquatus": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "neck": "白",
+        "breast": "白",
+        "belly": "黑",
+        "back": "黑",
+        "wing": "黑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "草坪"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食腐",
+        "食谷",
+        "食果"
+      ],
+      "voice": "粗哑的嘎嘎声",
+      "marks": [
+        "颈背至胸部的白色颈圈",
+        "其余体羽全黑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Corvus corone": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑",
+        "tail": "黑",
+        "bill": "黑",
+        "leg": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食腐",
+        "食果",
+        "食谷"
+      ],
+      "voice": "粗哑的嘎嘎声",
+      "marks": [
+        "全身黑色",
+        "嘴较细短",
+        "方尾",
+        "鼻须覆盖鼻孔"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Corvus macrorhynchos": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑",
+        "tail": "黑",
+        "bill": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食谷",
+        "食腐",
+        "食果"
+      ],
+      "voice": "粗哑的嘎嘎声",
+      "marks": [
+        "嘴粗大",
+        "全身黑色",
+        "楔形尾"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Remiz consobrinus": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰白",
+        "face": "黑",
+        "back": "棕褐",
+        "belly": "白",
+        "wing": "棕褐",
+        "tail": "棕褐"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "湿地"
+      ],
+      "diet": [
+        "食虫",
+        "食谷"
+      ],
+      "voice": "细弱而连续的叫声",
+      "marks": [
+        "黑色眼罩",
+        "浅色眉纹",
+        "悬垂的袋状巢"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Parus cinereus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "白",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "cheek": "白",
+        "belly": "黄",
+        "back": "灰",
+        "wing": "黑白",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "建筑"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "多变而清脆的鸣叫",
+      "marks": [
+        "黑色头部",
+        "白色脸颊",
+        "黑色胸带",
+        "黄色腹部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Periparus venustulus": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "黄",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "cheek": "白",
+        "belly": "黄",
+        "back": "灰绿",
+        "wing": "黑灰"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "清脆的鸣叫声",
+      "marks": [
+        "黄色腹部",
+        "黑色头部",
+        "白色脸颊"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Periparus ater": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "黑",
+        "白",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "cheek": "白",
+        "nape": "白",
+        "back": "灰",
+        "wing": "灰",
+        "belly": "灰白"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "高亢的“sit-sit-sit”或“tsi-tsi-tsi”声",
+      "marks": [
+        "黑色头部",
+        "白色脸颊",
+        "后颈白斑",
+        "翼上两道白色翼纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Poecile palustris": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "cheek": "白",
+        "nape": "黑",
+        "back": "灰褐",
+        "wing": "褐",
+        "belly": "灰白",
+        "flank": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "高而细的“tsi-tsi-tsi”或“pit-chew”声，音调多变",
+      "marks": [
+        "黑色头顶",
+        "白色脸颊",
+        "黑色喉斑",
+        "无翼斑",
+        "尾短"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Poecile montanus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐黑",
+        "cheek": "白",
+        "nape": "白",
+        "back": "褐灰",
+        "wing": "褐灰",
+        "belly": "灰白",
+        "flanks": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "高而细的鼻音叫声，似“si-si-si”或“tsi-tsi-tsi”",
+      "marks": [
+        "黑色头顶",
+        "白色脸颊",
+        "翼上无白色翼斑",
+        "与沼泽山雀相比头顶更褐黑且翼无白斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Alauda arvensis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "草坪",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "响亮婉转的鸣唱，飞行时常连续鸣叫",
+      "marks": [
+        "头部具短冠羽",
+        "眉纹白色",
+        "胸部具纵纹",
+        "外侧尾羽白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Arundinax aedon": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "棕褐",
+        "wing": "棕褐",
+        "belly": "黄白",
+        "throat": "白",
+        "bill": "黑褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "树林"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮多变的鸣唱，常模仿其他鸟类叫声",
+      "marks": [
+        "嘴较粗厚",
+        "眉纹淡黄白色",
+        "上体纯棕褐色",
+        "下体淡黄白色",
+        "尾羽较长"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Acrocephalus bistrigiceps": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "eyebrow": "黑",
+        "back": "棕褐",
+        "wing": "褐",
+        "belly": "黄白",
+        "flank": "黄褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮多变的鸣唱，常模仿其他鸟类",
+      "marks": [
+        "黑色眉纹",
+        "浅色眉纹上方",
+        "头顶具细纵纹",
+        "背部纵纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Acrocephalus orientalis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "棕褐",
+        "wing": "褐",
+        "belly": "黄白",
+        "throat": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "灌丛",
+        "水域",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮多变的鸣唱，常发出刺耳的啭鸣和模仿声",
+      "marks": [
+        "眉纹淡黄白色",
+        "眼纹深褐色",
+        "背部纵纹不明显",
+        "尾羽较长"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Helopsaltes certhiola": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "belly": "黄白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "连续刺耳的鸣唱，似昆虫声",
+      "marks": [
+        "眉纹淡黄白色",
+        "头顶具细暗纵纹",
+        "背部纵纹模糊",
+        "尾羽较长"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Locustella lanceolata": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "flank": "棕",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "连续干涩的昆虫般颤鸣",
+      "marks": [
+        "背部具黑色纵纹",
+        "胸侧及胁部具黑色纵纹",
+        "眉纹淡白",
+        "尾短"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Locustella davidi": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "棕褐",
+        "belly": "灰白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "连续机械的昆虫般鸣声",
+      "marks": [
+        "短翅",
+        "尾短",
+        "体侧偏黄褐",
+        "眉纹淡"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Riparia riparia": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "throat": "白",
+        "breast": "白",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "空中",
+        "建筑"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "沙哑的啁啾声",
+      "marks": [
+        "喉部白色横带",
+        "褐色胸带",
+        "翼下覆羽深色",
+        "叉状尾"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Hirundo rustica": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "白",
+        "红"
+      ],
+      "part_colors": {
+        "head": "红",
+        "throat": "红",
+        "upperparts": "蓝黑",
+        "underparts": "白",
+        "tail": "黑"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "建筑",
+        "农田",
+        "空中",
+        "水域"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "轻快啁啾声",
+      "marks": [
+        "深叉状尾",
+        "喉部栗红色",
+        "上体蓝黑色光泽",
+        "腹面白色",
+        "尾下覆羽白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Cecropis daurica": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "白",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "belly": "白",
+        "wing": "黑褐",
+        "rump": "红",
+        "tail": "黑"
+      },
+      "behavior": [
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "建筑",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "轻快悦耳的啾啾声",
+      "marks": [
+        "腰部栗红色",
+        "腹部白色具细密纵纹",
+        "尾羽分叉明显"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Aegithalos caudatus": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "白",
+        "黑",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "白",
+        "crown": "白",
+        "eye_stripe": "黑",
+        "back": "黑灰",
+        "wing": "黑褐",
+        "belly": "白",
+        "flank": "粉褐",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "细弱高音嘶嘶声与短促联络叫声",
+      "marks": [
+        "长尾",
+        "白色头部",
+        "黑色眉纹",
+        "粉褐色胁部",
+        "小型圆球状身体"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Aegithalos glaucogularis": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "白",
+        "灰",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "白",
+        "throat": "黑",
+        "belly": "白",
+        "back": "灰",
+        "wing": "褐",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "细弱连续的吱吱声",
+      "marks": [
+        "白色头部",
+        "黑色喉斑",
+        "长尾",
+        "短圆翅"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Urosphena squameiceps": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐棕具鳞状斑纹",
+        "back": "褐",
+        "belly": "白",
+        "flank": "棕",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "高而细的连续鸣唱，似虫鸣",
+      "marks": [
+        "头顶具鳞状斑纹",
+        "眉纹淡白",
+        "尾短"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Horornis canturians": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "黄白",
+        "flank": "棕黄",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "湿地"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮而富有变化的鸣唱，常发出刺耳的‘chee-chee-chee’声",
+      "marks": [
+        "眉纹淡黄白色",
+        "眼纹深褐色",
+        "头顶棕褐",
+        "腹部偏黄",
+        "尾羽较长"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus inornatus": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "绿",
+        "黄",
+        "白"
+      ],
+      "part_colors": {
+        "head": "绿褐",
+        "brow": "黄",
+        "wing": "褐绿带白",
+        "belly": "白",
+        "back": "绿褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的哨音及颤音",
+      "marks": [
+        "黄色眉纹",
+        "翼上两道白色翼斑",
+        "白色眼圈"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus humei": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "绿",
+        "灰",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "灰绿",
+        "eyebrow": "淡黄白",
+        "back": "橄榄绿",
+        "wing": "橄榄绿",
+        "belly": "灰白",
+        "legs": "深褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "双音节上升哨音，似‘tsu-wee’",
+      "marks": [
+        "淡色眉纹",
+        "无翼斑",
+        "嘴细尖",
+        "体羽偏灰绿"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus yunnanensis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰绿",
+        "back": "橄榄绿",
+        "wing": "橄榄绿",
+        "belly": "黄白",
+        "throat": "黄白",
+        "breast": "黄白",
+        "eyebrow": "黄白"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的鸣唱，常为重复的节奏性音节",
+      "marks": [
+        "淡黄色眉纹",
+        "无翼斑",
+        "嘴细尖",
+        "体羽偏黄绿"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus proregulus": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "绿",
+        "黄",
+        "白"
+      ],
+      "part_colors": {
+        "head": "绿灰",
+        "back": "橄榄绿",
+        "wing": "黑绿",
+        "belly": "灰白",
+        "rump": "黄",
+        "crown": "黄绿"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮清脆的鸣唱，似金丝雀般婉转",
+      "marks": [
+        "黄色腰羽",
+        "浅色顶纹",
+        "深色侧冠纹",
+        "淡色翼斑",
+        "白色眼圈"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus schwarzi": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "黄白",
+        "tail": "褐",
+        "supercilium": "黄白"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮而富有变化的鸣唱，叫声为短促的tack声",
+      "marks": [
+        "粗大的黄白色眉纹",
+        "深色贯眼纹",
+        "无翼斑",
+        "喙较粗厚",
+        "下体偏黄"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus armandii": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "黄",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "eyebrow": "棕",
+        "back": "褐",
+        "belly": "黄白",
+        "wing": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的鸣叫声",
+      "marks": [
+        "棕褐色眉纹",
+        "淡黄色眉纹",
+        "白色眼圈"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus fuscatus": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "褐",
+        "棕",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "throat": "白",
+        "breast": "棕",
+        "flank": "棕",
+        "tail": "褐",
+        "supercilium": "白",
+        "eye_stripe": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "湿地"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "单调的‘chek’或‘tack’声，繁殖期发出清脆的颤音鸣唱",
+      "marks": [
+        "白色眉纹",
+        "深色贯眼纹",
+        "上体纯褐无翼斑",
+        "下体皮黄白",
+        "两胁沾棕"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus coronatus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰绿",
+        "crown": "黄绿",
+        "supercilium": "黄白",
+        "eye_stripe": "暗绿",
+        "back": "橄榄绿",
+        "wing": "橄榄绿",
+        "underparts": "黄白",
+        "belly": "白",
+        "bill": "灰褐",
+        "legs": "灰褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮清脆的哨音，节奏多变",
+      "marks": [
+        "明显的黄白色眉纹",
+        "深色眼纹",
+        "头顶冠纹",
+        "翅上无翼斑",
+        "尾下覆羽黄色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus plumbeitarsus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "灰",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "灰绿",
+        "back": "橄榄绿",
+        "wing": "暗褐绿",
+        "belly": "黄白",
+        "eyebrow": "黄白"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮多变的鸣唱，似“tsee-tsee-tsee”",
+      "marks": [
+        "两道翼斑",
+        "黄白色眉纹",
+        "暗色贯眼纹",
+        "无顶纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus tenellipes": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "legs": "淡黄"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮多变的鸣唱，常为重复的音节",
+      "marks": [
+        "淡色脚",
+        "白色眉纹",
+        "浅色下体",
+        "无翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus borealis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰绿",
+        "back": "橄榄绿",
+        "wing": "褐绿",
+        "belly": "黄白",
+        "eyebrow": "黄白"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "高亢颤音",
+      "marks": [
+        "长而明显的黄白色眉纹",
+        "暗色贯眼纹",
+        "翼上无翼斑",
+        "嘴细尖"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phylloscopus claudiae": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "绿褐",
+        "crown": "淡黄绿",
+        "supercilium": "淡黄",
+        "eye_stripe": "暗褐",
+        "back": "橄榄绿",
+        "wing": "褐绿",
+        "belly": "淡黄白",
+        "bill": "暗褐",
+        "leg": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆响亮的鸣唱，常为重复的节奏性音节",
+      "marks": [
+        "头顶中央淡色冠纹",
+        "淡黄色眉纹",
+        "暗色眼纹",
+        "翅上无翼斑或极不明显",
+        "尾下覆羽淡黄"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Pycnonotus sinensis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "crown": "白",
+        "ear_coverts": "白",
+        "throat": "白",
+        "breast": "灰褐",
+        "belly": "白",
+        "back": "橄榄灰褐",
+        "wing": "橄榄灰褐",
+        "tail": "黑褐",
+        "undertail_coverts": "黄",
+        "eye": "黑",
+        "bill": "黑",
+        "leg": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食果",
+        "食蜜"
+      ],
+      "voice": "清脆多变鸣叫，常发出响亮哨音",
+      "marks": [
+        "头顶至后枕白色",
+        "眼后白色耳羽斑",
+        "眼下至耳羽有黑色斑块",
+        "尾下覆羽黄色",
+        "无白色眼圈"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Hypsipetes amaurotis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "褐",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "ear": "栗红",
+        "back": "灰褐",
+        "wing": "褐",
+        "belly": "灰白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "建筑"
+      ],
+      "diet": [
+        "杂食",
+        "食果",
+        "食虫"
+      ],
+      "voice": "响亮多变的哨音与刺耳叫声",
+      "marks": [
+        "耳羽栗红色",
+        "灰色头部",
+        "长尾",
+        "无显著冠羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Suthora webbiana": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "棕",
+        "褐",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "棕",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "黄",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "集群",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "细弱而连续的吱吱声或颤音",
+      "marks": [
+        "头部棕色",
+        "短而圆的翅膀",
+        "长尾",
+        "喙短粗"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Zosterops erythropleurus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黄绿",
+        "back": "橄榄绿",
+        "throat": "黄",
+        "belly": "白",
+        "flank": "红",
+        "wing": "褐绿",
+        "eye_ring": "白"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "食蜜"
+      ],
+      "voice": "清脆细弱的鸣叫声",
+      "marks": [
+        "白色绒状眼圈",
+        "两胁具红褐色斑块"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Zosterops simplex": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黄绿",
+        "back": "暗绿",
+        "wing": "暗绿",
+        "belly": "白",
+        "throat": "黄",
+        "eye_ring": "白"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "食蜜",
+        "杂食"
+      ],
+      "voice": "清脆细弱的嘁嘁声及婉转鸣唱",
+      "marks": [
+        "白色绒状眼圈",
+        "喉部黄色",
+        "腹部白色",
+        "背部暗绿色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Pterorhinus davidi": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "灰",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "棕褐",
+        "wing": "棕褐",
+        "belly": "灰白",
+        "tail": "棕褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "响亮多变的鸣叫，常为嘈杂的哨音和颤音",
+      "marks": [
+        "深色眼先",
+        "浅色眉纹",
+        "棕褐色背部",
+        "灰白色腹部",
+        "长尾"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Bombycilla japonica": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "红"
+      ],
+      "part_colors": {
+        "head": "红褐",
+        "crest": "红褐",
+        "eye": "黑",
+        "throat": "黑",
+        "breast": "褐灰",
+        "belly": "灰黄",
+        "wing": "褐灰",
+        "wing_tips": "红",
+        "tail": "灰褐",
+        "tail_tip": "红",
+        "legs": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食果",
+        "食虫",
+        "食谷"
+      ],
+      "voice": "高而细的颤音，类似‘tsi-tsi-tsi’或‘sirrr’",
+      "marks": [
+        "红色蜡质翅端",
+        "黑色喉斑",
+        "红色尾羽端",
+        "冠羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Bombycilla garrulus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "红褐",
+        "crest": "红褐",
+        "eye_mask": "黑",
+        "throat": "黑",
+        "body": "灰褐",
+        "belly": "灰黄",
+        "wing": "灰褐带白",
+        "tail": "灰褐",
+        "tail_tip": "黄"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "建筑"
+      ],
+      "diet": [
+        "食果",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "轻柔的颤音或高音哨声",
+      "marks": [
+        "头部具明显冠羽",
+        "黑色眼罩",
+        "喉部黑色",
+        "尾羽末端黄色",
+        "翼上具白色斑纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Regulus regulus": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "绿",
+        "灰",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "黄黑",
+        "crown": "橙黄",
+        "face": "灰白",
+        "belly": "灰白",
+        "wing": "黑绿",
+        "back": "绿"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "高而细的重复叫声",
+      "marks": [
+        "头顶中央橙黄色冠纹",
+        "黑色侧冠纹",
+        "白色眼圈",
+        "翼上两道白色翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Sitta villosa": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "belly": "白",
+        "wing": "灰褐",
+        "back": "灰褐"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "尖锐而多变的叫声",
+      "marks": [
+        "黑色头顶",
+        "白色眉纹",
+        "白色脸颊"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Certhia familiaris": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "棕褐",
+        "belly": "白",
+        "wing": "褐白",
+        "tail": "褐",
+        "bill": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "攀爬",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "高而细的叫声，常发出短促的“tsi”声",
+      "marks": [
+        "细长而下弯的喙",
+        "尾羽坚硬呈楔形",
+        "沿树干螺旋攀爬",
+        "背部有纵纹和斑点",
+        "白色眉纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Troglodytes troglodytes": {
+    "features": {
+      "size": "微型",
+      "colors": [
+        "褐",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "棕褐",
+        "wing": "褐",
+        "belly": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "攀爬"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "湿地"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮急促的颤音鸣唱",
+      "marks": [
+        "短小上翘的尾",
+        "细密横斑",
+        "浅色眉纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Agropsar sturninus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "face": "白",
+        "throat": "黑",
+        "breast": "灰",
+        "belly": "白",
+        "back": "灰",
+        "wing": "黑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "草坪"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "食果",
+        "杂食"
+      ],
+      "voice": "短促而尖锐的叫声，常成串鸣叫",
+      "marks": [
+        "头部浅灰色",
+        "脸颊及喉部白色",
+        "后颈具黑色斑块",
+        "翼上具白色翼斑",
+        "背部及翼上带紫色光泽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Spodiopsar sericeus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "白",
+        "body": "灰",
+        "wing": "黑",
+        "tail": "黑",
+        "bill": "橙红",
+        "eye": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "嘈杂的吱吱声和哨音",
+      "marks": [
+        "头部丝光白色",
+        "翼上白斑",
+        "橙红色嘴"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Spodiopsar cineraceus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "褐",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "cheek": "白",
+        "body": "灰褐",
+        "wing": "黑褐",
+        "tail": "黑",
+        "belly": "白"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食谷",
+        "食果"
+      ],
+      "voice": "单调的吱吱声或哨音",
+      "marks": [
+        "白色脸颊斑",
+        "头部黑色",
+        "翼上白斑",
+        "尾羽白色端斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Acridotheres cristatellus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑",
+        "tail": "黑",
+        "bill": "黄",
+        "eye": "橙",
+        "forehead": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食谷",
+        "食果"
+      ],
+      "voice": "响亮嘈杂的鸣叫，善模仿",
+      "marks": [
+        "额部黑色羽冠",
+        "嘴基橙黄色",
+        "飞行时翼上白斑明显",
+        "尾羽末端白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Zoothera aurea": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐黑",
+        "belly": "白",
+        "breast": "白黑",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮而富变化的鸣唱，常于晨昏发出",
+      "marks": [
+        "体羽具黑色鳞状斑纹",
+        "白色眉纹",
+        "翼上具两道浅色翼斑",
+        "腹部白色并具黑色横斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus mupinensis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "breast": "白底黑斑",
+        "belly": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮多变的鸣唱，似笛声",
+      "marks": [
+        "白色眉纹",
+        "胸腹部密布黑色斑点",
+        "耳羽具黑色纵纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus mandarinus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑褐",
+        "bill": "橙黄",
+        "eye-ring": "橙黄",
+        "leg": "黑褐"
+      },
+      "behavior": [
+        "地栖",
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食果"
+      ],
+      "voice": "多变婉转鸣唱，响亮金属音叫声",
+      "marks": [
+        "全身黑色",
+        "橙黄色嘴",
+        "橙黄色眼圈"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus iliacus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "eyebrow": "白",
+        "breast": "白褐",
+        "flank": "红橙",
+        "wing": "褐",
+        "belly": "白"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "清脆颤音鸣唱，飞行时发出尖锐叫声",
+      "marks": [
+        "白色眉纹",
+        "红橙色胁部",
+        "褐色背部",
+        "白色腹部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus ruficollis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "红",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "throat": "红橙",
+        "breast": "红橙",
+        "upperparts": "褐",
+        "underparts": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮而多变的鸣唱，包括颤音和哨音",
+      "marks": [
+        "红橙色喉部及上胸",
+        "白色眉纹",
+        "褐色背部",
+        "白色腹部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus atrogularis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "throat": "黑",
+        "breast": "黑",
+        "belly": "白",
+        "flank": "橙",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮而多变的鸣唱，包括颤音和哨音",
+      "marks": [
+        "黑色喉部和胸部",
+        "白色腹部",
+        "橙红色两胁",
+        "褐色背部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus naumanni": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "红"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "红",
+        "belly": "白",
+        "flank": "红",
+        "throat": "白"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "清脆的颤音鸣叫",
+      "marks": [
+        "红褐色尾羽",
+        "白色眉纹",
+        "红褐色胁部",
+        "白色腹部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus eunomus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑褐",
+        "back": "褐",
+        "wing": "褐黑",
+        "belly": "白",
+        "flank": "红褐",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮而多变的鸣唱，常发出尖锐的‘tseep’叫声",
+      "marks": [
+        "眉纹白色",
+        "耳羽黑褐",
+        "喉部白色",
+        "胸带黑色",
+        "两胁红褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus hortulorum": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "橙",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "灰",
+        "breast": "橙",
+        "belly": "白",
+        "flank": "橙",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "鸣声婉转，常发出清脆的哨音和颤音",
+      "marks": [
+        "雄鸟上体灰色，胸腹部橙栗色",
+        "雌鸟上体橄榄褐色，胸腹部白色具褐色纵纹",
+        "白色眉纹和颏纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus obscurus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "橙",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "eyebrow": "白",
+        "throat": "白",
+        "breast": "橙",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "清脆的颤音鸣唱，叫声为细薄的tseep",
+      "marks": [
+        "白色眉纹",
+        "白色喉部",
+        "橙红色胸侧",
+        "灰色头顶"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Turdus feae": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐灰",
+        "throat": "白",
+        "breast": "橙褐",
+        "belly": "白",
+        "flanks": "橙褐",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮多变的鸣唱，常发出尖锐的‘tseee’或‘chak’警戒声",
+      "marks": [
+        "白色喉部与深色纵纹",
+        "橙褐色胸带",
+        "白色腹部",
+        "灰色眉纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Muscicapa griseisticta": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "白",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "breast": "灰白",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "空中"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "细弱高音叫声",
+      "marks": [
+        "胸腹部密布灰褐色纵纹",
+        "白色眼圈",
+        "翼上具浅色翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Muscicapa sibirica": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "breast": "灰褐"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "细弱高音的叫声",
+      "marks": [
+        "白色眼圈",
+        "胸腹部具灰褐色纵纹",
+        "翼上具浅色翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Muscicapa dauurica": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "褐",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "灰褐",
+        "wing": "褐",
+        "belly": "白",
+        "breast": "灰",
+        "eye": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "细弱而尖的叫声，常为‘tsip’或‘tick’声",
+      "marks": [
+        "眼周白色眼圈",
+        "翼上具浅色翼斑",
+        "胸及两胁灰褐色",
+        "腹部白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Cyanoptila cumatilis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "白"
+      ],
+      "part_colors": {
+        "head": "蓝",
+        "breast": "蓝",
+        "belly": "白",
+        "wing": "蓝黑",
+        "tail": "蓝黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆婉转的鸣唱",
+      "marks": [
+        "雄鸟上体琉璃蓝色",
+        "腹部白色",
+        "脸部和喉部黑色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Luscinia svecica": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "蓝"
+      ],
+      "part_colors": {
+        "throat": "蓝",
+        "breast": "红",
+        "upperparts": "褐",
+        "belly": "白",
+        "tail": "红"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "树林"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "婉转多变的鸣唱，常模仿其他鸟叫",
+      "marks": [
+        "喉部蓝色带红色或白色斑块",
+        "尾羽基部红色",
+        "白色眉纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Calliope calliope": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "红"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "throat": "红",
+        "breast": "白",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "湿地"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "婉转多变的鸣唱，常模仿其他鸟叫",
+      "marks": [
+        "喉部红色斑块",
+        "白色眉纹",
+        "白色髭纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Myophonus caeruleus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "蓝",
+        "紫",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "紫蓝",
+        "wing": "紫蓝",
+        "tail": "黑"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "响亮而多变的鸣叫，常似金属声或哨音",
+      "marks": [
+        "通体深紫蓝色",
+        "嘴黑色",
+        "脚黑色",
+        "常活动于溪流岩石间"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Larvivora cyane": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "蓝",
+        "back": "蓝",
+        "wing": "蓝",
+        "belly": "白",
+        "face": "黑",
+        "flank": "橙"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "细弱而高的鸣唱，常发出tick声",
+      "marks": [
+        "雄鸟上体蓝色，脸和胸侧黑色，腹部白色",
+        "雌鸟上体橄榄褐色，喉胸淡皮黄色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Larvivora sibilans": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "face": "灰白",
+        "throat": "白",
+        "breast": "灰褐",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "红"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮婉转的鸣唱，似金丝雀般连续颤音",
+      "marks": [
+        "尾羽红褐色",
+        "白色眉纹",
+        "灰色脸颊",
+        "白色喉部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ficedula zanthopygia": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "黄",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "eyebrow": "白",
+        "throat": "黑",
+        "breast": "白",
+        "belly": "黄",
+        "back": "黑",
+        "rump": "黄",
+        "wing": "黑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的鸣叫",
+      "marks": [
+        "白色眉纹",
+        "黄色腰和腹部",
+        "黑色头部和背部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ficedula elisae": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黄",
+        "绿",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "绿",
+        "breast": "黄",
+        "belly": "白",
+        "wing": "灰褐",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "细弱而清脆的鸣叫",
+      "marks": [
+        "背部橄榄绿色",
+        "下体黄色",
+        "白色眉纹",
+        "翼上白斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ficedula mugimaki": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "橙",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "throat": "橙",
+        "breast": "橙",
+        "belly": "白",
+        "wing": "黑",
+        "tail": "黑",
+        "eyebrow": "白"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的鸣叫",
+      "marks": [
+        "白色眉纹",
+        "橙红色喉胸",
+        "翼上白斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ficedula tricolor": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰蓝",
+        "throat": "白",
+        "breast": "橙褐",
+        "belly": "白",
+        "wing": "褐",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "细弱而清脆的叫声",
+      "marks": [
+        "白色眉纹",
+        "白色喉部",
+        "橙褐色胸部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Ficedula albicilla": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "橙"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "throat": "橙红",
+        "breast": "橙红",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "飞行"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "短促的滴答声或细弱的高音",
+      "marks": [
+        "喉部橙红色",
+        "白色眉纹",
+        "翼上白斑",
+        "尾羽基部白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Tarsiger cyanurus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "橙",
+        "白"
+      ],
+      "part_colors": {
+        "head": "蓝灰",
+        "back": "蓝",
+        "wing": "褐",
+        "tail": "蓝",
+        "throat": "白",
+        "breast": "橙",
+        "flank": "橙",
+        "belly": "白"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的哨音及颤音",
+      "marks": [
+        "红橙色胁部",
+        "蓝色尾羽",
+        "白色喉部",
+        "蓝灰色头部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phoenicurus fuliginosus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "黑",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "belly": "红褐",
+        "wing": "褐",
+        "tail": "红"
+      },
+      "behavior": [
+        "水栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的哨音和颤音",
+      "marks": [
+        "红褐色尾羽",
+        "常沿溪流活动",
+        "尾常上下摆动"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Phoenicurus auroreus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "橙",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "face": "黑",
+        "breast": "橙",
+        "belly": "橙",
+        "back": "褐",
+        "wing": "黑褐带白斑",
+        "tail": "橙"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食果"
+      ],
+      "voice": "清脆的哨音与颤音",
+      "marks": [
+        "雄鸟脸胸腹橙红",
+        "翼上白斑",
+        "尾羽橙红",
+        "雌鸟通体褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Monticola gularis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "蓝",
+        "橙",
+        "白"
+      ],
+      "part_colors": {
+        "head": "蓝灰",
+        "throat": "白",
+        "breast": "橙",
+        "belly": "橙",
+        "back": "蓝",
+        "wing": "黑褐",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "婉转鸣唱，叫声似哨音",
+      "marks": [
+        "白色喉斑",
+        "雄鸟蓝橙对比鲜明",
+        "雌鸟褐色具鳞状斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Saxicola maurus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "白",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "throat": "黑",
+        "breast": "橙棕",
+        "belly": "白",
+        "back": "褐",
+        "wing": "黑褐带白斑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "地栖",
+        "站立",
+        "觅食",
+        "鸣叫"
+      ],
+      "habitat": [
+        "灌丛",
+        "草坪",
+        "农田",
+        "湿地"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "短促的哨音与颤鸣",
+      "marks": [
+        "黑色头喉",
+        "白色颈侧斑",
+        "翼上白斑",
+        "橙棕色胸"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Prunella montanella": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "棕",
+        "褐",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "eyebrow": "棕黄",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "黄褐",
+        "flank": "棕褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "细弱高音叫声",
+      "marks": [
+        "棕黄色眉纹",
+        "头部深色纵纹",
+        "体羽具暗色纵纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Passer montanus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "crown": "栗褐",
+        "cheek": "白",
+        "throat": "黑",
+        "belly": "灰白",
+        "wing": "褐黑",
+        "back": "棕褐"
+      },
+      "behavior": [
+        "地栖",
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "建筑",
+        "农田",
+        "灌丛",
+        "树林",
+        "草坪"
+      ],
+      "diet": [
+        "杂食",
+        "食谷",
+        "食虫"
+      ],
+      "voice": "单调的啾啾声或叽叽喳喳的嘈杂叫声",
+      "marks": [
+        "白色脸颊具黑斑",
+        "黑色喉斑",
+        "栗褐色头顶",
+        "颈侧白色领环"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Dendronanthus indicus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "belly": "白",
+        "wing": "黑褐带白",
+        "breast": "黑",
+        "eyebrow": "白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "响亮而有节奏的叫声",
+      "marks": [
+        "白色眉纹",
+        "胸部黑色横带",
+        "翼上白色翼斑",
+        "尾羽褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Motacilla cinerea": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "黄",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "灰",
+        "wing": "灰黑",
+        "belly": "黄",
+        "tail": "黑白"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的tsi-tsi声",
+      "marks": [
+        "黄色腹部",
+        "灰色背部",
+        "白色眉纹",
+        "长尾不停摆动",
+        "外侧尾羽白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Motacilla citreola": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黄",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黄",
+        "back": "灰",
+        "belly": "黄",
+        "wing": "灰黑白",
+        "tail": "黑白"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "水域",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "清脆的tsip或tsi-tsip叫声",
+      "marks": [
+        "黄色头部",
+        "灰色背部",
+        "白色眉纹",
+        "黑色翼羽",
+        "白色外侧尾羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Motacilla tschutschensis": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黄",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "灰",
+        "belly": "黄",
+        "wing": "黑褐",
+        "tail": "黑白"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "水域",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的tsi-tsi声",
+      "marks": [
+        "黄色腹部",
+        "白色眉纹",
+        "尾羽黑白相间",
+        "常上下摆动尾部"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Motacilla alba": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黑",
+        "白",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "白",
+        "face": "白",
+        "throat": "黑",
+        "breast": "黑",
+        "belly": "白",
+        "back": "灰",
+        "wing": "黑白",
+        "tail": "黑白"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "食虫"
+      ],
+      "voice": "尖锐的“唧唧”声或“tsi-tsi”声",
+      "marks": [
+        "黑白相间头部图案",
+        "白色眉纹",
+        "黑色喉部",
+        "灰色背部",
+        "白色腹部",
+        "黑白翼纹",
+        "外侧尾羽白色",
+        "行走时尾部上下摆动"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anthus richardi": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "wing": "褐",
+        "belly": "白",
+        "breast": "棕",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "草坪",
+        "农田",
+        "湿地",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食谷"
+      ],
+      "voice": "响亮而刺耳的叫声，似‘chirrup’或‘tseep’",
+      "marks": [
+        "眉纹白色",
+        "胸部纵纹",
+        "尾羽外侧白色",
+        "后爪长而弯曲"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anthus hodgsoni": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "棕"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "belly": "白",
+        "breast": "棕",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "飞行"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "尖锐的“tsip”声或悦耳鸣唱",
+      "marks": [
+        "白色眉纹",
+        "背部纵纹",
+        "胸部纵纹",
+        "后爪长"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anthus cervinus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "红"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "throat": "红",
+        "breast": "红",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "湿地",
+        "农田",
+        "草坪",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食谷"
+      ],
+      "voice": "尖锐的 'tsip' 或 'tseep' 叫声",
+      "marks": [
+        "繁殖期喉部和胸部呈红色",
+        "眉纹浅色",
+        "背部纵纹",
+        "外侧尾羽白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anthus rubescens": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "back": "褐",
+        "belly": "黄",
+        "breast": "黄",
+        "wing": "褐",
+        "tail": "褐",
+        "leg": "黄"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "飞行",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "草坪",
+        "湿地",
+        "农田",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "尖锐的tsip或tseep声",
+      "marks": [
+        "背部纵纹",
+        "胸腹部黄色",
+        "外侧尾羽白色",
+        "后爪长而弯曲"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anthus spinoletta": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "灰",
+        "白"
+      ],
+      "part_colors": {
+        "head": "灰褐",
+        "back": "褐",
+        "wing": "褐白",
+        "belly": "白",
+        "breast": "淡褐",
+        "leg": "暗褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "湿地",
+        "水域",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "尖锐的tsip声及婉转鸣唱",
+      "marks": [
+        "眉纹白色",
+        "外侧尾羽白色",
+        "后爪长而弯曲",
+        "胸部纵纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Fringilla montifringilla": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "橙",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "back": "褐",
+        "breast": "橙",
+        "belly": "白",
+        "wing": "黑白"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "集群",
+        "鸣叫"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "响亮鼻音叫声",
+      "marks": [
+        "白色腰",
+        "橙色胸",
+        "翼上白斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Coccothraustes coccothraustes": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "face": "黑",
+        "belly": "灰白",
+        "wing": "黑褐带白",
+        "tail": "黑褐带白"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "食果"
+      ],
+      "voice": "短促尖锐的金属音叫声",
+      "marks": [
+        "粗壮锥形大嘴",
+        "黑色眼先与喉斑",
+        "翼上白色横带",
+        "尾羽末端白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Eophona personata": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "黑",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "灰",
+        "wing": "黑灰",
+        "bill": "黄"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "食果"
+      ],
+      "voice": "响亮而富音调的哨音",
+      "marks": [
+        "黑色头部",
+        "黄色粗大喙",
+        "灰色身体",
+        "翼上白斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Eophona migratoria": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "黑",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "bill": "黄",
+        "body": "灰褐",
+        "wing": "黑",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "响亮而悦耳的哨音",
+      "marks": [
+        "粗壮的黄色喙",
+        "黑色尾羽",
+        "雄鸟头部黑色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Carpodacus erythrinus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "红",
+        "褐",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "红",
+        "breast": "红",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "响亮悦耳的哨音",
+      "marks": [
+        "雄鸟头胸红色",
+        "雌鸟橄榄褐色",
+        "粗短圆锥形喙"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Chloris sinica": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黄",
+        "褐",
+        "灰"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "face": "黄",
+        "breast": "褐",
+        "belly": "白",
+        "wing": "黑黄",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫"
+      ],
+      "voice": "清脆的鸣叫和颤音",
+      "marks": [
+        "翼上具亮黄色斑块",
+        "尾羽基部黄色",
+        "喙短粗呈圆锥形"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Acanthis flammea": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "红"
+      ],
+      "part_colors": {
+        "head": "红",
+        "breast": "红",
+        "belly": "白",
+        "rump": "白",
+        "wing": "褐白",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "飞行时发出清脆的“tett-tett”声，鸣唱为快速颤音",
+      "marks": [
+        "额部红色斑块",
+        "胸部粉红色",
+        "腰部白色",
+        "翼上具白色翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Loxia curvirostra": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "红",
+        "褐",
+        "绿"
+      ],
+      "part_colors": {
+        "head": "红或绿",
+        "breast": "红或绿",
+        "belly": "灰白",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林"
+      ],
+      "diet": [
+        "食谷"
+      ],
+      "voice": "尖锐的 kip-kip 叫声，类似金属声",
+      "marks": [
+        "上下嘴交叉，尖端互错",
+        "雄鸟红色，雌鸟黄绿色",
+        "翼羽和尾羽褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Spinus spinus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黄",
+        "绿",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "breast": "黄",
+        "belly": "白",
+        "back": "绿",
+        "wing": "黑黄",
+        "tail": "黑黄"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食谷",
+        "食虫"
+      ],
+      "voice": "清脆的滴答声和颤音",
+      "marks": [
+        "黑色顶冠",
+        "黄色翼斑",
+        "黑色翼羽",
+        "黄色腰"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza elegans": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "黄",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "throat": "黄",
+        "breast": "黑",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "清脆的鸣叫声",
+      "marks": [
+        "黄色喉部",
+        "黑色胸带",
+        "头部黑色带黄色眉纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza chrysophrys": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "黑褐具黄眉纹",
+        "belly": "白",
+        "wing": "褐具白斑",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫"
+      ],
+      "voice": "短促的嘁嘁声或清脆鸣唱",
+      "marks": [
+        "黄色眉纹",
+        "白色下体",
+        "头部黑褐色纵纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza tristrami": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "supercilium": "白",
+        "throat": "黑",
+        "breast": "褐",
+        "belly": "白",
+        "wing": "褐黑",
+        "tail": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "树栖"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食"
+      ],
+      "voice": "清脆的鸣唱，常发出细弱的叫声",
+      "marks": [
+        "白色眉纹",
+        "黑色头侧",
+        "白色喉部",
+        "胸带褐色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza rutila": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黄"
+      ],
+      "part_colors": {
+        "head": "栗红",
+        "throat": "黄",
+        "breast": "栗红",
+        "belly": "黄",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫"
+      ],
+      "voice": "短促的tsip声及多变的鸣唱",
+      "marks": [
+        "繁殖期雄鸟头、喉、胸栗红色",
+        "腹部黄色",
+        "背及翼褐色",
+        "雌鸟及非繁殖期雄鸟色暗具纵纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza aureola": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "黄",
+        "褐",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "throat": "黄",
+        "breast": "黄",
+        "belly": "黄",
+        "back": "褐",
+        "wing": "褐白",
+        "flank": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫"
+      ],
+      "voice": "短促而清脆的叫声",
+      "marks": [
+        "繁殖期雄鸟胸腹部亮黄色",
+        "头部黑色面罩",
+        "翼上具白色翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza pusilla": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "棕褐带黑褐色纵纹，具浅色眉纹和颊纹",
+        "back": "棕褐色带黑褐色纵纹",
+        "wing": "褐色带浅色翼斑",
+        "belly": "白色或浅皮黄色，胸侧具褐色纵纹",
+        "tail": "褐色"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "灌丛",
+        "树林",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "短促细弱的‘tsip’或‘zik’声，繁殖期鸣唱为简单重复的细碎音节",
+      "marks": [
+        "头部红褐色，具浅色眉纹和深色颊纹",
+        "胸侧和胁部具褐色纵纹",
+        "体型小，尾较短"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza spodocephala": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "褐",
+        "黄"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "back": "褐",
+        "breast": "黄",
+        "belly": "黄白",
+        "wing": "褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "灌丛",
+        "湿地",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "清脆的鸣叫声",
+      "marks": [
+        "头部灰色",
+        "胸腹部黄色",
+        "背部褐色纵纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Emberiza cioides": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "棕褐带黑白色纹",
+        "face": "白色眉纹与黑色侧冠纹",
+        "breast": "棕褐",
+        "belly": "白",
+        "wing": "褐色带白斑",
+        "tail": "黑褐"
+      },
+      "behavior": [
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "灌丛",
+        "草坪",
+        "农田"
+      ],
+      "diet": [
+        "食谷",
+        "食虫",
+        "杂食"
+      ],
+      "voice": "清脆的鸣唱，常从灌丛顶端发出",
+      "marks": [
+        "头部三道黑白纵纹",
+        "白色眉纹",
+        "栗红色肩斑",
+        "外侧尾羽白色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anser cygnoides domestica": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "白",
+        "灰",
+        "褐"
+      ],
+      "part_colors": {
+        "head": "褐",
+        "neck": "褐",
+        "body": "白",
+        "wing": "灰",
+        "bill": "橙",
+        "leg": "橙"
+      },
+      "behavior": [
+        "地栖",
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田",
+        "草坪",
+        "建筑"
+      ],
+      "diet": [
+        "杂食",
+        "食谷"
+      ],
+      "voice": "响亮嘶哑的鸣叫",
+      "marks": [
+        "喙基肉瘤",
+        "颈部深色纵纹",
+        "体型粗壮"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Cairina moschata": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "body": "黑",
+        "wing": "黑绿",
+        "face": "红",
+        "bill": "红"
+      },
+      "behavior": [
+        "地栖",
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田",
+        "树林"
+      ],
+      "diet": [
+        "杂食",
+        "食谷",
+        "食虫"
+      ],
+      "voice": "低哑嘶嘶声或轻柔咕噜声",
+      "marks": [
+        "面部裸露红色皮肤",
+        "眼周及喙基红色疣状突起",
+        "翼镜绿色光泽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Columba livia": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "灰",
+        "黑",
+        "蓝"
+      ],
+      "part_colors": {
+        "head": "灰",
+        "neck": "灰",
+        "breast": "灰",
+        "belly": "灰",
+        "wing": "灰",
+        "tail": "灰",
+        "eye": "橙",
+        "cere": "白",
+        "feet": "红"
+      },
+      "behavior": [
+        "地栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "建筑",
+        "农田",
+        "草坪",
+        "空中"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "咕咕声",
+      "marks": [
+        "颈部金属光泽",
+        "翅膀两道黑斑",
+        "尾端黑带",
+        "白色蜡膜"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Melopsittacus undulatus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "黑"
+      ],
+      "part_colors": {
+        "head": "黄",
+        "face": "蓝",
+        "back": "黄绿",
+        "wing": "黑黄",
+        "tail": "蓝"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食谷",
+        "食果"
+      ],
+      "voice": "清脆多变的啁啾声",
+      "marks": [
+        "头部及背部具黑色波浪状横纹",
+        "尾羽中央长而尖"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Nymphicus hollandicus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "灰",
+        "黄",
+        "橙"
+      ],
+      "part_colors": {
+        "head": "黄",
+        "face": "橙",
+        "body": "灰",
+        "wing": "灰白",
+        "tail": "灰"
+      },
+      "behavior": [
+        "树栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "攀爬"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食谷",
+        "食果",
+        "杂食"
+      ],
+      "voice": "多变哨音与尖锐叫声",
+      "marks": [
+        "橙红色颊斑",
+        "头顶黄色冠羽",
+        "长尾羽",
+        "白色翼斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Gracupica nigricollis": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "白"
+      ],
+      "part_colors": {
+        "head": "白",
+        "neck": "黑",
+        "body": "白",
+        "wing": "黑白",
+        "tail": "黑",
+        "eye": "黑",
+        "bill": "黑",
+        "leg": "黄"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "草坪",
+        "建筑",
+        "农田"
+      ],
+      "diet": [
+        "食虫",
+        "食谷",
+        "杂食",
+        "食果"
+      ],
+      "voice": "响亮多变，善仿其他鸟叫",
+      "marks": [
+        "黑色颈环",
+        "白色头部",
+        "白色眼圈",
+        "黄色眼周裸皮"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Leiothrix lutea": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "绿",
+        "黄",
+        "红"
+      ],
+      "part_colors": {
+        "bill": "红",
+        "head": "橄榄绿",
+        "eye_ring": "黄",
+        "throat": "黄",
+        "breast": "橙红",
+        "belly": "黄绿",
+        "wing": "红黄",
+        "tail": "褐"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "食果",
+        "杂食"
+      ],
+      "voice": "清脆悦耳的鸣叫",
+      "marks": [
+        "红色嘴",
+        "黄色眼圈",
+        "翼部红黄斑"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Pycnonotus jocosus": {
+    "features": {
+      "size": "小型",
+      "colors": [
+        "褐",
+        "白",
+        "红"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "cheek": "红",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "tail": "黑"
+      },
+      "behavior": [
+        "树栖",
+        "觅食",
+        "鸣叫",
+        "集群"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛",
+        "农田",
+        "建筑"
+      ],
+      "diet": [
+        "食果",
+        "食虫",
+        "食蜜",
+        "杂食"
+      ],
+      "voice": "清脆多变鸣叫",
+      "marks": [
+        "红色耳斑",
+        "黑色冠羽",
+        "白色脸颊"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Garrulax canorus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "back": "棕褐",
+        "wing": "棕褐",
+        "belly": "白",
+        "eye": "白色眼圈"
+      },
+      "behavior": [
+        "树栖",
+        "地栖",
+        "鸣叫",
+        "觅食"
+      ],
+      "habitat": [
+        "树林",
+        "灌丛"
+      ],
+      "diet": [
+        "食虫",
+        "杂食"
+      ],
+      "voice": "婉转多变，善鸣叫",
+      "marks": [
+        "白色眼圈",
+        "眼后延伸的白色眉纹"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Anser cygnoides": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "褐",
+        "棕",
+        "白"
+      ],
+      "part_colors": {
+        "head": "棕褐",
+        "neck": "棕褐",
+        "belly": "白",
+        "back": "褐",
+        "wing": "褐",
+        "bill": "黑",
+        "leg": "橙"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "农田",
+        "空中"
+      ],
+      "diet": [
+        "食谷",
+        "杂食"
+      ],
+      "voice": "响亮鼻音似喇叭声",
+      "marks": [
+        "黑色长喙",
+        "喙基白纹",
+        "颈后深色纵纹",
+        "白色腹羽"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Cygnus atratus": {
+    "features": {
+      "size": "大型",
+      "colors": [
+        "黑",
+        "红"
+      ],
+      "part_colors": {
+        "head": "黑",
+        "neck": "黑",
+        "body": "黑",
+        "wing": "黑",
+        "bill": "红",
+        "eye": "红"
+      },
+      "behavior": [
+        "水栖",
+        "飞行",
+        "觅食",
+        "鸣叫",
+        "集群",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地"
+      ],
+      "diet": [
+        "杂食"
+      ],
+      "voice": "响亮而富有变化的号角声",
+      "marks": [
+        "红色喙带白色尖端",
+        "红色虹膜",
+        "颈部弯曲呈S形",
+        "羽毛边缘卷曲"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  },
+  "Gallinula chloropus": {
+    "features": {
+      "size": "中型",
+      "colors": [
+        "黑",
+        "红",
+        "黄"
+      ],
+      "part_colors": {
+        "头部": "黑",
+        "颈部": "黑",
+        "背部": "褐黑",
+        "胸部": "灰蓝",
+        "腹部": "灰黑",
+        "翅膀": "褐黑",
+        "尾部": "黑白",
+        "喙": "红黄",
+        "额甲": "红",
+        "腿脚": "绿黄",
+        "体侧": "白"
+      },
+      "behavior": [
+        "水栖",
+        "地栖",
+        "觅食",
+        "鸣叫",
+        "潜泳",
+        "飞行",
+        "站立"
+      ],
+      "habitat": [
+        "水域",
+        "湿地",
+        "灌丛",
+        "农田"
+      ],
+      "diet": [
+        "杂食",
+        "食虫",
+        "食谷"
+      ],
+      "voice": "响亮多变的咯咯声、尖哨声及咔嗒声",
+      "marks": [
+        "额甲红色",
+        "喙端黄色",
+        "体侧具白色纵纹",
+        "尾下覆羽白色",
+        "脚黄绿色"
+      ]
+    },
+    "confidence": {
+      "features": 0.8
+    }
+  }
+}

@@ -1,0 +1,5331 @@
+[
+  {
+    "no": 1,
+    "name_cn": "大天鹅",
+    "name_en": "Whooper Swan",
+    "name_sci": "Cygnus cygnus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "冬",
+        "observers": [
+          "王奥"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "冬"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "王奥，2023冬"
+  },
+  {
+    "no": 2,
+    "name_cn": "短嘴豆雁",
+    "name_en": "Tundra Bean Goose",
+    "name_sci": "Anser serrirostris",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "NE",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王浚丞"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "王浚丞, 2022春"
+  },
+  {
+    "no": 3,
+    "name_cn": "豆雁",
+    "name_en": "Taiga Bean Goose",
+    "name_sci": "Anser fabalis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王浚丞"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "王浚丞, 2022春"
+  },
+  {
+    "no": 4,
+    "name_cn": "鸳鸯",
+    "name_en": "Mandarin Duck",
+    "name_sci": "Aix galericulata",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 5,
+    "name_cn": "赤麻鸭",
+    "name_en": "Ruddy Shelduck",
+    "name_sci": "Tadorna ferruginea",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2010,
+        "season": "春",
+        "observers": [
+          "北大鸟调组"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "春",
+        "observers": [
+          "刘天晟"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "秋",
+        "observers": [
+          "薛劭翀"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王奥"
+        ]
+      }
+    ],
+    "record_count": 4,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2010,
+      2021,
+      2022
+    ],
+    "raw_note": "北大鸟调组, 2010春; 刘天晟, 2021春; 薛劭翀, 2021秋; 王奥, 2022春"
+  },
+  {
+    "no": 6,
+    "name_cn": "普通秋沙鸭",
+    "name_en": "Common Merganser",
+    "name_sci": "Mergus merganser",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "冬",
+        "observers": [
+          "布昕辰"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "冬"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "布昕辰, 2018冬"
+  },
+  {
+    "no": 7,
+    "name_cn": "绿头鸭",
+    "name_en": "Mallard",
+    "name_sci": "Anas platyrhynchos",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 8,
+    "name_cn": "针尾鸭",
+    "name_en": "Northern Pintail",
+    "name_sci": "Anas acuta",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "汪洋",
+          "靳翔宇",
+          "黄雅文",
+          "沈子杰",
+          "韩再铭"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "汪洋, 靳翔宇, 黄雅文, 沈子杰, 韩再铭等, 2022春"
+  },
+  {
+    "no": 9,
+    "name_cn": "绿翅鸭",
+    "name_en": "Green-winged Teal",
+    "name_sci": "Anas crecca",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "秋",
+        "observers": [
+          "清华鸟调组"
+        ]
+      },
+      {
+        "year": 2023,
+        "season": "秋",
+        "observers": [
+          "布昕辰"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2018,
+      2023
+    ],
+    "raw_note": "清华鸟调组, 2018秋; 布昕辰, 2023秋"
+  },
+  {
+    "no": 10,
+    "name_cn": "小䴙䴘",
+    "name_en": "Little Grebe",
+    "name_sci": "Tachybaptus ruficollis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 11,
+    "name_cn": "噪鹃",
+    "name_en": "Asian Koel",
+    "name_sci": "Eudynamys scolopaceus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2020,
+        "season": "夏",
+        "observers": [
+          "苏升民"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "夏",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2020,
+      2022
+    ],
+    "raw_note": "苏升民, 2020夏; 清华鸟调组, 2022夏"
+  },
+  {
+    "no": 12,
+    "name_cn": "北棕腹鹰鹃",
+    "name_en": "Northern Hawk-Cuckoo",
+    "name_sci": "Hierococcyx hyperythrus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [
+      "北鹰鹃"
+    ],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": [
+          "黄瀚晨"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2012
+    ],
+    "raw_note": "黄瀚晨, 2012春"
+  },
+  {
+    "no": 13,
+    "name_cn": "四声杜鹃",
+    "name_en": "Indian Cuckoo",
+    "name_sci": "Cuculus micropterus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 14,
+    "name_cn": "大杜鹃",
+    "name_en": "Common Cuckoo",
+    "name_sci": "Cuculus canorus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "孙伟"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "秋",
+        "observers": [
+          "清华鸟调组 (未成年鸟撞建筑死亡)"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2021
+    ],
+    "raw_note": "孙伟, 2015春; 清华鸟调组 (未成年鸟撞建筑死亡), 2021秋"
+  },
+  {
+    "no": 15,
+    "name_cn": "毛腿沙鸡",
+    "name_en": "Pallas's Sandgrouse",
+    "name_sci": "Syrrhaptes paradoxus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "杨瑞",
+          "曾子轩",
+          "杨屿涵"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "杨瑞, 曾子轩, 杨屿涵, 2022秋"
+  },
+  {
+    "no": 16,
+    "name_cn": "珠颈斑鸠",
+    "name_en": "Spotted Dove",
+    "name_sci": "Spilopelia chinensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 17,
+    "name_cn": "山斑鸠",
+    "name_en": "Oriental Turtle Dove",
+    "name_sci": "Streptopelia orientalis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 18,
+    "name_cn": "灰斑鸠",
+    "name_en": "Eurasian Collared Dove",
+    "name_sci": "Streptopelia decaocto",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2010,
+        "season": "春",
+        "observers": [
+          "北大鸟调组"
+        ]
+      },
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2010,
+      2015
+    ],
+    "raw_note": "北大鸟调组, 2010春; 清华鸟调组, 2015春, 2025春"
+  },
+  {
+    "no": 19,
+    "name_cn": "黑水鸡",
+    "name_en": "Common Moorhen",
+    "name_sci": "Gallinula chloropus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2019,
+        "season": "秋",
+        "observers": [
+          "刘天晟"
+        ]
+      },
+      {
+        "year": 2020,
+        "season": "夏",
+        "observers": [
+          "“YzV”(B站)"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "冬",
+        "observers": [
+          "高长宁"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "冬",
+      "夏",
+      "秋"
+    ],
+    "observed_years": [
+      2019,
+      2020,
+      2024
+    ],
+    "raw_note": "刘天晟, 2019秋; “YzV”(B站), 2020夏; 高长宁, 2024冬"
+  },
+  {
+    "no": 20,
+    "name_cn": "白骨顶",
+    "name_en": "Eurasian Coot",
+    "name_sci": "Fulica atra",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [
+      "骨顶鸡"
+    ],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "秋",
+        "observers": [
+          "布昕辰"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "布昕辰, 2023秋"
+  },
+  {
+    "no": 21,
+    "name_cn": "丘鹬",
+    "name_en": "Eurasian Woodcock",
+    "name_sci": "Scolopax rusticola",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "苏升民",
+          "郭开平"
+        ]
+      },
+      {
+        "year": 2019,
+        "season": "春",
+        "observers": [
+          "张东元"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "布昕辰",
+          "王奥",
+          "邢家华",
+          "薛嘉祈",
+          "薛劭翀 (羽毛记录)"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "春",
+        "observers": [
+          "王志奎"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "秋",
+        "observers": [
+          "Juanjo"
+        ]
+      },
+      {
+        "year": 2025,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 6,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2019,
+      2022,
+      2024,
+      2025
+    ],
+    "raw_note": "苏升民, 郭开平, 2015春; 张东元, 2019春; 布昕辰, 王奥, 邢家华, 薛嘉祈, 薛劭翀 (羽毛记录), 2022春; 王志奎, 2024春; Juanjo, 2024秋; 清华鸟调组, 2025春"
+  },
+  {
+    "no": 22,
+    "name_cn": "针尾沙锥",
+    "name_en": "Pin-tailed Snipe",
+    "name_sci": "Gallinago stenura",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "夏",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2017
+    ],
+    "raw_note": "Ben Wielstra, 2017夏"
+  },
+  {
+    "no": 23,
+    "name_cn": "扇尾沙锥",
+    "name_en": "Common Snipe",
+    "name_sci": "Gallinago gallinago",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2021,
+        "season": "春",
+        "observers": [
+          "Grady Singleton"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王奥"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2021,
+      2022
+    ],
+    "raw_note": "Grady Singleton, 2021春; 王奥, 2022春"
+  },
+  {
+    "no": 24,
+    "name_cn": "矶鹬",
+    "name_en": "Common Sandpiper",
+    "name_sci": "Actitis hypoleucos",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "曾子轩",
+          "王奥",
+          "杨屿涵"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "春",
+        "observers": [
+          "彭楚尧"
+        ]
+      },
+      {
+        "year": 2026,
+        "season": "春",
+        "observers": [
+          "曾子轩"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2022,
+      2024,
+      2026
+    ],
+    "raw_note": "曾子轩, 王奥, 杨屿涵, 2022秋; 彭楚尧, 2024春; 曾子轩, 2026春"
+  },
+  {
+    "no": 25,
+    "name_cn": "白腰草鹬",
+    "name_en": "Green Sandpiper",
+    "name_sci": "Tringa ochropus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": [
+          "黄瀚晨"
+        ]
+      },
+      {
+        "year": 2016,
+        "season": "冬",
+        "observers": [
+          "Richard Davis"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "冬",
+      "春"
+    ],
+    "observed_years": [
+      2012,
+      2016
+    ],
+    "raw_note": "黄瀚晨, 2012春; Richard Davis, 2016冬"
+  },
+  {
+    "no": 26,
+    "name_cn": "黄脚三趾鹑",
+    "name_en": "Yellow-legged Buttonquail",
+    "name_sci": "Turnix tanki",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": [
+          "罗青青"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2012
+    ],
+    "raw_note": "罗青青, 2012春"
+  },
+  {
+    "no": 27,
+    "name_cn": "蒙古银鸥",
+    "name_en": "Mongolian Gull",
+    "name_sci": "Larus mongolicus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "NE",
+    "aliases": [
+      "西伯利亚银鸥"
+    ],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "春",
+        "observers": [
+          "王浚丞"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "王浚丞, 2018春, 2022春"
+  },
+  {
+    "no": 28,
+    "name_cn": "黑鹳",
+    "name_en": "Black Stork",
+    "name_sci": "Ciconia nigra",
+    "group": "wild",
+    "nfga": "I",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "夏",
+        "observers": [
+          "Richard Davis"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "冬",
+        "observers": []
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "冬",
+      "夏"
+    ],
+    "observed_years": [
+      2017,
+      2022
+    ],
+    "raw_note": "Richard Davis, 2017夏; 2022冬"
+  },
+  {
+    "no": 29,
+    "name_cn": "普通鸬鹚",
+    "name_en": "Great Cormorant",
+    "name_sci": "Phalacrocorax carbo",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": null,
+        "season": null,
+        "observers": [
+          "梁立军"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "秋",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2021
+    ],
+    "raw_note": "梁立军; 清华鸟调组, 2021秋"
+  },
+  {
+    "no": 30,
+    "name_cn": "黄苇鳽",
+    "name_en": "Yellow Bittern",
+    "name_sci": "Botaurus sinensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2025,
+        "season": "夏",
+        "observers": [
+          "陈功",
+          "夏奇"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2025
+    ],
+    "raw_note": "陈功, 夏奇, 2025秋"
+  },
+  {
+    "no": 31,
+    "name_cn": "白鹭",
+    "name_en": "Little Egret",
+    "name_sci": "Egretta garzetta",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [
+      "小白鹭"
+    ],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 32,
+    "name_cn": "夜鹭",
+    "name_en": "Black-crowned Night Heron",
+    "name_sci": "Nycticorax nycticorax",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 33,
+    "name_cn": "池鹭",
+    "name_en": "Chinese Pond Heron",
+    "name_sci": "Ardeola bacchus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 34,
+    "name_cn": "大白鹭",
+    "name_en": "Great Egret",
+    "name_sci": "Ardea alba",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": [
+          "黄瀚晨"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2012
+    ],
+    "raw_note": "黄瀚晨, 2012春"
+  },
+  {
+    "no": 35,
+    "name_cn": "中白鹭",
+    "name_en": "Medium Egret",
+    "name_sci": "Ardea intermedia",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "王志奎"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "王志奎, 2022秋"
+  },
+  {
+    "no": 36,
+    "name_cn": "牛背鹭",
+    "name_en": "Eastern Cattle Egret",
+    "name_sci": "Ardea coromanda",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "NE",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "夏",
+        "observers": [
+          "王奥"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "王奥, 2022夏"
+  },
+  {
+    "no": 37,
+    "name_cn": "苍鹭",
+    "name_en": "Grey Heron",
+    "name_sci": "Ardea cinerea",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2016,
+        "season": "春",
+        "observers": [
+          "赵敏"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2016
+    ],
+    "raw_note": "赵敏, 2016春"
+  },
+  {
+    "no": 38,
+    "name_cn": "普通夜鹰",
+    "name_en": "Grey Nightjar",
+    "name_sci": "Caprimulgus jotaka",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "春",
+        "observers": [
+          "赵翔宇",
+          "何文博"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2017
+    ],
+    "raw_note": "赵翔宇, 何文博, 2017春"
+  },
+  {
+    "no": 39,
+    "name_cn": "白腰雨燕",
+    "name_en": "Fork-tailed Swift",
+    "name_sci": "Apus pacificus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "夏",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王奥"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "夏",
+      "春"
+    ],
+    "observed_years": [
+      2017,
+      2022
+    ],
+    "raw_note": "Ben Wielstra, 2017夏; 王奥, 2022春"
+  },
+  {
+    "no": 40,
+    "name_cn": "普通雨燕",
+    "name_en": "Common Swift",
+    "name_sci": "Apus apus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 41,
+    "name_cn": "纵纹腹小鸮",
+    "name_en": "Little Owl",
+    "name_sci": "Athene noctua",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "苏升民"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "曾子轩"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2013,
+      2015,
+      2022
+    ],
+    "raw_note": "Ben Wielstra, 2013秋; 苏升民, 2015春; 曾子轩, 2022秋"
+  },
+  {
+    "no": 42,
+    "name_cn": "红角鸮",
+    "name_en": "Oriental Scops Owl",
+    "name_sci": "Otus sunia",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 43,
+    "name_cn": "短耳鸮",
+    "name_en": "Short-eared Owl",
+    "name_sci": "Asio flammeus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "王志奎"
+        ]
+      },
+      {
+        "year": 2025,
+        "season": "春",
+        "observers": [
+          "徐茂程"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2022,
+      2025
+    ],
+    "raw_note": "王志奎, 2022秋; 徐茂程, 2025春"
+  },
+  {
+    "no": 44,
+    "name_cn": "雕鸮",
+    "name_en": "Eurasian Eagle-Owl",
+    "name_sci": "Bubo bubo",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2024,
+        "season": "冬",
+        "observers": [
+          "刘和磊"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "冬"
+    ],
+    "observed_years": [
+      2024
+    ],
+    "raw_note": "刘和磊, 2024冬"
+  },
+  {
+    "no": 45,
+    "name_cn": "凤头蜂鹰",
+    "name_en": "Crested Honey Buzzard",
+    "name_sci": "Pernis ptilorhynchus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 46,
+    "name_cn": "秃鹫",
+    "name_en": "Cinereous Vulture",
+    "name_sci": "Aegypius monachus",
+    "group": "wild",
+    "nfga": "I",
+    "iucn": "NT",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2024,
+        "season": "秋",
+        "observers": [
+          "沈子杰"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2024
+    ],
+    "raw_note": "沈子杰, 2024秋"
+  },
+  {
+    "no": 47,
+    "name_cn": "短趾雕",
+    "name_en": "Short-toed Snake Eagle",
+    "name_sci": "Circaetus gallicus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2025,
+        "season": "秋",
+        "observers": [
+          "沈子杰"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2025
+    ],
+    "raw_note": "沈子杰, 2025秋"
+  },
+  {
+    "no": 48,
+    "name_cn": "乌雕",
+    "name_en": "Greater Spotted Eagle",
+    "name_sci": "Clanga clanga",
+    "group": "wild",
+    "nfga": "I",
+    "iucn": "VU",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": null,
+        "season": null,
+        "observers": [
+          "杨怿"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "杨屿涵"
+        ]
+      },
+      {
+        "year": 2025,
+        "season": "春",
+        "observers": [
+          "布昕辰"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2022,
+      2025
+    ],
+    "raw_note": "杨怿; 杨屿涵, 2022秋; 布昕辰, 2025春"
+  },
+  {
+    "no": 49,
+    "name_cn": "松雀鹰",
+    "name_en": "Besra",
+    "name_sci": "Tachyspiza virgata",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "冬",
+        "observers": [
+          "王志奎"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "冬"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "王志奎, 2023冬"
+  },
+  {
+    "no": 50,
+    "name_cn": "日本松雀鹰",
+    "name_en": "Japanese Sparrowhawk",
+    "name_sci": "Tachyspiza gularis",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "春",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "Ben Wielstra, 2018春"
+  },
+  {
+    "no": 51,
+    "name_cn": "赤腹鹰",
+    "name_en": "Chinese Sparrowhawk",
+    "name_sci": "Tachyspiza soloensis",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "Ben Wielstra, 2015秋"
+  },
+  {
+    "no": 52,
+    "name_cn": "雀鹰",
+    "name_en": "Eurasian Sparrowhawk",
+    "name_sci": "Accipiter nisus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 53,
+    "name_cn": "苍鹰",
+    "name_en": "Eurasian Goshawk",
+    "name_sci": "Astur gentilis",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2021,
+        "season": "秋",
+        "observers": [
+          "王奥",
+          "曾子轩"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2021
+    ],
+    "raw_note": "王奥, 曾子轩, 2021秋"
+  },
+  {
+    "no": 54,
+    "name_cn": "白尾鹞",
+    "name_en": "Hen Harrier",
+    "name_sci": "Circus cyaneus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王浚丞"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "王浚丞, 2022春"
+  },
+  {
+    "no": 55,
+    "name_cn": "鹊鹞",
+    "name_en": "Pied Harrier",
+    "name_sci": "Circus melanoleucos",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2026,
+        "season": "春",
+        "observers": [
+          "邓振天"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2026
+    ],
+    "raw_note": "邓振天, 2026春"
+  },
+  {
+    "no": 56,
+    "name_cn": "白腹鹞",
+    "name_en": "Eastern Marsh Harrier",
+    "name_sci": "Circus spilonotus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 57,
+    "name_cn": "黑鸢",
+    "name_en": "Black Kite",
+    "name_sci": "Milvus migrans",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "Ben Wielstra, 2018秋"
+  },
+  {
+    "no": 58,
+    "name_cn": "灰脸𫛭鹰",
+    "name_en": "Grey-faced Buzzard",
+    "name_sci": "Butastur indicus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2017
+    ],
+    "raw_note": "清华鸟调组, 2017春"
+  },
+  {
+    "no": 59,
+    "name_cn": "普通𫛭",
+    "name_en": "Eastern Buzzard",
+    "name_sci": "Buteo japonicus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 60,
+    "name_cn": "戴胜",
+    "name_en": "Common Hoopoe",
+    "name_sci": "Upupa epops",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 61,
+    "name_cn": "普通翠鸟",
+    "name_en": "Common Kingfisher",
+    "name_sci": "Alcedo atthis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 62,
+    "name_cn": "冠鱼狗",
+    "name_en": "Crested Kingfisher",
+    "name_sci": "Megaceryle lugubris",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "夏",
+        "observers": [
+          "李莉"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "李莉, 2023夏"
+  },
+  {
+    "no": 63,
+    "name_cn": "蚁䴕",
+    "name_en": "Eurasian Wryneck",
+    "name_sci": "Jynx torquilla",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": null,
+        "observers": [
+          "苏升民"
+        ]
+      },
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "孙伟"
+        ]
+      },
+      {
+        "year": 2019,
+        "season": "春",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2020,
+        "season": "春",
+        "observers": [
+          "郭开平"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 5,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2013,
+      2015,
+      2019,
+      2020,
+      2021
+    ],
+    "raw_note": "苏升民, 2013; 孙伟, 2015秋; Ben Wielstra, 2019春; 郭开平, 2020春; 清华鸟调组, 2021春, 2022春, 2023春"
+  },
+  {
+    "no": 64,
+    "name_cn": "灰头绿啄木鸟",
+    "name_en": "Grey-headed Woodpecker",
+    "name_sci": "Picus canus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 65,
+    "name_cn": "星头啄木鸟",
+    "name_en": "Grey-capped Pygmy Woodpecker",
+    "name_sci": "Yungipicus canicapillus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 66,
+    "name_cn": "棕腹啄木鸟",
+    "name_en": "Rufous-bellied Woodpecker",
+    "name_sci": "Dendrocopos hyperythrus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 67,
+    "name_cn": "大斑啄木鸟",
+    "name_en": "Great Spotted Woodpecker",
+    "name_sci": "Dendrocopos major",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 68,
+    "name_cn": "红隼",
+    "name_en": "Common Kestrel",
+    "name_sci": "Falco tinnunculus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 69,
+    "name_cn": "红脚隼",
+    "name_en": "Amur Falcon",
+    "name_sci": "Falco amurensis",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 70,
+    "name_cn": "燕隼",
+    "name_en": "Eurasian Hobby",
+    "name_sci": "Falco subbuteo",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": "夏",
+        "observers": [
+          "孟梓"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2013
+    ],
+    "raw_note": "孟梓, 2013夏"
+  },
+  {
+    "no": 71,
+    "name_cn": "游隼",
+    "name_en": "Peregrine Falcon",
+    "name_sci": "Falco peregrinus",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 72,
+    "name_cn": "长尾山椒鸟",
+    "name_en": "Long-tailed Minivet",
+    "name_sci": "Pericrocotus ethologus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2019,
+        "season": "秋",
+        "observers": [
+          "郭开平"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "清华鸟调组"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "春",
+        "observers": [
+          "刘双祺",
+          "布昕辰",
+          "陈功"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2019,
+      2022,
+      2024
+    ],
+    "raw_note": "郭开平, 2019秋; 清华鸟调组, 2022秋; 刘双祺, 布昕辰, 陈功, 2024春"
+  },
+  {
+    "no": 73,
+    "name_cn": "灰山椒鸟",
+    "name_en": "Ashy Minivet",
+    "name_sci": "Pericrocotus divaricatus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2008,
+        "season": "春",
+        "observers": [
+          "邓橙"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2008
+    ],
+    "raw_note": "邓橙, 2008春"
+  },
+  {
+    "no": 74,
+    "name_cn": "黑枕黄鹂",
+    "name_en": "Black-naped Oriole",
+    "name_sci": "Oriolus chinensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2014,
+        "season": "春",
+        "observers": [
+          "“而已”(鸟网)"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王奥"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2014,
+      2022
+    ],
+    "raw_note": "“而已”(鸟网), 2014春; 王奥, 2022春"
+  },
+  {
+    "no": 75,
+    "name_cn": "发冠卷尾",
+    "name_en": "Hair-crested Drongo",
+    "name_sci": "Dicrurus hottentottus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2016,
+        "season": "夏",
+        "observers": [
+          "孙伟"
+        ]
+      },
+      {
+        "year": 2026,
+        "season": "秋",
+        "observers": [
+          "胡弋宸"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "夏",
+      "秋"
+    ],
+    "observed_years": [
+      2016,
+      2026
+    ],
+    "raw_note": "孙伟, 2016夏; 胡弋宸, 2026秋"
+  },
+  {
+    "no": 76,
+    "name_cn": "黑卷尾",
+    "name_en": "Black Drongo",
+    "name_sci": "Dicrurus macrocercus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 77,
+    "name_cn": "寿带",
+    "name_en": "Amur Paradise Flycatcher",
+    "name_sci": "Terpsiphone incei",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2014,
+        "season": "秋",
+        "observers": [
+          "孙伟"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2014
+    ],
+    "raw_note": "孙伟, 2014秋"
+  },
+  {
+    "no": 78,
+    "name_cn": "楔尾伯劳",
+    "name_en": "Chinese Grey Shrike",
+    "name_sci": "Lanius sphenocercus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": [
+          "黄瀚晨"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2012
+    ],
+    "raw_note": "黄瀚晨, 2012春"
+  },
+  {
+    "no": 79,
+    "name_cn": "虎纹伯劳",
+    "name_en": "Tiger Shrike",
+    "name_sci": "Lanius tigrinus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "郭开平"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "郭开平, 2015春"
+  },
+  {
+    "no": 80,
+    "name_cn": "棕背伯劳",
+    "name_en": "Long-tailed Shrike",
+    "name_sci": "Lanius schach",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "秋",
+        "observers": [
+          "王志奎"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "王志奎, 2022秋"
+  },
+  {
+    "no": 81,
+    "name_cn": "红尾伯劳",
+    "name_en": "Brown Shrike",
+    "name_sci": "Lanius cristatus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 82,
+    "name_cn": "牛头伯劳",
+    "name_en": "Bull-headed Shrike",
+    "name_sci": "Lanius bucephalus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": "秋",
+        "observers": [
+          "苏升民"
+        ]
+      },
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "郭开平"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2013,
+      2015
+    ],
+    "raw_note": "苏升民, 2013秋; 郭开平, 2015春"
+  },
+  {
+    "no": 83,
+    "name_cn": "红嘴蓝鹊",
+    "name_en": "Red-billed Blue Magpie",
+    "name_sci": "Urocissa erythroryncha",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": [
+          "黄瀚晨"
+        ]
+      },
+      {
+        "year": 2012,
+        "season": "夏",
+        "observers": [
+          "苏升民"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "夏",
+      "春"
+    ],
+    "observed_years": [
+      2012
+    ],
+    "raw_note": "黄瀚晨, 2012春; 苏升民, 2012夏"
+  },
+  {
+    "no": 84,
+    "name_cn": "灰喜鹊",
+    "name_en": "Azure-winged Magpie",
+    "name_sci": "Cyanopica cyanus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 85,
+    "name_cn": "喜鹊",
+    "name_en": "Oriental Magpie",
+    "name_sci": "Pica serica",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 86,
+    "name_cn": "达乌里寒鸦",
+    "name_en": "Daurian Jackdaw",
+    "name_sci": "Coloeus dauuricus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 87,
+    "name_cn": "秃鼻乌鸦",
+    "name_en": "Rook",
+    "name_sci": "Corvus frugilegus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2014,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "冬",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "冬",
+      "秋"
+    ],
+    "observed_years": [
+      2014,
+      2021
+    ],
+    "raw_note": "Ben Wielstra, 2014秋; 清华鸟调组, 2021冬"
+  },
+  {
+    "no": 88,
+    "name_cn": "白颈鸦",
+    "name_en": "Collared Crow",
+    "name_sci": "Corvus torquatus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "VU",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2025,
+        "season": "春",
+        "observers": [
+          "段思羽"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2025
+    ],
+    "raw_note": "段思羽, 2025春"
+  },
+  {
+    "no": 89,
+    "name_cn": "小嘴乌鸦",
+    "name_en": "Carrion Crow",
+    "name_sci": "Corvus corone",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 90,
+    "name_cn": "大嘴乌鸦",
+    "name_en": "Large-billed Crow",
+    "name_sci": "Corvus macrorhynchos",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 91,
+    "name_cn": "中华攀雀",
+    "name_en": "Chinese Penduline Tit",
+    "name_sci": "Remiz consobrinus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2014,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2014
+    ],
+    "raw_note": "Ben Wielstra, 2014秋"
+  },
+  {
+    "no": 92,
+    "name_cn": "大山雀",
+    "name_en": "Cinereous Tit",
+    "name_sci": "Parus cinereus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [
+      "远东山雀"
+    ],
+    "rename_note": "原“远东山雀”",
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": "原“远东山雀”"
+  },
+  {
+    "no": 93,
+    "name_cn": "黄腹山雀",
+    "name_en": "Yellow-bellied Tit",
+    "name_sci": "Periparus venustulus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 94,
+    "name_cn": "煤山雀",
+    "name_en": "Coal Tit",
+    "name_sci": "Periparus ater",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2010,
+        "season": "春",
+        "observers": [
+          "北大鸟调组"
+        ]
+      },
+      {
+        "year": 2023,
+        "season": "秋",
+        "observers": [
+          "清华鸟调组"
+        ]
+      },
+      {
+        "year": 2026,
+        "season": "秋",
+        "observers": [
+          "动协红外相机"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2010,
+      2023,
+      2026
+    ],
+    "raw_note": "北大鸟调组, 2010春; 清华鸟调组, 2023秋; 动协红外相机, 2026秋"
+  },
+  {
+    "no": 95,
+    "name_cn": "沼泽山雀",
+    "name_en": "Marsh Tit",
+    "name_sci": "Poecile palustris",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 96,
+    "name_cn": "褐头山雀",
+    "name_en": "Willow Tit",
+    "name_sci": "Poecile montanus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2009,
+        "season": "春",
+        "observers": [
+          "袁佐平"
+        ]
+      },
+      {
+        "year": 2014,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2009,
+      2014
+    ],
+    "raw_note": "袁佐平, 2009春; Ben Wielstra, 2014秋"
+  },
+  {
+    "no": 97,
+    "name_cn": "云雀",
+    "name_en": "Eurasian Skylark",
+    "name_sci": "Alauda arvensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2013
+    ],
+    "raw_note": "Ben Wielstra, 2013秋"
+  },
+  {
+    "no": 98,
+    "name_cn": "厚嘴苇莺",
+    "name_en": "Thick-billed Warbler",
+    "name_sci": "Arundinax aedon",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 99,
+    "name_cn": "黑眉苇莺",
+    "name_en": "Black-browed Reed Warbler",
+    "name_sci": "Acrocephalus bistrigiceps",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 100,
+    "name_cn": "东方大苇莺",
+    "name_en": "Oriental Reed Warbler",
+    "name_sci": "Acrocephalus orientalis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "春",
+        "observers": [
+          "黄瀚晨",
+          "赵敏"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2017
+    ],
+    "raw_note": "黄瀚晨, 赵敏, 2017春"
+  },
+  {
+    "no": 101,
+    "name_cn": "小蝗莺",
+    "name_en": "Pallas's Grasshopper Warbler",
+    "name_sci": "Helopsaltes certhiola",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "Ben Wielstra, 2015秋"
+  },
+  {
+    "no": 102,
+    "name_cn": "矛斑蝗莺",
+    "name_en": "Lanceolated Warbler",
+    "name_sci": "Locustella lanceolata",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "秋",
+        "observers": [
+          "毕嘉仪"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2024
+    ],
+    "raw_note": "Ben Wielstra, 2015秋; 毕嘉仪, 2024秋"
+  },
+  {
+    "no": 103,
+    "name_cn": "北短翅蝗莺",
+    "name_en": "Baikal Bush Warbler",
+    "name_sci": "Locustella davidi",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "黄雅文",
+          "王奥"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "秋",
+        "observers": [
+          "孙志尧"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2022,
+      2024
+    ],
+    "raw_note": "黄雅文, 王奥, 2022春; 孙志尧, 2024秋"
+  },
+  {
+    "no": 104,
+    "name_cn": "崖沙燕",
+    "name_en": "Sand Martin",
+    "name_sci": "Riparia riparia",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2026,
+        "season": "春",
+        "observers": [
+          "杨晶"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2026
+    ],
+    "raw_note": "杨晶, 2026春"
+  },
+  {
+    "no": 105,
+    "name_cn": "家燕",
+    "name_en": "Barn Swallow",
+    "name_sci": "Hirundo rustica",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 106,
+    "name_cn": "金腰燕",
+    "name_en": "Eastern Red-rumped Swallow",
+    "name_sci": "Cecropis daurica",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 107,
+    "name_cn": "北长尾山雀",
+    "name_en": "Long-tailed Tit",
+    "name_sci": "Aegithalos caudatus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "秋",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "清华鸟调组, 2023秋"
+  },
+  {
+    "no": 108,
+    "name_cn": "银喉长尾山雀",
+    "name_en": "Silver-throated Bushtit",
+    "name_sci": "Aegithalos glaucogularis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "Ben Wielstra, 2015秋"
+  },
+  {
+    "no": 109,
+    "name_cn": "鳞头树莺",
+    "name_en": "Asian Stubtail",
+    "name_sci": "Urosphena squameiceps",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2016,
+        "season": "春",
+        "observers": [
+          "赵翔宇"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2016
+    ],
+    "raw_note": "Ben Wielstra, 2015秋; 赵翔宇, 2016春"
+  },
+  {
+    "no": 110,
+    "name_cn": "远东树莺",
+    "name_en": "Manchurian Bush Warbler",
+    "name_sci": "Horornis canturians",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "春",
+        "observers": [
+          "赵翔宇"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "赵翔宇, 2018春"
+  },
+  {
+    "no": 111,
+    "name_cn": "黄眉柳莺",
+    "name_en": "Yellow-browed Warbler",
+    "name_sci": "Phylloscopus inornatus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 112,
+    "name_cn": "淡眉柳莺",
+    "name_en": "Hume's Leaf Warbler",
+    "name_sci": "Phylloscopus humei",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2017
+    ],
+    "raw_note": "清华鸟调组, 2017春"
+  },
+  {
+    "no": 113,
+    "name_cn": "云南柳莺",
+    "name_en": "Chinese Leaf Warbler",
+    "name_sci": "Phylloscopus yunnanensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra",
+          "David Gabriel"
+        ]
+      },
+      {
+        "year": 2019,
+        "season": "春",
+        "observers": [
+          "郑秋旸"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2019,
+      2022
+    ],
+    "raw_note": "Ben Wielstra, David Gabriel, 2015秋; 郑秋旸, 2019春; 清华鸟调组, 2022春"
+  },
+  {
+    "no": 114,
+    "name_cn": "黄腰柳莺",
+    "name_en": "Pallas's Leaf Warbler",
+    "name_sci": "Phylloscopus proregulus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 115,
+    "name_cn": "巨嘴柳莺",
+    "name_en": "Radde's Warbler",
+    "name_sci": "Phylloscopus schwarzi",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 116,
+    "name_cn": "棕眉柳莺",
+    "name_en": "Yellow-streaked Warbler",
+    "name_sci": "Phylloscopus armandii",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "春",
+        "observers": [
+          "布昕辰"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "布昕辰, 2023春"
+  },
+  {
+    "no": 117,
+    "name_cn": "褐柳莺",
+    "name_en": "Dusky Warbler",
+    "name_sci": "Phylloscopus fuscatus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 118,
+    "name_cn": "冕柳莺",
+    "name_en": "Eastern Crowned Warbler",
+    "name_sci": "Phylloscopus coronatus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2019,
+        "season": "春",
+        "observers": [
+          "郑秋旸"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2019,
+      2022
+    ],
+    "raw_note": "郑秋旸, 2019春; 清华鸟调组, 2022春"
+  },
+  {
+    "no": 119,
+    "name_cn": "双斑绿柳莺",
+    "name_en": "Two-barred Warbler",
+    "name_sci": "Phylloscopus plumbeitarsus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 120,
+    "name_cn": "淡脚柳莺",
+    "name_en": "Pale-legged Leaf Warbler",
+    "name_sci": "Phylloscopus tenellipes",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2023,
+        "season": "春",
+        "observers": [
+          "曾子轩"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2023
+    ],
+    "raw_note": "Ben Wielstra, 2015秋; 曾子轩, 2023春"
+  },
+  {
+    "no": 121,
+    "name_cn": "极北柳莺",
+    "name_en": "Arctic Warbler",
+    "name_sci": "Phylloscopus borealis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 122,
+    "name_cn": "冠纹柳莺",
+    "name_en": "Claudia's Leaf Warbler",
+    "name_sci": "Phylloscopus claudiae",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2019,
+        "season": "春",
+        "observers": [
+          "郑秋旸"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2019,
+      2022
+    ],
+    "raw_note": "郑秋旸, 2019春; 清华鸟调组, 2022春"
+  },
+  {
+    "no": 123,
+    "name_cn": "白头鹎",
+    "name_en": "Light-vented Bulbul",
+    "name_sci": "Pycnonotus sinensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 124,
+    "name_cn": "栗耳短脚鹎",
+    "name_en": "Brown-eared Bulbul",
+    "name_sci": "Hypsipetes amaurotis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "冬",
+        "observers": [
+          "李莉"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "冬"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "李莉, 2022冬"
+  },
+  {
+    "no": 125,
+    "name_cn": "棕头鸦雀",
+    "name_en": "Vinous-throated Parrotbill",
+    "name_sci": "Suthora webbiana",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 126,
+    "name_cn": "红胁绣眼鸟",
+    "name_en": "Chestnut-flanked White-eye",
+    "name_sci": "Zosterops erythropleurus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 127,
+    "name_cn": "暗绿绣眼鸟",
+    "name_en": "Swinhoe's White-eye",
+    "name_sci": "Zosterops simplex",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "春",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "Ben Wielstra, 2018春"
+  },
+  {
+    "no": 128,
+    "name_cn": "山噪鹛",
+    "name_en": "Plain Laughingthrush",
+    "name_sci": "Pterorhinus davidi",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": "春",
+        "observers": [
+          "苏升民"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2013
+    ],
+    "raw_note": "苏升民, 2013春"
+  },
+  {
+    "no": 129,
+    "name_cn": "小太平鸟",
+    "name_en": "Japanese Waxwing",
+    "name_sci": "Bombycilla japonica",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 130,
+    "name_cn": "太平鸟",
+    "name_en": "Bohemian Waxwing",
+    "name_sci": "Bombycilla garrulus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 131,
+    "name_cn": "戴菊",
+    "name_en": "Goldcrest",
+    "name_sci": "Regulus regulus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2019,
+        "season": "冬",
+        "observers": [
+          "刘双祺"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "冬"
+    ],
+    "observed_years": [
+      2019
+    ],
+    "raw_note": "刘双祺, 2019冬"
+  },
+  {
+    "no": 132,
+    "name_cn": "黑头䴓",
+    "name_en": "Chinese Nuthatch",
+    "name_sci": "Sitta villosa",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": "秋",
+        "observers": [
+          "苏升民"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2013
+    ],
+    "raw_note": "苏升民, 2013秋"
+  },
+  {
+    "no": 133,
+    "name_cn": "旋木雀",
+    "name_en": "Eurasian Treecreeper",
+    "name_sci": "Certhia familiaris",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [
+      "欧亚旋木雀"
+    ],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2024,
+        "season": "春",
+        "observers": [
+          "王志奎"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2024
+    ],
+    "raw_note": "王志奎, 2024春"
+  },
+  {
+    "no": 134,
+    "name_cn": "鹪鹩",
+    "name_en": "Eurasian Wren",
+    "name_sci": "Troglodytes troglodytes",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 135,
+    "name_cn": "北椋鸟",
+    "name_en": "Daurian Starling",
+    "name_sci": "Agropsar sturninus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2014,
+        "season": "夏",
+        "observers": [
+          "黄越"
+        ]
+      },
+      {
+        "year": 2017,
+        "season": "夏",
+        "observers": [
+          "Richard Davis"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2014,
+      2017
+    ],
+    "raw_note": "黄越, 2014夏; Richard Davis, 2017夏"
+  },
+  {
+    "no": 136,
+    "name_cn": "丝光椋鸟",
+    "name_en": "Red-billed Starling",
+    "name_sci": "Spodiopsar sericeus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 137,
+    "name_cn": "灰椋鸟",
+    "name_en": "White-cheeked Starling",
+    "name_sci": "Spodiopsar cineraceus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 138,
+    "name_cn": "八哥",
+    "name_en": "Crested Myna",
+    "name_sci": "Acridotheres cristatellus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 139,
+    "name_cn": "虎斑地鸫",
+    "name_en": "White's Thrush",
+    "name_sci": "Zoothera aurea",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [
+      "怀氏虎鸫"
+    ],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 140,
+    "name_cn": "宝兴歌鸫",
+    "name_en": "Chinese Thrush",
+    "name_sci": "Turdus mupinensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 141,
+    "name_cn": "乌鸫",
+    "name_en": "Chinese Blackbird",
+    "name_sci": "Turdus mandarinus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 142,
+    "name_cn": "白眉歌鸫",
+    "name_en": "Redwing",
+    "name_sci": "Turdus iliacus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "冬",
+        "observers": [
+          "Steve Bale"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "冬"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "Steve Bale, 2018冬"
+  },
+  {
+    "no": 143,
+    "name_cn": "赤颈鸫",
+    "name_en": "Red-throated Thrush",
+    "name_sci": "Turdus ruficollis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "夏",
+        "observers": [
+          "曾子轩",
+          "（非常规时间记录）"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "曾子轩, 2022夏（非常规时间记录）"
+  },
+  {
+    "no": 144,
+    "name_cn": "黑喉鸫",
+    "name_en": "Black-throated Thrush",
+    "name_sci": "Turdus atrogularis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 145,
+    "name_cn": "红尾鸫",
+    "name_en": "Naumann's Thrush",
+    "name_sci": "Turdus naumanni",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 146,
+    "name_cn": "斑鸫",
+    "name_en": "Dusky Thrush",
+    "name_sci": "Turdus eunomus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 147,
+    "name_cn": "灰背鸫",
+    "name_en": "Grey-backed Thrush",
+    "name_sci": "Turdus hortulorum",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2016,
+        "season": "秋",
+        "observers": [
+          "Richard Davis"
+        ]
+      },
+      {
+        "year": 2018,
+        "season": "秋",
+        "observers": [
+          "布昕辰",
+          "冬"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "秋",
+        "observers": [
+          "曾子轩"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 4,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2016,
+      2018,
+      2021,
+      2022
+    ],
+    "raw_note": "Richard Davis, 2016秋; 布昕辰, 2018秋冬; 曾子轩, 2021秋; 清华鸟调组, 2022春"
+  },
+  {
+    "no": 148,
+    "name_cn": "白眉鸫",
+    "name_en": "Eyebrowed Thrush",
+    "name_sci": "Turdus obscurus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 149,
+    "name_cn": "褐头鸫",
+    "name_en": "Grey-sided Thrush",
+    "name_sci": "Turdus feae",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "VU",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": [
+          "黄瀚晨"
+        ]
+      },
+      {
+        "year": 2023,
+        "season": "春",
+        "observers": [
+          "动协红外相机"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2012,
+      2023
+    ],
+    "raw_note": "黄瀚晨, 2012春; 动协红外相机, 2023春, 2026秋"
+  },
+  {
+    "no": 150,
+    "name_cn": "灰纹鹟",
+    "name_en": "Grey-streaked Flycatcher",
+    "name_sci": "Muscicapa griseisticta",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "夏",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2017
+    ],
+    "raw_note": "Ben Wielstra, 2017夏"
+  },
+  {
+    "no": 151,
+    "name_cn": "乌鹟",
+    "name_en": "Dark-sided Flycatcher",
+    "name_sci": "Muscicapa sibirica",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 152,
+    "name_cn": "北灰鹟",
+    "name_en": "Asian Brown Flycatcher",
+    "name_sci": "Muscicapa dauurica",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 153,
+    "name_cn": "琉璃蓝鹟",
+    "name_en": "Zappey's Flycatcher",
+    "name_sci": "Cyanoptila cumatilis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2013,
+        "season": "春",
+        "observers": [
+          "苏升民"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2013
+    ],
+    "raw_note": "苏升民, 2013春"
+  },
+  {
+    "no": 154,
+    "name_cn": "蓝喉歌鸲",
+    "name_en": "Bluethroat",
+    "name_sci": "Luscinia svecica",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      },
+      {
+        "year": 2016,
+        "season": "秋",
+        "observers": [
+          "Richard Davis"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2016
+    ],
+    "raw_note": "清华鸟调组, 2015春; Richard Davis, 2016秋"
+  },
+  {
+    "no": 155,
+    "name_cn": "红喉歌鸲",
+    "name_en": "Siberian Rubythroat",
+    "name_sci": "Calliope calliope",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 156,
+    "name_cn": "紫啸鸫",
+    "name_en": "Blue Whistling Thrush",
+    "name_sci": "Myophonus caeruleus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2020,
+        "season": "秋",
+        "observers": [
+          "王琛琛"
+        ]
+      },
+      {
+        "year": 2025,
+        "season": "夏",
+        "observers": [
+          "动协红外相机"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "夏",
+      "秋"
+    ],
+    "observed_years": [
+      2020,
+      2025
+    ],
+    "raw_note": "王琛琛, 2020秋; 动协红外相机, 2025夏"
+  },
+  {
+    "no": 157,
+    "name_cn": "蓝歌鸲",
+    "name_en": "Siberian Blue Robin",
+    "name_sci": "Larvivora cyane",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 158,
+    "name_cn": "红尾歌鸲",
+    "name_en": "Rufous-tailed Robin",
+    "name_sci": "Larvivora sibilans",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2010,
+        "season": "春",
+        "observers": [
+          "北大鸟调组"
+        ]
+      },
+      {
+        "year": 2016,
+        "season": "秋",
+        "observers": [
+          "Richard Davis"
+        ]
+      },
+      {
+        "year": 2021,
+        "season": "秋",
+        "observers": [
+          "郭开平"
+        ]
+      },
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": [
+          "王奥"
+        ]
+      }
+    ],
+    "record_count": 4,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2010,
+      2016,
+      2021,
+      2022
+    ],
+    "raw_note": "北大鸟调组, 2010春; Richard Davis, 2016 秋; 郭开平, 2021秋; 王奥, 2022春"
+  },
+  {
+    "no": 159,
+    "name_cn": "白眉姬鹟",
+    "name_en": "Yellow-rumped Flycatcher",
+    "name_sci": "Ficedula zanthopygia",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 160,
+    "name_cn": "绿背姬鹟",
+    "name_en": "Green-backed Flycatcher",
+    "name_sci": "Ficedula elisae",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 161,
+    "name_cn": "鸲姬鹟",
+    "name_en": "Mugimaki Flycatcher",
+    "name_sci": "Ficedula mugimaki",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "春",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "Ben Wielstra, 2018春"
+  },
+  {
+    "no": 162,
+    "name_cn": "灰蓝姬鹟",
+    "name_en": "Slaty-blue Flycatcher",
+    "name_sci": "Ficedula tricolor",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      },
+      {
+        "year": 2019,
+        "season": "春",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2019
+    ],
+    "raw_note": "Ben Wielstra, 2015秋; Ben Wielstra, 2019春"
+  },
+  {
+    "no": 163,
+    "name_cn": "红喉姬鹟",
+    "name_en": "Taiga Flycatcher",
+    "name_sci": "Ficedula albicilla",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 164,
+    "name_cn": "红胁蓝尾鸲",
+    "name_en": "Red-flanked Bluetail",
+    "name_sci": "Tarsiger cyanurus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 165,
+    "name_cn": "红尾水鸲",
+    "name_en": "Plumbeous Water Redstart",
+    "name_sci": "Phoenicurus fuliginosus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2025,
+        "season": "秋",
+        "observers": [
+          "邓振天"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2025
+    ],
+    "raw_note": "邓振天, 2025秋"
+  },
+  {
+    "no": 166,
+    "name_cn": "北红尾鸲",
+    "name_en": "Daurian Redstart",
+    "name_sci": "Phoenicurus auroreus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 167,
+    "name_cn": "白喉矶鸫",
+    "name_en": "White-throated Rock Thrush",
+    "name_sci": "Monticola gularis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "黄瀚晨"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "黄瀚晨, 2015春"
+  },
+  {
+    "no": 168,
+    "name_cn": "黑喉石䳭",
+    "name_en": "Siberian Stonechat",
+    "name_sci": "Saxicola maurus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [
+      "东亚石䳭"
+    ],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "Ben Wielstra, 2015秋"
+  },
+  {
+    "no": 169,
+    "name_cn": "棕眉山岩鹨",
+    "name_en": "Siberian Accentor",
+    "name_sci": "Prunella montanella",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "赵翔宇",
+          "郭开平",
+          "卢巍"
+        ]
+      },
+      {
+        "year": 2024,
+        "season": "秋",
+        "observers": [
+          "动协红外相机"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015,
+      2024
+    ],
+    "raw_note": "赵翔宇, 郭开平, 卢巍, 2015秋; 动协红外相机, 2024秋"
+  },
+  {
+    "no": 170,
+    "name_cn": "麻雀",
+    "name_en": "Eurasian Tree Sparrow",
+    "name_sci": "Passer montanus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 171,
+    "name_cn": "山鹡鸰",
+    "name_en": "Forest Wagtail",
+    "name_sci": "Dendronanthus indicus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "春",
+        "observers": [
+          "单晓晖"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "单晓晖, 2023春"
+  },
+  {
+    "no": 172,
+    "name_cn": "灰鹡鸰",
+    "name_en": "Grey Wagtail",
+    "name_sci": "Motacilla cinerea",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 173,
+    "name_cn": "黄头鹡鸰",
+    "name_en": "Citrine Wagtail",
+    "name_sci": "Motacilla citreola",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2021,
+        "season": "春",
+        "observers": [
+          "薛劭翀"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2021
+    ],
+    "raw_note": "薛劭翀, 2021春"
+  },
+  {
+    "no": 174,
+    "name_cn": "黄鹡鸰",
+    "name_en": "Eastern Yellow Wagtail",
+    "name_sci": "Motacilla tschutschensis",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "Ben Wielstra, 2015秋"
+  },
+  {
+    "no": 175,
+    "name_cn": "白鹡鸰",
+    "name_en": "White Wagtail",
+    "name_sci": "Motacilla alba",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 176,
+    "name_cn": "理氏鹨",
+    "name_en": "Richard's Pipit",
+    "name_sci": "Anthus richardi",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2010,
+        "season": "春",
+        "observers": [
+          "北大鸟调组"
+        ]
+      },
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 2,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2010,
+      2015
+    ],
+    "raw_note": "北大鸟调组, 2010春; Ben Wielstra, 2015秋"
+  },
+  {
+    "no": 177,
+    "name_cn": "树鹨",
+    "name_en": "Olive-backed Pipit",
+    "name_sci": "Anthus hodgsoni",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 178,
+    "name_cn": "红喉鹨",
+    "name_en": "Red-throated Pipit",
+    "name_sci": "Anthus cervinus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "王琰",
+          "胡若成"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "王琰, 胡若成, 2015春"
+  },
+  {
+    "no": 179,
+    "name_cn": "黄腹鹨",
+    "name_en": "Siberian Pipit",
+    "name_sci": "Anthus rubescens",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "清华鸟调组, 2015春"
+  },
+  {
+    "no": 180,
+    "name_cn": "水鹨",
+    "name_en": "Water Pipit",
+    "name_sci": "Anthus spinoletta",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": null,
+        "season": null,
+        "observers": [
+          "黄越"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": "黄越"
+  },
+  {
+    "no": 181,
+    "name_cn": "燕雀",
+    "name_en": "Brambling",
+    "name_sci": "Fringilla montifringilla",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 182,
+    "name_cn": "锡嘴雀",
+    "name_en": "Hawfinch",
+    "name_sci": "Coccothraustes coccothraustes",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 183,
+    "name_cn": "黑头蜡嘴雀",
+    "name_en": "Japanese Grosbeak",
+    "name_sci": "Eophona personata",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2014,
+        "season": "秋",
+        "observers": [
+          "孙伟"
+        ]
+      },
+      {
+        "year": 2017,
+        "season": "春",
+        "observers": [
+          "支业繁"
+        ]
+      },
+      {
+        "year": 2023,
+        "season": "秋",
+        "observers": [
+          "清华鸟调组",
+          "；刘振宁"
+        ]
+      }
+    ],
+    "record_count": 3,
+    "observed_seasons": [
+      "春",
+      "秋"
+    ],
+    "observed_years": [
+      2014,
+      2017,
+      2023
+    ],
+    "raw_note": "孙伟, 2014秋; 支业繁, 2017春; 清华鸟调组, 2023秋；刘振宁，2024冬"
+  },
+  {
+    "no": 184,
+    "name_cn": "黑尾蜡嘴雀",
+    "name_en": "Chinese Grosbeak",
+    "name_sci": "Eophona migratoria",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 185,
+    "name_cn": "普通朱雀",
+    "name_en": "Common Rosefinch",
+    "name_sci": "Carpodacus erythrinus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 186,
+    "name_cn": "金翅雀",
+    "name_en": "Oriental Greenfinch",
+    "name_sci": "Chloris sinica",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 187,
+    "name_cn": "白腰朱顶雀",
+    "name_en": "Redpoll",
+    "name_sci": "Acanthis flammea",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "秋",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "Ben Wielstra, 2015秋"
+  },
+  {
+    "no": 188,
+    "name_cn": "红交嘴雀",
+    "name_en": "Red Crossbill",
+    "name_sci": "Loxia curvirostra",
+    "group": "wild",
+    "nfga": "II",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "春",
+        "observers": [
+          "郭开平"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "郭开平, 2018春, 2023冬"
+  },
+  {
+    "no": 189,
+    "name_cn": "黄雀",
+    "name_en": "Eurasian Siskin",
+    "name_sci": "Spinus spinus",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2018,
+        "season": "春",
+        "observers": [
+          "苏升民"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2018
+    ],
+    "raw_note": "苏升民, 2018春"
+  },
+  {
+    "no": 190,
+    "name_cn": "黄喉鹀",
+    "name_en": "Yellow-throated Bunting",
+    "name_sci": "Emberiza elegans",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 191,
+    "name_cn": "黄眉鹀",
+    "name_en": "Yellow-browed Bunting",
+    "name_sci": "Emberiza chrysophrys",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "孙伟"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "孙伟, 2015春"
+  },
+  {
+    "no": 192,
+    "name_cn": "白眉鹀",
+    "name_en": "Tristram's Bunting",
+    "name_sci": "Emberiza tristrami",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 193,
+    "name_cn": "栗鹀",
+    "name_en": "Chestnut Bunting",
+    "name_sci": "Emberiza rutila",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 194,
+    "name_cn": "黄胸鹀",
+    "name_en": "Yellow-breasted Bunting",
+    "name_sci": "Emberiza aureola",
+    "group": "wild",
+    "nfga": "I",
+    "iucn": "CR",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2017,
+        "season": "夏",
+        "observers": [
+          "Ben Wielstra"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "夏"
+    ],
+    "observed_years": [
+      2017
+    ],
+    "raw_note": "Ben Wielstra, 2017夏"
+  },
+  {
+    "no": 195,
+    "name_cn": "小鹀",
+    "name_en": "Little Bunting",
+    "name_sci": "Emberiza pusilla",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 196,
+    "name_cn": "灰头鹀",
+    "name_en": "Black-faced Bunting",
+    "name_sci": "Emberiza spodocephala",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 197,
+    "name_cn": "三道眉草鹀",
+    "name_en": "Meadow Bunting",
+    "name_sci": "Emberiza cioides",
+    "group": "wild",
+    "nfga": "",
+    "iucn": "LC",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2015,
+        "season": "春",
+        "observers": [
+          "孙伟"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2015
+    ],
+    "raw_note": "孙伟, 2015春"
+  },
+  {
+    "no": 1,
+    "name_cn": "家鹅",
+    "name_en": "Domestic Goose",
+    "name_sci": "Anser cygnoides domestica",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": []
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "2022春"
+  },
+  {
+    "no": 2,
+    "name_cn": "疣鼻栖鸭",
+    "name_en": "Muscovy Duck",
+    "name_sci": "Cairina moschata",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2021,
+        "season": "秋",
+        "observers": []
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "秋"
+    ],
+    "observed_years": [
+      2021
+    ],
+    "raw_note": "2021秋"
+  },
+  {
+    "no": 3,
+    "name_cn": "原鸽",
+    "name_en": "Rock Dove",
+    "name_sci": "Columba livia",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [
+      "野化家鸽"
+    ],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 4,
+    "name_cn": "虎皮鹦鹉",
+    "name_en": "Budgerigar",
+    "name_sci": "Melopsittacus undulatus",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 5,
+    "name_cn": "鸡尾鹦鹉",
+    "name_en": "Cockatiel",
+    "name_sci": "Nymphicus hollandicus",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2022,
+        "season": "春",
+        "observers": []
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2022
+    ],
+    "raw_note": "2022春"
+  },
+  {
+    "no": 6,
+    "name_cn": "黑领椋鸟",
+    "name_en": "Black-collared Starling",
+    "name_sci": "Gracupica nigricollis",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 7,
+    "name_cn": "红嘴相思鸟",
+    "name_en": "Red-billed Leiothrix",
+    "name_sci": "Leiothrix lutea",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 8,
+    "name_cn": "红耳鹎",
+    "name_en": "Red-whiskered Bulbul",
+    "name_sci": "Pycnonotus jocosus",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2012,
+        "season": "春",
+        "observers": []
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2012
+    ],
+    "raw_note": "2012春"
+  },
+  {
+    "no": 9,
+    "name_cn": "画眉",
+    "name_en": "Chinese Hwamei",
+    "name_sci": "Garrulax canorus",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [],
+    "record_count": 0,
+    "observed_seasons": [],
+    "observed_years": [],
+    "raw_note": ""
+  },
+  {
+    "no": 10,
+    "name_cn": "鸿雁",
+    "name_en": "Swan Goose",
+    "name_sci": "Anser cygnoides",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2023,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2023
+    ],
+    "raw_note": "清华鸟调组, 2023春"
+  },
+  {
+    "no": 11,
+    "name_cn": "黑天鹅",
+    "name_en": "Black Swan",
+    "name_sci": "Cygnus atratus",
+    "group": "domestic_or_introduced",
+    "nfga": "",
+    "iucn": "",
+    "aliases": [],
+    "rename_note": null,
+    "records": [
+      {
+        "year": 2024,
+        "season": "春",
+        "observers": [
+          "清华鸟调组"
+        ]
+      }
+    ],
+    "record_count": 1,
+    "observed_seasons": [
+      "春"
+    ],
+    "observed_years": [
+      2024
+    ],
+    "raw_note": "清华鸟调组, 2024春"
+  }
+]

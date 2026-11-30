@@ -1,0 +1,307 @@
+// THUWhatBird Web client (vanilla JS, no build step).
+const API_BASE = window.THUWHABBIRD_API || "http://localhost:8000";
+
+// ---- identify view ----
+const chatEl = document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
+const sendBtn = document.getElementById("send-btn");
+const resetBtn = document.getElementById("reset-btn");
+const resultsPanel = document.getElementById("results");
+const resultsTitle = document.getElementById("results-title");
+const resultsCards = document.getElementById("results-cards");
+
+// ---- guide view ----
+const identifyView = document.getElementById("identify-view");
+const guideView = document.getElementById("guide-view");
+const guideEl = document.getElementById("guide");
+const guideSearch = document.getElementById("guide-search");
+const guideGroup = document.getElementById("guide-group");
+const guideCommonness = document.getElementById("guide-commonness");
+const guideResidency = document.getElementById("guide-residency");
+
+let sessionId = null;
+let speciesList = [];       // raw guide entries
+let speciesMap = {};        // id -> entry
+
+const COMMONNESS_ORDER = { "极常见": 0, "常见": 1, "偶见": 2, "罕见": 3 };
+const GROUP_LABEL = { wild: "野生鸟类", domestic_or_introduced: "家禽 / 非自然分布" };
+
+// ===================== identify =====================
+function scrollToBottom() {
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+
+function appendMessage(role, html) {
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerHTML = html;
+  div.appendChild(bubble);
+  chatEl.appendChild(div);
+  scrollToBottom();
+  return bubble;
+}
+
+function renderCards(candidates) {
+  if (!candidates || !candidates.length) return "";
+  return candidates
+    .map((c) => {
+      const pct = Math.round(c.probability * 100);
+      const reasons = (c.reasons || []).slice(0, 2).join("；");
+      const tags = [];
+      if (c.protected) tags.push(`<span class="tag">国家${c.protected}级保护</span>`);
+      if (["VU", "EN", "CR", "NT"].includes(c.iucn)) tags.push(`<span class="tag">IUCN ${c.iucn}</span>`);
+      return `
+        <div class="candidate" data-id="${c.id}">
+          <div class="top">
+            <span class="name">${c.name_cn}${c.name_sci ? ' <small style="color:#9ca3af">' + c.name_sci + "</small>" : ""}</span>
+            <span class="prob">${pct}%</span>
+          </div>
+          <div class="bar"><i style="width:${pct}%"></i></div>
+          ${reasons ? `<div class="reasons">${reasons}${tags.join("")}</div>` : ""}
+          <div class="jump-hint">查看图鉴 ↗</div>
+        </div>`;
+    })
+    .join("");
+}
+
+function updateResults(data) {
+  if (data.candidates && data.candidates.length) {
+    resultsTitle.textContent = data.phase === "result" ? "识别结果" : "推测结果";
+    resultsCards.innerHTML = renderCards(data.candidates);
+    resultsPanel.hidden = false;
+    resultsCards.querySelectorAll(".candidate").forEach((el) => {
+      el.addEventListener("click", () => jumpToSpecies(el.dataset.id));
+    });
+  }
+}
+
+function renderResponse(data) {
+  if (data.phase === "unknown") {
+    appendMessage("bot", "根据当前描述没找到匹配的鸟。请补充颜色、体型或行为等细节。");
+    return;
+  }
+  updateResults(data);
+  if (data.question) {
+    appendMessage("bot", "🔍 " + data.question);
+  } else if (data.phase === "result") {
+    appendMessage("bot", "识别完成，结果已显示在上方。");
+  }
+}
+
+async function newSession() {
+  const r = await fetch(`${API_BASE}/session/new`, { method: "POST" });
+  const data = await r.json();
+  sessionId = data.session_id;
+  return sessionId;
+}
+
+async function sendMessage(text) {
+  if (!sessionId) await newSession();
+  appendMessage("user", text);
+  input.value = "";
+  sendBtn.disabled = true;
+
+  const typing = appendMessage("bot", '<span class="typing">识别中</span>');
+  try {
+    const r = await fetch(`${API_BASE}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, message: text }),
+    });
+    const data = await r.json();
+    typing.remove();
+    renderResponse(data);
+  } catch (err) {
+    typing.remove();
+    appendMessage("bot", "请求失败，请确认后端服务已启动（" + err.message + "）");
+  } finally {
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+// ===================== guide =====================
+async function loadGuide() {
+  if (speciesList.length) return;
+  try {
+    const r = await fetch(`${API_BASE}/species`);
+    speciesList = await r.json();
+    speciesList.sort((a, b) => {
+      if (a.group !== b.group) return a.group === "wild" ? -1 : 1;
+      const ca = COMMONNESS_ORDER[a.commonness] ?? 9;
+      const cb = COMMONNESS_ORDER[b.commonness] ?? 9;
+      return ca - cb || a.name_cn.localeCompare(b.name_cn, "zh");
+    });
+    speciesMap = {};
+    speciesList.forEach((s) => (speciesMap[s.id] = s));
+  } catch (err) {
+    guideEl.innerHTML = `<div class="guide-empty">图鉴加载失败：${err.message}</div>`;
+  }
+}
+
+function badgesOf(s) {
+  const b = [];
+  if (s.commonness) b.push(`<span class="badge">${s.commonness}</span>`);
+  if (s.nfga) b.push(`<span class="badge protected">国家${s.nfga}级保护</span>`);
+  if (["VU", "EN", "CR", "NT"].includes(s.iucn)) b.push(`<span class="badge iucn">IUCN ${s.iucn}</span>`);
+  return b.join("");
+}
+
+function detailOf(s) {
+  const f = s.features || {};
+  const line = (k, v) => (v && v.length ? `<div class="row"><span class="k">${k}</span>：${Array.isArray(v) ? v.join("、") : v}</div>` : "");
+  return `
+    <div class="detail">
+      ${line("体型", f.size)}
+      ${line("主色", f.colors)}
+      ${line("行为", f.behavior)}
+      ${line("栖息地", f.habitat)}
+      ${line("食性", f.diet)}
+      ${line("叫声", f.voice)}
+      ${line("辨识特征", f.marks)}
+      ${line("居留型", s.residency)}
+    </div>`;
+}
+
+function renderSpeciesCard(s) {
+  const el = document.createElement("div");
+  el.className = "species-card";
+  el.id = "sp-" + s.id;
+  el.dataset.id = s.id;
+  el.innerHTML = `
+    <img class="thumb" src="images/${s.id}.jpg"
+         onerror="this.onerror=null;this.src='images/placeholder.svg'"
+         alt="${s.name_cn}" loading="lazy" />
+    <div class="card-body">
+      <div class="name-row">
+        <span class="cn">${s.name_cn}</span>
+        <span class="badges">${badgesOf(s)}</span>
+      </div>
+      <div class="sci">${s.name_sci || ""}</div>
+      <div class="meta">${[s.residency, (s.features || {}).size].filter(Boolean).join(" · ")}</div>
+    </div>`;
+  const detail = document.createElement("div");
+  detail.innerHTML = detailOf(s);
+  detail.hidden = true;
+  el.appendChild(detail);
+  el.addEventListener("click", () => {
+    detail.hidden = !detail.hidden;
+  });
+  return el;
+}
+
+function filteredSpecies() {
+  const q = guideSearch.value.trim().toLowerCase();
+  const g = guideGroup.value;
+  const c = guideCommonness.value;
+  const r = guideResidency.value;
+  return speciesList.filter((s) => {
+    if (g !== "all" && s.group !== g) return false;
+    if (c !== "all" && s.commonness !== c) return false;
+    if (r !== "all" && s.residency !== r) return false;
+    if (q) {
+      const hay = `${s.name_cn} ${s.name_sci} ${s.name_en}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderGuide() {
+  if (!speciesList.length) {
+    guideEl.innerHTML = `<div class="guide-empty">加载中…</div>`;
+    return;
+  }
+  const list = filteredSpecies();
+  if (!list.length) {
+    guideEl.innerHTML = `<div class="guide-empty">没有符合条件的鸟种</div>`;
+    return;
+  }
+  guideEl.innerHTML = "";
+  const groups = {};
+  list.forEach((s) => {
+    (groups[s.group] = groups[s.group] || []).push(s);
+  });
+  Object.keys(groups).forEach((g) => {
+    const section = document.createElement("div");
+    section.className = "guide-section";
+    const h = document.createElement("h2");
+    h.textContent = GROUP_LABEL[g] || g;
+    section.appendChild(h);
+    const grid = document.createElement("div");
+    grid.className = "guide-grid";
+    groups[g].forEach((s) => grid.appendChild(renderSpeciesCard(s)));
+    section.appendChild(grid);
+    guideEl.appendChild(section);
+  });
+}
+
+// ===================== view switching & jump =====================
+function showView(name) {
+  const identify = name === "identify";
+  identifyView.hidden = !identify;
+  guideView.hidden = identify;
+  resultsPanel.hidden = !identify || resultsCards.children.length === 0;
+  document.querySelectorAll(".nav-item").forEach((t) => {
+    t.classList.toggle("active", t.dataset.view === name);
+  });
+  if (!identify) scrollToBottom();
+}
+
+async function jumpToSpecies(id) {
+  document.querySelectorAll(".nav-item").forEach((t) => {
+    t.classList.toggle("active", t.dataset.view === "guide");
+  });
+  identifyView.hidden = true;
+  guideView.hidden = false;
+  resultsPanel.hidden = true;
+  await loadGuide();
+  // reset filters so the target is definitely visible
+  guideSearch.value = "";
+  guideGroup.value = "all";
+  guideCommonness.value = "all";
+  guideResidency.value = "all";
+  renderGuide();
+  const card = document.getElementById("sp-" + id);
+  if (card) {
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.querySelector(".detail").hidden = false;
+    card.classList.add("highlight");
+    setTimeout(() => card.classList.remove("highlight"), 1600);
+  }
+}
+
+// ===================== events =====================
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (text) sendMessage(text);
+});
+
+resetBtn.addEventListener("click", async () => {
+  chatEl.innerHTML = "";
+  resultsCards.innerHTML = "";
+  resultsPanel.hidden = true;
+  await newSession();
+  appendMessage("bot", "新会话已开始。描述你看到的鸟，我帮你认出来～");
+});
+
+document.querySelectorAll(".nav-item").forEach((t) => {
+  t.addEventListener("click", () => {
+    if (t.dataset.view === "guide") {
+      loadGuide().then(renderGuide);
+    }
+    showView(t.dataset.view);
+  });
+});
+
+[guideSearch, guideGroup, guideCommonness, guideResidency].forEach((el) => {
+  el.addEventListener("input", renderGuide);
+  el.addEventListener("change", renderGuide);
+});
+
+// ===================== init =====================
+newSession();

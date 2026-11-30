@@ -1,93 +1,258 @@
-# THUWhatBird
+# THUWhatBird — 清华校园鸟类识别问答智能体
 
+一个基于对话的校园鸟类识别智能体。用户用自然语言描述看到的鸟（如"看到一只黑白相间的鸟"），智能体结合清华校园鸟类名录，给出**推测物种及概率**，并通过**主动追问**（时间、地点、叫声、行为等）逐步缩小范围，再次推理直至给出可信结果。
 
+## 功能特性
 
-## Getting started
+- **概率可解释**：每个候选物种都给出归一化概率（所有候选概率之和恒为 100%），并附匹配依据
+- **主动追问**：基于信息增益选择最能区分候选鸟种的下一问，而非固定模板
+- **语义理解**：LLM 抽取结构化特征 + LLM 语义重排序，能理解"黄嘴""长尾巴""头顶羽冠""凿木头"等自由描述
+- **混合推理**：概率由确定性贝叶斯模型计算（可复现、可单测），LLM 只做语言理解与语义排序
+- **离线可用**：无 API key 时自动降级为纯规则 + 确定性打分
+- **覆盖 208 种**：197 种野生鸟（清华校园名录）+ 11 种家禽/引入种（会标注"非野生"）
+- **Web 界面**：FastAPI 后端 + 静态前端，侧边栏「识别 / 图鉴」双视图，内置 208 种鸟类图鉴，点击识别结果可跳转到图鉴对应位置
+- **图鉴可扩展**：图片按物种 `id` 命名放入目录即可，缺失自动回退占位图
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 快速开始
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+```bash
+# 1. 安装依赖
+pip install -r requirements.txt
 
-## Add your files
+# 2. 配置 LLM（二选一）
+#    方式 A：写入 .env（已在 .gitignore 中）
+#    DEEPSEEK_API_KEY=sk-xxxx
+#    DEEPSEEK_BASE_URL=https://llmapi.paratera.com/v1   # 可选，默认 https://api.deepseek.com
+#    DEEPSEEK_MODEL=DeepSeek-V4-Flash                   # 可选，默认 deepseek-chat
+#    方式 B：设置环境变量
+#    set DEEPSEEK_API_KEY=sk-xxxx   (Windows) / export DEEPSEEK_API_KEY=... (Linux)
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+# 3. 运行命令行版
+python -m birdid
+
+# 或运行 Web 版（后端 API + 前端界面，同域托管）
+python -m uvicorn birdid.api.main:app --reload
+# 浏览器打开 http://127.0.0.1:8000
+```
+
+> LLM 走 OpenAI 兼容接口，除 DeepSeek 外也可指向任意兼容服务（如并行智算 `https://llmapi.paratera.com/v1`），只需设置 `DEEPSEEK_BASE_URL` 与 `DEEPSEEK_MODEL`。
+
+## 使用示例
 
 ```
-cd existing_repo
-git remote add origin https://git.tsinghua.edu.cn/caoxy23/thuwhatbird.git
-git branch -M main
-git push -uf origin main
+你 >> 看到一只黑白相间的鸟
+
+【初步推测】
+  1. 喜鹊 11%   黑白相间且常见，肩翼白斑、白腹、长尾符合黑白主色描述
+  2. 八哥 7%    黑身白斑，飞行翼上白斑明显，符合黑白相间
+  3. 大山雀 6%  有黑白但含黄色腹部，非纯黑白相间
+
+[追问] 它出现在哪里？（树上 / 地上 / 水面 / 建筑）
+
+你 >> 在树上，长尾巴，很大声叫
+
+【初步推测】
+  1. 喜鹊 17%   黑白相间、长楔形尾、树栖、叫声响亮，与描述高度吻合
+  2. 八哥 8%    黑白配色且树栖鸣叫，但尾较短、无长尾特征
+  ...
+
+[追问] 它大概有多大？像麻雀、鸽子还是乌鸦那么大？
 ```
 
-## Integrate with your tools
+输入 `quit` / `退出` 结束对话。
 
-* [Set up project integrations](https://git.tsinghua.edu.cn/caoxy23/thuwhatbird/-/settings/integrations)
+## 架构
 
-## Collaborate with your team
+```
+用户输入
+  │
+  ▼
+[特征抽取]  LLM 结构化抽取（受控词表），失败降级规则引擎
+  │          size / colors / part_colors / behavior / habitat / marks
+  ▼
+[贝叶斯打分]  先验(校园常见度 × 季节) × 似然(各特征匹配) → 后验
+  │           归一化：softmax，概率和 = 100%（纯 Python，可复现）
+  ▼
+[LLM 重排序]  对确定性前 K 名，用 LLM 语义比对完整档案，产出相关性分 + 理由
+  │           融合：final = softmax(λ·logit_确定 + (1-λ)·logit_LLM)
+  ▼
+[决策]        top1 ≥ 阈值 ? 输出结果 : 按信息增益选下一问 → 回到抽取
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+职责边界：**所有概率计算是确定性代码**（`domain/bayes.py`），不依赖网络、可单测；DeepSeek 只负责「语言理解」（特征抽取）与「语义排序」（重排序）。
 
-## Test and Deploy
+## Web 应用
 
-Use the built-in continuous integration in GitLab.
+Web 版由 **FastAPI 后端**（`birdid/api/`）与**纯静态前端**（`web/`）组成，前端与 API 同域托管（后端挂载 `web/` 静态目录）。
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+### 后端 API
 
-***
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| `POST` | `/session/new` | 新建会话，返回 `session_id` |
+| `POST` | `/chat` | 识别一轮：`{session_id, message}` → `{phase, candidates[], question, confidence}` |
+| `GET` | `/session/{id}` | 会话历史与当前轮次 |
+| `GET` | `/species` | 全部 208 种图鉴条目 |
+| `GET` | `/health` | 健康检查（LLM 可用性、物种数） |
 
-# Editing this README
+- 会话为匿名 `session_id`（服务端内存存储，`State` 序列化持久化在 `store.py`）
+- `candidates[]` 每个元素含 `id / name_cn / name_sci / probability / reasons / protected / iucn`
+- `id` 为稳定键（学名大写下划线，如 `PICA_SERICA`），用于前端跳转图鉴
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### 前端界面
 
-## Suggestions for a good README
+- **侧边栏**：品牌 + 「识别 / 图鉴」导航（`nav-item`）+ 底部新会话按钮
+- **识别视图**：顶部固定结果面板（横向候选卡：概率条 + 依据 + 保护等级/IUCN 徽标）+ 聊天区（仅对话与追问）+ 底部输入框
+- **图鉴视图**：搜索（中文名/学名/英文名子串）+ 筛选（野生/非野生、常见度、居留型）+ 网格卡片；卡片可展开查看体型/主色/行为/栖息地/食性/叫声/辨识特征/居留型
+- **分组**：图鉴内分「野生鸟类」「家禽 / 非自然分布」两个区块，排序为野生在前 → 常见度（极常见优先）→ 中文名
+- **结果跳转**：点击识别结果卡片 → 切换到图鉴 → 清空筛选 → 滚动定位到对应鸟种并高亮闪烁
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 图鉴图片约定
 
-## Name
-Choose a self-explaining name for your project.
+- 图片按物种 `id` 命名放入 `web/images/`，如 `PICA_SERICA.jpg`
+- 缺失或加载失败自动回退 `web/images/placeholder.svg`
+- 补图只需按 `id` 命名丢入目录，零代码改动
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### 部署
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- 本地：`python -m uvicorn birdid.api.main:app --reload`
+- 容器：已提供 `Dockerfile`（入口 `uvicorn birdid.api.main:app`）与 `.dockerignore`；生产环境用环境变量 `DEEPSEEK_API_KEY` 注入密钥，`.env` 与缓存文件不入镜像
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 核心算法
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### 1. 受控词表（ontology）
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+自由文本先映射到统一词表，保证匹配可靠：
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+| 维度 | 取值 |
+|------|------|
+| 体型 | 微型 / 小型 / 中型 / 大型 |
+| 颜色 | 黑 / 白 / 灰 / 褐 / 棕 / 红 / 橙 / 黄 / 绿 / 蓝 / 紫 |
+| 行为 | 树栖 / 地栖 / 水栖 / 飞行 / 觅食 / 鸣叫 / 集群 / 潜泳 / 攀爬 / 站立 |
+| 栖息地 | 树林 / 灌丛 / 草坪 / 水域 / 湿地 / 建筑 / 农田 / 空中 |
+| 部位 | head / neck / back / belly / wing / tail / beak / throat / breast / leg / eye |
+| 居留型 | 留鸟 / 夏候鸟 / 冬候鸟 / 过境鸟 / 迷鸟 |
+| 常见度 | 极常见 / 常见 / 偶见 / 罕见 |
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 2. 贝叶斯概率模型（`domain/bayes.py`）
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- **先验** `P(species) = 校园常见度权重 × 季节因子`
+  - 常见度权重：极常见 1.0 / 常见 0.6 / 偶见 0.25 / 罕见 0.08
+  - 季节因子：留鸟=1；候鸟当季=1、反季=0.35
+- **似然** 每个已观察特征：
+  - 颜色：Jaccard 相似度（惩罚多报/漏报的颜色）
+  - 行为/栖息地：coverage（物种"能做"即匹配，不惩罚能力多于观察）
+  - 体型：二值匹配，失配给惩罚（非 0，防止一次口误清空候选）
+  - 部位颜色 / 特征(marks)：字符+bigram 重叠匹配
+- **后验** `∝ 先验 × Π 似然` → softmax 归一化
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### 3. LLM 重排序（`dialogue/reranker.py`）
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+确定性打分的前 K=15 名连同完整档案（名/体型/主色/部位色/行为/栖息地/**叫声/特征**/居留型）交给 LLM，返回每个候选的相关性分与一句理由，再与确定性分布融合：
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```
+final_logit = λ · logit_确定 + (1-λ) · logit_LLM
+final_prob  = softmax(final_logit)     # 仍由代码归一化，和 = 1
+```
 
-## License
-For open source projects, say how it is licensed.
+λ 默认为 0.5，可通过 `Engine(rerank_lam=...)` 调整；`λ=1` 即纯确定性（离线模式）。
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### 4. 信息增益追问（`domain/question.py`）
+
+对每个未问维度，枚举受控词表中所有可能答案，估算提问后的期望后验熵，选**期望熵下降最大**的维度提问。停止条件：top1 ≥ 0.70 或 后验熵足够低 或 达到最大轮数。
+
+## 数据管线
+
+原始数据 → 清洗 → 补全 → 结构化，全部在 `scripts/enrich/`，产物在 `birdid/knowledge/data/`：
+
+| 脚本 | 作用 | 产物 |
+|------|------|------|
+| `parse.py` | 解析 `bird1.csv`/`bird2.csv`，规范化表头、拆别名、解析备注为出现记录 | `records.json` |
+| `residency.py` | DeepSeek 批量生成居留型（留鸟/候鸟等） | `residency.json` |
+| `commonness.py` | DeepSeek 批量生成校园常见度 | `commonness.json` |
+| `features.py` | DeepSeek 批量生成特征档案 | `features.json` |
+| `refine_colors.py` | 重生成"主色"（2-3 种），去掉次要色斑 | `features.json` |
+| `build.py` | 合并以上 → 最终知识库 | `species.json` |
+
+> 注意：原始备注记录的是"值得记录"的稀见鸟，与常见度**反相关**，故常见度用独立字段而非由记录数推导。
+
+## 评测
+
+`birdid/eval/` 含 30 条真实风格描述 + 标注正确物种。运行：
+
+```bash
+python birdid/eval/evaluate.py
+```
+
+评测分两种模式（抽取与重排结果已持久化缓存，跨运行可复现）：
+
+| 指标 | 单轮（首猜） | 多轮追问收敛 |
+|------|------------|------------|
+| top-1 | 53% | 67% |
+| top-3 | 87% | 87% |
+| MRR | 0.684 | — |
+
+多轮模式下用一个"特征 oracle"用户按标准特征回答追问，衡量**追问能否缩小候选范围**。
+
+## 目录结构
+
+```
+birdid/
+├── __main__.py              # python -m birdid 入口
+├── domain/                  # 纯函数，无 IO/LLM
+│   ├── ontology.py          #   受控词表
+│   ├── species.py           #   物种数据模型（Pydantic 校验）
+│   ├── bayes.py             #   贝叶斯打分 + 归一化
+│   └── question.py          #   信息增益选下一问
+├── extraction/
+│   ├── rules.py             #   规则抽取（离线兜底）
+│   └── llm_extractor.py     #   DeepSeek 结构化抽取
+├── knowledge/
+│   ├── loader.py            #   加载 species.json
+│   └── data/                #   records/features/residency/commonness/species.json
+├── dialogue/
+│   ├── state.py             #   会话状态（含序列化）
+│   ├── engine.py            #   编排：抽取→打分→重排→决策
+│   └── reranker.py          #   LLM 重排序 + 融合
+├── llm/client.py            #   DeepSeek 客户端（OpenAI 兼容，JSON 模式）
+├── api/                     #   FastAPI 后端
+│   ├── main.py              #     app + 端点 + 静态挂载
+│   ├── schemas.py           #     请求/响应模型
+│   └── store.py             #     内存会话存储
+├── cli/main.py              #   命令行界面
+├── eval/                    #   评测集 + 评测脚本 + 缓存
+└── tests/                   #   22 个单元测试
+
+web/                         # 静态前端（无构建）
+├── index.html               #   侧边栏 + 识别/图鉴视图
+├── style.css
+├── app.js                   #   交互逻辑 + 图鉴渲染 + 跳转
+└── images/
+    └── placeholder.svg      #   占位图
+```
+
+## 配置
+
+关键参数集中在 `Engine` 构造参数中：
+
+| 参数 | 默认 | 说明 |
+|------|------|------|
+| `confidence_threshold` | 0.70 | top1 超过该值即给出结论 |
+| `max_turns` | 10 | 最大追问轮数 |
+| `temperature` | 0.6 | softmax 锐度（<1 更尖锐） |
+| `rerank` | True | 是否启用 LLM 重排序 |
+| `rerank_lam` | 0.5 | 融合权重（0=全信 LLM，1=纯确定性） |
+| `rerank_top_k` | 15 | 重排序候选数 |
+
+## 测试
+
+```bash
+python -m pytest birdid/tests/ -v
+```
+
+22 个测试覆盖：概率归一化、颜色/体型/季节/常见度打分、信息增益选问、规则抽取、引擎流程、重排序融合（λ=1 行为不变、概率和恒 1）、知识库加载。
+
+## 许可与数据来源
+
+- 鸟种名录来自 `bird1.csv`（野生鸟）/`bird2.csv`（家禽及非自然分布），含观察记录与国家保护等级、IUCN 等级
+- 特征、居留型、常见度为 DeepSeek 生成初稿，建议对保护级/易混种人工复核

@@ -1,0 +1,206 @@
+﻿"序号
+No.","中文名
+Chinese Name","英文名
+English Name","学名
+Scientific Name","国家保护等级
+NFGA Class ","IUCN濒危等级
+IUCN Category","中文备注
+Notes in Chinese","英文备注
+Notes in English"
+1,大天鹅,Whooper Swan,Cygnus cygnus,II,LC,王奥，2023冬,"AW, Winter 2023"
+2,短嘴豆雁,Tundra Bean Goose,Anser serrirostris,,NE,"王浚丞, 2022春","JW, Spring 2022"
+3,豆雁,Taiga Bean Goose,Anser fabalis,,LC,"王浚丞, 2022春","JW, Spring 2022"
+4,鸳鸯,Mandarin Duck,Aix galericulata,,LC,,
+5,赤麻鸭,Ruddy Shelduck,Tadorna ferruginea,,LC,"北大鸟调组, 2010春; 刘天晟, 2021春; 薛劭翀, 2021秋; 王奥, 2022春","PKU, Spring 2010; TL, Spring 2021; SX, Autumn 2021; AW, Spring 2022"
+6,普通秋沙鸭,Common Merganser,Mergus merganser,,LC,"布昕辰, 2018冬","XB, Winter 2018"
+7,绿头鸭,Mallard,Anas platyrhynchos,,LC,,
+8,针尾鸭,Northern Pintail,Anas acuta,,LC,"汪洋, 靳翔宇, 黄雅文, 沈子杰, 韩再铭等, 2022春","YGW, XJ, YWH, ZS, ZH et al., Spring 2022"
+9,绿翅鸭,Green-winged Teal,Anas crecca,,LC,"清华鸟调组, 2018秋; 布昕辰, 2023秋","THU, Autumn 2018; XB, Autumn 2023"
+10,小䴙䴘,Little Grebe,Tachybaptus ruficollis,,LC,,
+11,噪鹃,Asian Koel,Eudynamys scolopaceus,,LC,"苏升民, 2020夏; 清华鸟调组, 2022夏","SS, Summer 2020; THU, Summer 2022"
+12,北棕腹鹰鹃（北鹰鹃）,Northern Hawk-Cuckoo,Hierococcyx hyperythrus,,LC,"黄瀚晨, 2012春","HH, Spring 2012"
+13,四声杜鹃,Indian Cuckoo,Cuculus micropterus,,LC,,
+14,大杜鹃,Common Cuckoo,Cuculus canorus,,LC,"孙伟, 2015春; 清华鸟调组 (未成年鸟撞建筑死亡), 2021秋","WS, Spring 2015; THU, Immature bird collided into building and died, Autumn 2021"
+15,毛腿沙鸡,Pallas's Sandgrouse,Syrrhaptes paradoxus,,LC,"杨瑞, 曾子轩, 杨屿涵, 2022秋","RY, TT & YHY, Autumn 2022"
+16,珠颈斑鸠,Spotted Dove,Spilopelia chinensis,,LC,,
+17,山斑鸠,Oriental Turtle Dove,Streptopelia orientalis,,LC,,
+18,灰斑鸠,Eurasian Collared Dove,Streptopelia decaocto,,LC,"北大鸟调组, 2010春; 清华鸟调组, 2015春, 2025春","PKU, Spring 2010; THU, Spring 2015, Spring 2025"
+19,黑水鸡,Common Moorhen,Gallinula chloropus,,LC,"刘天晟, 2019秋; “YzV”(B站), 2020夏; 高长宁, 2024冬","TL, Autumn 2019; YzV via Bilibili, Summer 2020; CG, Winter 2024; THU, Spring 2025"
+20,白骨顶（骨顶鸡）,Eurasian Coot,Fulica atra,,LC,"布昕辰, 2023秋","XB, Autumn 2023"
+21,丘鹬,Eurasian Woodcock,Scolopax rusticola,,LC,"苏升民, 郭开平, 2015春; 张东元, 2019春; 布昕辰, 王奥, 邢家华, 薛嘉祈, 薛劭翀 (羽毛记录), 2022春; 王志奎, 2024春; Juanjo, 2024秋; 清华鸟调组, 2025春","SS & KG, Spring 2015; DZ, Spring 2019; XB, AW, JHX, JQX & SX (feather record), Spring 2022; ZW, Spring 2024; JU, Autumn 2024; THU, Spring 2025"
+22,针尾沙锥,Pin-tailed Snipe,Gallinago stenura,,LC,"Ben Wielstra, 2017夏","BW, Summer 2017"
+23,扇尾沙锥,Common Snipe,Gallinago gallinago,,LC,"Grady Singleton, 2021春; 王奥, 2022春","GS, Spring 2021; AW, Spring 2022"
+24,矶鹬,Common Sandpiper,Actitis hypoleucos,,LC,"曾子轩, 王奥, 杨屿涵, 2022秋; 彭楚尧, 2024春; 曾子轩, 2026春","TT, AW, YHY, Autumn 2022; CP, Spring 2024; TT, Spring 2026"
+25,白腰草鹬,Green Sandpiper,Tringa ochropus,,LC,"黄瀚晨, 2012春; Richard Davis, 2016冬","HH, Spring 2012; RD, Winter 2016"
+26,黄脚三趾鹑,Yellow-legged Buttonquail,Turnix tanki,,LC,"罗青青, 2012春","QL, Spring 2012"
+27,蒙古银鸥（西伯利亚银鸥）,Mongolian Gull,Larus mongolicus,,NE,"王浚丞, 2018春, 2022春","JW, Spring 2018, Spring 2022"
+28,黑鹳,Black Stork,Ciconia nigra,I,LC,"Richard Davis, 2017夏; 2022冬","RD, Summer 2017; Winter 2022"
+29,普通鸬鹚,Great Cormorant,Phalacrocorax carbo,,LC,"梁立军; 清华鸟调组, 2021秋","LJL; THU, Autumn 2021"
+30,黄苇鳽,Yellow Bittern,Botaurus sinensis,,LC,"陈功, 夏奇, 2025秋","GC & CH, Autumn 2025"
+31,白鹭（小白鹭）,Little Egret,Egretta garzetta,,LC,,
+32,夜鹭,Black-crowned Night Heron,Nycticorax nycticorax,,LC,,
+33,池鹭,Chinese Pond Heron,Ardeola bacchus,,LC,,
+34,大白鹭,Great Egret,Ardea alba,,LC,"黄瀚晨, 2012春","HH, Spring 2012"
+35,中白鹭,Medium Egret,Ardea intermedia,,LC,"王志奎, 2022秋","ZW, Autumn 2022"
+36,牛背鹭,Eastern Cattle Egret,Ardea coromanda,,NE,"王奥, 2022夏","AW, Summer 2022"
+37,苍鹭,Grey Heron,Ardea cinerea,,LC,"赵敏, 2016春","MZ, Spring 2016"
+38,普通夜鹰,Grey Nightjar,Caprimulgus jotaka,,LC,"赵翔宇, 何文博, 2017春","XZ & WH, Spring 2017"
+39,白腰雨燕,Fork-tailed Swift,Apus pacificus,,LC,"Ben Wielstra, 2017夏; 王奥, 2022春","BW, Summer 2017; AW, Spring 2022"
+40,普通雨燕,Common Swift,Apus apus,,LC,,
+41,纵纹腹小鸮,Little Owl,Athene noctua,II,LC,"Ben Wielstra, 2013秋; 苏升民, 2015春; 曾子轩, 2022秋","BW, Autumn 2013; SS, Spring 2015; TT, Autumn 2022"
+42,红角鸮,Oriental Scops Owl,Otus sunia,II,LC,,
+43,短耳鸮,Short-eared Owl,Asio flammeus,II,LC,"王志奎, 2022秋; 徐茂程, 2025春","ZW, MX, Spring 2025"
+44,雕鸮,Eurasian Eagle-Owl,Bubo bubo,II,LC,"刘和磊, 2024冬","HL, Winter 2024"
+45,凤头蜂鹰,Crested Honey Buzzard,Pernis ptilorhynchus,,LC,,
+46,秃鹫,Cinereous Vulture,Aegypius monachus,I,NT,"沈子杰, 2024秋","ZS, Autumn 2024"
+47,短趾雕,Short-toed Snake Eagle,Circaetus gallicus,II,LC,"沈子杰, 2025秋","ZS, Autumn 2025"
+48,乌雕,Greater Spotted Eagle,Clanga clanga,I,VU,"杨怿; 杨屿涵, 2022秋; 布昕辰, 2025春","YY; YHY, Autumn 2022; XB, Spring 2025"
+49,松雀鹰,Besra,Tachyspiza virgata,II,LC,"王志奎, 2023冬","ZW, Winter 2023"
+50,日本松雀鹰,Japanese Sparrowhawk,Tachyspiza gularis,II,LC,"Ben Wielstra, 2018春","BW, Spring 2018"
+51,赤腹鹰,Chinese Sparrowhawk,Tachyspiza soloensis,II,LC,"Ben Wielstra, 2015秋","BW, Autumn 2015"
+52,雀鹰,Eurasian Sparrowhawk,Accipiter nisus,II,LC,,
+53,苍鹰,Eurasian Goshawk,Astur gentilis,II,LC,"王奥, 曾子轩, 2021秋","AW & TT, Autumn 2021"
+54,白尾鹞,Hen Harrier,Circus cyaneus,II,LC,"王浚丞, 2022春","JW, Spring 2022"
+55,鹊鹞,Pied Harrier,Circus melanoleucos,II,LC,"邓振天, 2026春","ZD, Spring 2026"
+56,白腹鹞,Eastern Marsh Harrier,Circus spilonotus,II,LC,,
+57,黑鸢,Black Kite,Milvus migrans,II,LC,"Ben Wielstra, 2018秋","BW, Autumn 2018"
+58,灰脸𫛭鹰,Grey-faced Buzzard,Butastur indicus,II,LC,"清华鸟调组, 2017春","THU, Spring 2017"
+59,普通𫛭,Eastern Buzzard,Buteo japonicus,II,LC,,
+60,戴胜,Common Hoopoe,Upupa epops,,LC,,
+61,普通翠鸟,Common Kingfisher,Alcedo atthis,,LC,,
+62,冠鱼狗,Crested Kingfisher,Megaceryle lugubris,,LC,"李莉, 2023夏","LL, Summer 2022"
+63,蚁䴕,Eurasian Wryneck,Jynx torquilla,,LC,"苏升民, 2013; 孙伟, 2015秋; Ben Wielstra, 2019春; 郭开平, 2020春; 清华鸟调组, 2021春, 2022春, 2023春","SS, 2013; WS, Autumn 2015; BW, Spring 2019; KG, Spring 2020; THU, Spring 2021-2023"
+64,灰头绿啄木鸟,Grey-headed Woodpecker,Picus canus,,LC,,
+65,星头啄木鸟,Grey-capped Pygmy Woodpecker,Yungipicus canicapillus,,LC,,
+66,棕腹啄木鸟,Rufous-bellied Woodpecker,Dendrocopos hyperythrus,,LC,,
+67,大斑啄木鸟,Great Spotted Woodpecker,Dendrocopos major,,LC,,
+68,红隼,Common Kestrel,Falco tinnunculus,II,LC,,
+69,红脚隼,Amur Falcon,Falco amurensis,II,LC,,
+70,燕隼,Eurasian Hobby,Falco subbuteo,II,LC,"孟梓, 2013夏","ZM, Summer 2013"
+71,游隼,Peregrine Falcon,Falco peregrinus,II,LC,,
+72,长尾山椒鸟,Long-tailed Minivet,Pericrocotus ethologus,,LC,"郭开平, 2019秋; 清华鸟调组, 2022秋; 刘双祺, 布昕辰, 陈功, 2024春","KG, Autumn 2019; THU, Autumn 2022; SL, XB, GC, Spring 2024"
+73,灰山椒鸟,Ashy Minivet,Pericrocotus divaricatus,,LC,"邓橙, 2008春","CD, Spring 2008"
+74,黑枕黄鹂,Black-naped Oriole,Oriolus chinensis,,LC,"“而已”(鸟网), 2014春; 王奥, 2022春","Er-Yi via Birdnet.cn, Spring 2014; AW,  Spring 2022"
+75,发冠卷尾,Hair-crested Drongo,Dicrurus hottentottus,,LC,"孙伟, 2016夏; 胡弋宸, 2026秋","WS, Summer 2016, YH, Autumn 2026"
+76,黑卷尾,Black Drongo,Dicrurus macrocercus,,LC,,
+77,寿带,Amur Paradise Flycatcher,Terpsiphone incei,,LC,"孙伟, 2014秋","WS, Autumn 2014"
+78,楔尾伯劳,Chinese Grey Shrike,Lanius sphenocercus,,LC,"黄瀚晨, 2012春","HH, Spring 2012"
+79,虎纹伯劳,Tiger Shrike,Lanius tigrinus,,LC,"郭开平, 2015春","KG, Spring 2015"
+80,棕背伯劳,Long-tailed Shrike,Lanius schach,,LC,"王志奎, 2022秋","ZW, Autumn 2022"
+81,红尾伯劳,Brown Shrike,Lanius cristatus,,LC,,
+82,牛头伯劳,Bull-headed Shrike,Lanius bucephalus,,LC,"苏升民, 2013秋; 郭开平, 2015春","SS, Autumn 2013; KG, Spring 2015"
+83,红嘴蓝鹊,Red-billed Blue Magpie,Urocissa erythroryncha,,LC,"黄瀚晨, 2012春; 苏升民, 2012夏","HH, Spring 2012; SS, Summer 2012"
+84,灰喜鹊,Azure-winged Magpie,Cyanopica cyanus,,LC,,
+85,喜鹊,Oriental Magpie,Pica serica,,LC,,
+86,达乌里寒鸦,Daurian Jackdaw,Coloeus dauuricus,,LC,,
+87,秃鼻乌鸦,Rook,Corvus frugilegus,,LC,"Ben Wielstra, 2014秋; 清华鸟调组, 2021冬","BW, Autumn 2014; THU, Winter 2021"
+88,白颈鸦,Collared Crow,Corvus torquatus,,VU,"段思羽, 2025春","SD, Spring 2025"
+89,小嘴乌鸦,Carrion Crow,Corvus corone,,LC,,
+90,大嘴乌鸦,Large-billed Crow,Corvus macrorhynchos,,LC,,
+91,中华攀雀,Chinese Penduline Tit,Remiz consobrinus,,LC,"Ben Wielstra, 2014秋","BW, Autumn 2014"
+92,大山雀（远东山雀）,Cinereous Tit,Parus cinereus,,LC,原“远东山雀”,
+93,黄腹山雀,Yellow-bellied Tit,Periparus venustulus,,LC,,
+94,煤山雀,Coal Tit,Periparus ater,,LC,"北大鸟调组, 2010春; 清华鸟调组, 2023秋; 动协红外相机, 2026秋","PKU, Spring 2010; THU, Autumn 2023; THUCT, Autumn 2026"
+95,沼泽山雀,Marsh Tit,Poecile palustris,,LC,,
+96,褐头山雀,Willow Tit,Poecile montanus,,LC,"袁佐平, 2009春; Ben Wielstra, 2014秋","ZY, Spring 2009; BW, Autumn 2014"
+97,云雀,Eurasian Skylark,Alauda arvensis,,LC,"Ben Wielstra, 2013秋","BW, Autumn 2013"
+98,厚嘴苇莺,Thick-billed Warbler,Arundinax aedon,,LC,,
+99,黑眉苇莺,Black-browed Reed Warbler,Acrocephalus bistrigiceps,,LC,,
+100,东方大苇莺,Oriental Reed Warbler,Acrocephalus orientalis,,LC,"黄瀚晨, 赵敏, 2017春","HH & MZ, Spring 2017"
+101,小蝗莺,Pallas's Grasshopper Warbler,Helopsaltes certhiola,,LC,"Ben Wielstra, 2015秋","BW, Autumn 2015"
+102,矛斑蝗莺,Lanceolated Warbler,Locustella lanceolata,,LC,"Ben Wielstra, 2015秋; 毕嘉仪, 2024秋","BW, Autumn 2015; JYB, Autumn 2024"
+103,北短翅蝗莺,Baikal Bush Warbler,Locustella davidi,,LC,"黄雅文, 王奥, 2022春; 孙志尧, 2024秋","YWH & AW, Spring 2022; ZYS, Autumn 2024"
+104,崖沙燕,Sand Martin,Riparia riparia,,LC,"杨晶, 2026春","JY, Spring 2026"
+105,家燕,Barn Swallow,Hirundo rustica,,LC,,
+106,金腰燕,Eastern Red-rumped Swallow,Cecropis daurica,,LC,,
+107,北长尾山雀,Long-tailed Tit,Aegithalos caudatus,,LC,"清华鸟调组, 2023秋","THU, Autun 2023"
+108,银喉长尾山雀,Silver-throated Bushtit,Aegithalos glaucogularis,,LC,"Ben Wielstra, 2015秋","BW, Autumn 2015"
+109,鳞头树莺,Asian Stubtail,Urosphena squameiceps,,LC,"Ben Wielstra, 2015秋; 赵翔宇, 2016春","BW, Autumn 2015; XZ, Spring 2016"
+110,远东树莺,Manchurian Bush Warbler,Horornis canturians,,LC,"赵翔宇, 2018春","XZ, Spring 2018"
+111,黄眉柳莺,Yellow-browed Warbler,Phylloscopus inornatus,,LC,,
+112,淡眉柳莺,Hume's Leaf Warbler,Phylloscopus humei,,LC,"清华鸟调组, 2017春","THU, Spring 2017"
+113,云南柳莺,Chinese Leaf Warbler,Phylloscopus yunnanensis,,LC,"Ben Wielstra, David Gabriel, 2015秋; 郑秋旸, 2019春; 清华鸟调组, 2022春","BW & DG, Autumn 2015; QZ, Spring 2019; THU, Spring 2022"
+114,黄腰柳莺,Pallas's Leaf Warbler,Phylloscopus proregulus,,LC,,
+115,巨嘴柳莺,Radde's Warbler,Phylloscopus schwarzi,,LC,,
+116,棕眉柳莺,Yellow-streaked Warbler,Phylloscopus armandii,,LC,"布昕辰, 2023春","XB, Spring 2023"
+117,褐柳莺,Dusky Warbler,Phylloscopus fuscatus,,LC,,
+118,冕柳莺,Eastern Crowned Warbler,Phylloscopus coronatus,,LC,"郑秋旸, 2019春; 清华鸟调组, 2022春","QZ, Spring 2019; THU, Spring 2022"
+119,双斑绿柳莺,Two-barred Warbler,Phylloscopus plumbeitarsus,,LC,,
+120,淡脚柳莺,Pale-legged Leaf Warbler,Phylloscopus tenellipes,,LC,"Ben Wielstra, 2015秋; 曾子轩, 2023春","BW, Autumn 2015; TT, Spring 2023"
+121,极北柳莺,Arctic Warbler,Phylloscopus borealis,,LC,,
+122,冠纹柳莺,Claudia's Leaf Warbler,Phylloscopus claudiae,,LC,"郑秋旸, 2019春; 清华鸟调组, 2022春","QZ, Spring 2019; THU, Spring 2022"
+123,白头鹎,Light-vented Bulbul,Pycnonotus sinensis,,LC,,
+124,栗耳短脚鹎,Brown-eared Bulbul,Hypsipetes amaurotis,,LC,"李莉, 2022冬","LL, Winter 2022"
+125,棕头鸦雀,Vinous-throated Parrotbill,Suthora webbiana,,LC,,
+126,红胁绣眼鸟,Chestnut-flanked White-eye,Zosterops erythropleurus,,LC,,
+127,暗绿绣眼鸟,Swinhoe's White-eye,Zosterops simplex,,LC,"Ben Wielstra, 2018春","BW, Spring 2018"
+128,山噪鹛,Plain Laughingthrush,Pterorhinus davidi,,LC,"苏升民, 2013春","SS, Spring 2013"
+129,小太平鸟,Japanese Waxwing,Bombycilla japonica,,LC,,
+130,太平鸟,Bohemian Waxwing,Bombycilla garrulus,,LC,,
+131,戴菊,Goldcrest,Regulus regulus,,LC,"刘双祺, 2019冬","SL, Winter 2019"
+132,黑头䴓,Chinese Nuthatch,Sitta villosa,,LC,"苏升民, 2013秋","SS, Autumn 2013"
+133,旋木雀（欧亚旋木雀）,Eurasian Treecreeper,Certhia familiaris,,LC,"王志奎, 2024春","ZW, Spring 2024"
+134,鹪鹩,Eurasian Wren,Troglodytes troglodytes,,LC,,
+135,北椋鸟,Daurian Starling,Agropsar sturninus,,LC,"黄越, 2014夏; Richard Davis, 2017夏","YH, Summer 2014; RD, Summer 2017"
+136,丝光椋鸟,Red-billed Starling,Spodiopsar sericeus,,LC,,
+137,灰椋鸟,White-cheeked Starling,Spodiopsar cineraceus,,LC,,
+138,八哥,Crested Myna,Acridotheres cristatellus,,LC,,
+139,虎斑地鸫（怀氏虎鸫）,White's Thrush,Zoothera aurea,,LC,,
+140,宝兴歌鸫,Chinese Thrush,Turdus mupinensis,,LC,,
+141,乌鸫,Chinese Blackbird,Turdus mandarinus,,LC,,
+142,白眉歌鸫,Redwing,Turdus iliacus,,LC,"Steve Bale, 2018冬","SB, Winter 2018"
+143,赤颈鸫,Red-throated Thrush,Turdus ruficollis,,LC,"曾子轩, 2022夏（非常规时间记录）","TT, Summer 2022 (an unusual record)"
+144,黑喉鸫,Black-throated Thrush,Turdus atrogularis,,LC,,
+145,红尾鸫,Naumann's Thrush,Turdus naumanni,,LC,,
+146,斑鸫,Dusky Thrush,Turdus eunomus,,LC,,
+147,灰背鸫,Grey-backed Thrush,Turdus hortulorum,,LC,"Richard Davis, 2016秋; 布昕辰, 2018秋冬; 曾子轩, 2021秋; 清华鸟调组, 2022春","RD, Autumn 2016; XB, Autumn-Winter 2018; TT, Autumn 2021; THU, Spring 2022"
+148,白眉鸫,Eyebrowed Thrush,Turdus obscurus,,LC,,
+149,褐头鸫,Grey-sided Thrush,Turdus feae,II,VU,"黄瀚晨, 2012春; 动协红外相机, 2023春, 2026秋","HH, Spring 2012; THUCT, Spring 2023, Autumn 2026"
+150,灰纹鹟,Grey-streaked Flycatcher,Muscicapa griseisticta,,LC,"Ben Wielstra, 2017夏","BW, Summer 2017"
+151,乌鹟,Dark-sided Flycatcher,Muscicapa sibirica,,LC,,
+152,北灰鹟,Asian Brown Flycatcher,Muscicapa dauurica,,LC,,
+153,琉璃蓝鹟,Zappey's Flycatcher,Cyanoptila cumatilis,,LC,"苏升民, 2013春","SS, Spring 2013"
+154,蓝喉歌鸲,Bluethroat,Luscinia svecica,II,LC,"清华鸟调组, 2015春; Richard Davis, 2016秋","THU, Spring 2015; RD, Autumn 2016"
+155,红喉歌鸲,Siberian Rubythroat,Calliope calliope,II,LC,,
+156,紫啸鸫,Blue Whistling Thrush,Myophonus caeruleus,,LC,"王琛琛, 2020秋; 动协红外相机, 2025夏","CW, Autumn 2020; THUCT, Summer 2025"
+157,蓝歌鸲,Siberian Blue Robin,Larvivora cyane,,LC,,
+158,红尾歌鸲,Rufous-tailed Robin,Larvivora sibilans,,LC,"北大鸟调组, 2010春; Richard Davis, 2016 秋; 郭开平, 2021秋; 王奥, 2022春","PKU, Spring 2010; RD, Autumn 2016; KG, Autumn 2021; AW, Spring 2022"
+159,白眉姬鹟,Yellow-rumped Flycatcher,Ficedula zanthopygia,,LC,,
+160,绿背姬鹟,Green-backed Flycatcher,Ficedula elisae,,LC,,
+161,鸲姬鹟,Mugimaki Flycatcher,Ficedula mugimaki,,LC,"Ben Wielstra, 2018春","BW, Spring 2018"
+162,灰蓝姬鹟,Slaty-blue Flycatcher,Ficedula tricolor,,LC,"Ben Wielstra, 2015秋; Ben Wielstra, 2019春","BW, Autumn 2015; BW, Spring 2019"
+163,红喉姬鹟,Taiga Flycatcher,Ficedula albicilla,,LC,,
+164,红胁蓝尾鸲,Red-flanked Bluetail,Tarsiger cyanurus,,LC,,
+165,红尾水鸲,Plumbeous Water Redstart,Phoenicurus fuliginosus,,LC,"邓振天, 2025秋","ZD, Autumn 2025"
+166,北红尾鸲,Daurian Redstart,Phoenicurus auroreus,,LC,,
+167,白喉矶鸫,White-throated Rock Thrush,Monticola gularis,,LC,"黄瀚晨, 2015春","HH, Spring 2015"
+168,黑喉石䳭（东亚石䳭）,Siberian Stonechat,Saxicola maurus,,LC,"Ben Wielstra, 2015秋","BW, Autumn 2015"
+169,棕眉山岩鹨,Siberian Accentor,Prunella montanella,,LC,"赵翔宇, 郭开平, 卢巍, 2015秋; 动协红外相机, 2024秋","XZ, KG & WL, Autumn 2015; THUCT, Autumn 2024"
+170,麻雀,Eurasian Tree Sparrow,Passer montanus,,LC,,
+171,山鹡鸰,Forest Wagtail,Dendronanthus indicus,,LC,"单晓晖, 2023春","XS, Spring 2023"
+172,灰鹡鸰,Grey Wagtail,Motacilla cinerea,,LC,,
+173,黄头鹡鸰,Citrine Wagtail,Motacilla citreola,,LC,"薛劭翀, 2021春","SX, Spring 2021"
+174,黄鹡鸰,Eastern Yellow Wagtail,Motacilla tschutschensis,,LC,"Ben Wielstra, 2015秋","BW, Autumn 2015"
+175,白鹡鸰,White Wagtail,Motacilla alba,,LC,,
+176,理氏鹨,Richard's Pipit,Anthus richardi,,LC,"北大鸟调组, 2010春; Ben Wielstra, 2015秋","PKU, Spring 2010; BW, Autumn 2015"
+177,树鹨,Olive-backed Pipit,Anthus hodgsoni,,LC,,
+178,红喉鹨,Red-throated Pipit,Anthus cervinus,,LC,"王琰, 胡若成, 2015春","RH & YW, Spring 2015"
+179,黄腹鹨,Siberian Pipit,Anthus rubescens,,LC,"清华鸟调组, 2015春","THU, Spring 2015"
+180,水鹨,Water Pipit,Anthus spinoletta,,LC,黄越,YH
+181,燕雀,Brambling,Fringilla montifringilla,,LC,,
+182,锡嘴雀,Hawfinch,Coccothraustes coccothraustes,,LC,,
+183,黑头蜡嘴雀,Japanese Grosbeak,Eophona personata,,LC,"孙伟, 2014秋; 支业繁, 2017春; 清华鸟调组, 2023秋；刘振宁，2024冬","WS, Autumn 2014; YZ, Spring 2017; THU, Autumn 2023, ZL, Winter 2024"
+184,黑尾蜡嘴雀,Chinese Grosbeak,Eophona migratoria,,LC,,
+185,普通朱雀,Common Rosefinch,Carpodacus erythrinus,,LC,,
+186,金翅雀,Oriental Greenfinch,Chloris sinica,,LC,,
+187,白腰朱顶雀,Redpoll,Acanthis flammea,,LC,"Ben Wielstra, 2015秋","BW, Autumn 2015"
+188,红交嘴雀,Red Crossbill,Loxia curvirostra,II,LC,"郭开平, 2018春, 2023冬","KG, Spring 2018, Winter 2023"
+189,黄雀,Eurasian Siskin,Spinus spinus,,LC,"苏升民, 2018春","SS, Spring 2018"
+190,黄喉鹀,Yellow-throated Bunting,Emberiza elegans,,LC,,
+191,黄眉鹀,Yellow-browed Bunting,Emberiza chrysophrys,,LC,"孙伟, 2015春","WS, Spring 2015"
+192,白眉鹀,Tristram's Bunting,Emberiza tristrami,,LC,,
+193,栗鹀,Chestnut Bunting,Emberiza rutila,,LC,,
+194,黄胸鹀,Yellow-breasted Bunting,Emberiza aureola,I,CR,"Ben Wielstra, 2017夏","BW, Summer 2017"
+195,小鹀,Little Bunting,Emberiza pusilla,,LC,,
+196,灰头鹀,Black-faced Bunting,Emberiza spodocephala,,LC,,
+197,三道眉草鹀,Meadow Bunting,Emberiza cioides,,LC,"孙伟, 2015春","WS, Autumn 2015"
