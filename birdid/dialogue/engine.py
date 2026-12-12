@@ -6,7 +6,8 @@ from dataclasses import dataclass, field
 from ..domain import bayes, question
 from ..domain.species import Species
 from .reranker import Reranker, format_observed, fuse
-from .state import State
+from .state import State, explicit_season
+from ..extraction import rules
 
 
 @dataclass
@@ -95,17 +96,35 @@ class Engine:
         )
 
     def _observation_text(self, text: str) -> str:
-        raw = " ".join([h["user"] for h in self.state.history] + [text])
+        raw = " ".join([h["user"] for h in self.state.history[self.state.context_start:]] + [text])
         return f"结构化特征：{format_observed(self.state.observed)}\n用户原话：{raw}"
 
     def respond(self, text: str) -> Response:
         state = self.state
-        features = self.extractor.extract(text)
+        text, corrected = rules.correct(text, state.observed)
+        season = explicit_season(text)
+        if season:
+            state.set_season(season)
+        features = self.extractor.extract(text) if text.strip(" ，,。") else {}
+        if corrected or any(word in text for word in ("看错了", "更正", "改成")):
+            state.context_start = len(state.history) + 1
+            if not corrected:
+                if features.get("colors") and not features.get("part_colors"):
+                    state.observed.pop("part_colors", None)
+                for key in ("colors", "behavior", "habitat", "marks"):
+                    if features.get(key):
+                        state.observed.pop(key, None)
+            else:
+                features.update(rules.extract(text))
+        if features.get("vocalization"):
+            state.observed.pop("vocalization", None)
+            if "无声" in features["vocalization"]:
+                actions = [a for a in state.observed.get("behavior", []) if a != "鸣叫"]
+                if actions:
+                    state.observed["behavior"] = actions
+                else:
+                    state.observed.pop("behavior", None)
         state.update(features)
-
-        # Derive season from time-of-day hint if present (best effort).
-        if "time" in features:
-            state.set_season(None)
 
         ranked = self._rank()
 
@@ -144,9 +163,9 @@ class Engine:
             )
 
         dim = question.choose_dimension(
-            self.species_list, state.observed, state.asked, season=state.season
+            self.species_list, state.observed, state.asked, season=state.season, ranked=ranked
         )
-        qtext = question.build_question(dim)
+        qtext = question.build_question(dim, ranked)
         if qtext is None:
             return Response(
                 phase="result", candidates=candidates, confidence=confidence

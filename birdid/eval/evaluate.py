@@ -6,6 +6,7 @@ Two modes:
                  converge, using a feature-oracle "user" that answers each
                  question from the ground-truth species' own features.
 """
+import argparse
 import hashlib
 import json
 import sys
@@ -137,7 +138,9 @@ def make_extractor():
     return rules
 
 
-def main(extractor=None, temperature=0.6, max_turns=6):
+def main(extractor=None, temperature=0.6, max_turns=6, offline=False, legacy=False, season=None):
+    if offline:
+        extractor = rules
     extractor = extractor or make_extractor()
     species = load_species()
     by_name = {s.name_cn: s for s in species}
@@ -148,14 +151,20 @@ def main(extractor=None, temperature=0.6, max_turns=6):
         rerank_cache = json.loads(RERANK_CACHE_PATH.read_text(encoding="utf-8"))
 
     def _wrap(eng):
-        if getattr(eng.reranker, "available", False):
+        if offline:
+            eng.rerank = False
+        elif getattr(eng.reranker, "available", False):
             eng.reranker = CachedReranker(eng.reranker, cache=rerank_cache)
         return eng
 
     testset = json.loads(
         (Path(__file__).parent / "testset.json").read_text(encoding="utf-8")
     )
-    testset = [c for c in testset if c["expected"] in by_name]
+    if legacy:
+        testset = testset[:30]
+    missing = {c["expected"] for c in testset} - by_name.keys()
+    if missing:
+        raise ValueError(f"未收录的物种 {missing}")
     total = len(testset)
 
     # ---- single-turn ----
@@ -164,6 +173,7 @@ def main(extractor=None, temperature=0.6, max_turns=6):
     mrr = 0.0
     for case in testset:
         eng.reset()
+        eng.state.set_season(season)
         resp = eng.respond(case["desc"])
         names = [c.species.name_cn for c in resp.candidates]
         rank = names.index(case["expected"]) + 1 if case["expected"] in names else None
@@ -186,6 +196,7 @@ def main(extractor=None, temperature=0.6, max_turns=6):
     rows = []
     for case in testset:
         eng.reset()
+        eng.state.set_season(season)
         expected = case["expected"]
         text = case["desc"]
         final_rank = None
@@ -201,6 +212,7 @@ def main(extractor=None, temperature=0.6, max_turns=6):
                 first_top1_prob = probs[0][1] if probs else 0.0
             names = [n for n, _ in probs]
             rank = names.index(expected) + 1 if expected in names else None
+            final_rank = rank
             if rank == 1:
                 hit = True
                 final_rank = 1
@@ -238,4 +250,8 @@ def main(extractor=None, temperature=0.6, max_turns=6):
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true", help="仅规则，禁用重排")
+    parser.add_argument("--legacy", action="store_true", help="仅原始 30 条")
+    parser.add_argument("--season", choices=list("春夏秋冬"), help="固定季节，默认中性")
+    main(**vars(parser.parse_args()))

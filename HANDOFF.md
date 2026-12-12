@@ -1,7 +1,7 @@
 # THUWhatBird 项目交接文档（供接力 Agent 使用）
 
 > 本文档面向接手本项目的队友/Agent，说明「这是什么、怎么跑起来、代码在哪、现在什么状态、接下来该做什么」。
-> 最后更新：最近一次整理。若与 `README.md` 冲突，以本文档的「现状」与「待办」章节为准（README 是产品说明，本文档是工程交接）。
+> 最后更新：2026-12-12，v0.3.0，基于本地 ab00a3a。已核对[清华 GitLab main](https://git.tsinghua.edu.cn/caoxy23/thuwhatbird/-/commit/64e2409e4a82a430cd13d62d78205cfd26988a15)，55 个文件路径一致，统一 CRLF/LF 后内容全部一致。未推送。。若与 `README.md` 冲突，以本文档的「现状」与「待办」章节为准（README 是产品说明，本文档是工程交接）。
 
 ---
 
@@ -35,11 +35,13 @@ python -m birdid
 python -m uvicorn birdid.api.main:app --reload
 #    浏览器打开 http://127.0.0.1:8000
 
-# 5) 跑测试（当前 22 个，只覆盖 domain/dialogue，API 与前端无测试）
+# 5) 跑测试（27 项，包含 API）
 python -m pytest birdid/tests/ -v
 
-# 6) 跑评测（30 条用例；抽取/重排结果有缓存，跨运行可复现）
-python birdid/eval/evaluate.py
+# 6) 跑评测（默认以下命令为离线模式）
+node scripts/test_web.cjs
+python birdid/eval/evaluate.py --offline --legacy
+python birdid/eval/evaluate.py --offline
 ```
 
 > 注意：`llm/client.py` 自己实现了一个极简 `.env` 解析器（`_load_env`），会处理 UTF-8/BOM 与 UTF-16（PowerShell 默认），**不要**随意换成 `python-dotenv` 而不检查该行为。
@@ -56,21 +58,21 @@ python birdid/eval/evaluate.py
 |---|---|---|---|
 | 领域核心（纯函数，无 IO/LLM） | `birdid/domain/bayes.py` | 先验×似然 → softmax 后验 | 所有概率在这里，可单测 |
 | | `birdid/domain/ontology.py` | 受控词表 + 部位别名归一化 | 词表是匹配的「锚」 |
-| | `birdid/domain/question.py` | 期望信息增益选下一问 | 熵估计用均匀先验（见待办#9） |
+| | `birdid/domain/question.py` | 期望信息增益选下一问 | 按融合后候选概率估算答案分布 |
 | | `birdid/domain/species.py` | 物种/特征 Pydantic 模型 + 词表校验 | 加载时归一化 part_colors |
 | 特征抽取 | `birdid/extraction/llm_extractor.py` | LLM 结构化抽取，失败降级规则 | 温度 0.0，JSON 模式 |
 | | `birdid/extraction/rules.py` | 纯规则离线兜底 | 关键词→词表映射 |
 | 对话编排 | `birdid/dialogue/engine.py` | 抽取→打分→重排→决策 | 编排入口，参数集中在构造器 |
 | | `birdid/dialogue/reranker.py` | LLM 语义重排 + λ 融合 | `fuse()` 只在 top_k 内重分配质量 |
 | | `birdid/dialogue/state.py` | 会话状态（可序列化） | `observed`/`asked`/`turn`/`history`/`season` |
-| LLM | `birdid/llm/client.py` | OpenAI 兼容客户端 + `.env` 加载 | 缺 timeout（见待办#6） |
+| LLM | `birdid/llm/client.py` | OpenAI 兼容客户端 + `.env` 加载 | 15 秒超时、SDK 重试一次 |
 | API | `birdid/api/main.py` | FastAPI 端点 + 静态挂载 | 全局单例 SPECIES/EXTRACTOR/RERANKER/STORE |
 | | `birdid/api/schemas.py` | 请求/响应模型 | — |
-| | `birdid/api/store.py` | 内存会话存储（线程安全） | 无 TTL、重启丢失（见待办#5） |
+| | `birdid/api/store.py` | SQLite 会话 | 版本检查、过期与容量回收 |
 | 前端 | `web/index.html` `style.css` `app.js` | 侧边栏 + 识别/图鉴视图 | 原生 JS，无构建 |
 | 数据管线 | `scripts/enrich/*` | CSV → 结构化知识库 | `build.py` 合并出 `species.json` |
 | 知识库 | `birdid/knowledge/data/*.json` | 最终产物 `species.json`（208 种） | LLM 生成初稿，需人工复核 |
-| 评测 | `birdid/eval/*` | 30 条用例 + 缓存 | `testset.json` 标注正确物种 |
+| 评测 | `birdid/eval/*` | 60 条用例 + 可选模型缓存 | `testset.json` 标注正确物种 |
 
 **知识库数据契约**（`birdid/knowledge/data/species.json`，加载时经 `Species` 校验）：
 
@@ -92,109 +94,36 @@ python birdid/eval/evaluate.py
 4. 词表归一化（`PART_ALIASES`）做得认真，把 LLM 输出的不一致部位键归一到规范集。
 5. 评测基建完善：抽取/重排结果持久化缓存（`.extract_cache.json`/`.rerank_cache.json`），跨运行可复现，支持 A/B。
 
-**当前评测基线**（README，30 条用例）：单轮 top-1 53% / top-3 87% / MRR 0.684；多轮追问收敛 top-1 67% / top-3 87%。
+### 离线评测基线
 
----
+Python 3.11，未调用外部模型。默认评测季节中性，描述中的季节仍生效。可加 `--season 冬`。单轮 MRR 只看返回的前五名。多轮为模拟用户最多六轮，首次首选命中即停止。
 
-## 5. 待办清单（按优先级，建议按此顺序接力）
+| 版本与样本 | 单轮首选 | 单轮前三 | MRR | 多轮首选 | 多轮前三 |
+|---|---|---|---|---|---|
+| 本地原版 30 条 | 10/30 | 17/30 | 0.453 | 13/30 | 20/30 |
+| v0.3 原 30 条 | 10/30 | 17/30 | 0.458 | 13/30 | 23/30 |
+| v0.3 全 60 条 | 15/60 | 24/60 | 0.333 | 21/60 | 36/60 |
 
-> 每项都给了「问题定位 → 改法 → 验收标准」。改动后请跑 `pytest` 与 `evaluate.py` 确认无回归。
+旧文档记录的 53% / 87% 首轮结果未在本次离线复现。多轮末轮排名漏计已修正，差异不能全部归功于追问。新增 30 条为合成样例，待人工复核。未验证在线模型、真实浏览器与 Docker。
 
-### 🔴 P0 —— 正确性与安全（先做）
+## 5. 本轮变更与验收
 
-#### #1 季节先验是「死代码」，导致候鸟反季不区分
-- **定位**：`birdid/dialogue/engine.py:107-108`，`set_season` 只在出现 time 时被设为 `None`；全项目无任何地方按真实日期推导季节。`bayes.py` 的 `_season_factor` 只有单测在跑。
-- **改法**：在会话创建/`Engine` 初始化时按 `datetime.now().month` 推导季节（3-5 春、6-8 夏、9-11 秋、12-2 冬），允许用户描述覆盖。
-- **验收**：冬天问"看到一只大天鹅/候鸟"，冬候鸟与夏候鸟的先验应出现明显差异；补一个断言季节推导的单测。
+- #1 会话默认按 UTC+8 月份分季，支持“冬天”“7月”等覆盖。早晚时段不会清空季节。
+- #2 前端消息走 textContent，候选及图鉴动态字段转义。Node 脚本使用模拟 DOM。
+- #3 默认同源，分离部署时在 app.js 前设 window.THUWHATBIRD_API，后端 BIRDID_ORIGINS 填逗号分隔的完整来源。保留旧变量拼法。
+- #4 未知、过期会话查询与聊天返回 404，并发写冲突返回 409。先 POST /session/new。
+- #5 BIRDID_DB 默认当前目录 sessions.sqlite3。成功写入续期 24 小时，新建时清除过期数据并限制 5000 条。历史为本地明文，勿分发数据库。服务重启后凭原 ID 可续聊，网页刷新不自动恢复。Docker 需挂载持久目录并设置数据库路径。
+- #9 按当前候选的特征分布选择体型、颜色、行为、环境。单个物种多个标签等权，缺失值按覆盖率处理。没有区分度时停止。
+- 纠错支持“肚子不是白色，是黄色”“不是在树上，而是在水面”等常用句式。保留历史，重排从修正后重新积累原话。复杂否定和多个部位同时改色仍需人工核对。
+- #12 新增 API、存储、季节、追问、纠错与前端回归。Python 包及 API 版本统一为 0.3.0。
 
-#### #2 前端 XSS
-- **定位**：`web/app.js` 多处 `innerHTML` 拼接**用户输入**（`appendMessage("user", text)`）与 **LLM 输出**（reasons/question），LLM 输出可被 prompt 注入诱导。
-- **改法**：用户文本走 `textContent`；结构化内容用 `DOM` API 或统一 `escapeHtml()`；`data-id` 等属性值同样转义。
-- **验收**：输入 `<img src=x onerror=alert(1)>` 不会执行，只作为纯文本显示。
+## 6. 接力注意事项
 
-#### #3 CORS 配置非法
-- **定位**：`birdid/api/main.py:73-79`，`allow_origins=["*"]` 与 `allow_credentials=True` 组合是浏览器禁止的。
-- **改法**：改为显式白名单，或去掉 `allow_credentials`。
-- **验收**：生产配置下同域请求正常，跨域白名单外被拒。
+保留 .env 的 BOM、UTF-16 兼容，勿提交密钥。保持词表校验、部位归一、稳定物种 ID 和 fuse 概率和为 1。改提示词或模型后核对缓存键，离线比较用 --offline。对外发布前先核对清华仓库最新提交，避免覆盖他人修改。
 
-#### #4 `get_session` 返回不一致的 session_id
-- **定位**：`birdid/api/main.py:88-96`，会话不存在时 `STORE.create()` 建了新会话取数据，响应却返回旧的（无效）`session_id`。
-- **改法**：不存在时返回 404，或返回新建会话的真实 id。
-- **验收**：用不存在 id 请求 `/session/{id}` 行为符合预期，写 API 测试覆盖。
+## 7. 下一步
 
-### 🟡 P1 —— 健壮性与可运维
-
-#### #5 内存会话存储无法横向扩展
-- **定位**：`birdid/api/store.py`，纯内存 dict，重启丢失、无 TTL、多实例不共享。
-- **改法**：短期加 TTL/定期清理 + 容量上限；中期换 Redis 或 SQLite/文件持久化。
-- **验收**：废弃会话可被回收；重启后策略明确（丢失 or 持久化）并有测试。
-
-#### #6 LLM 调用缺超时、缺熔断、异常静默
-- **定位**：`birdid/llm/client.py` 创建 OpenAI 客户端未传 `timeout`；`reranker.rerank`、`llm_extractor.extract` 的 `except Exception` 静默吞掉。
-- **改法**：加 `timeout=`（如 15s）、`max_retries`；失败降级时记日志（含耗时）；加简单熔断，连续失败短暂走规则引擎。
-- **验收**：模拟 LLM 超时/报错，请求能按超时返回、有日志可查、不影响其他会话。
-
-#### #7 无鉴权与限流
-- **定位**：`birdid/api/main.py`，`/chat` 每轮触发 1~2 次付费 LLM 调用，无鉴权/限流。
-- **改法**：加按 IP/session 限流与可选鉴权；生产放网关层。
-- **验收**：压测下单会话不会无限触发 LLM 调用。
-
-### 🟢 P2 —— 性能与算法
-
-#### #8 每轮串行两次 LLM 调用
-- **定位**：每轮 = 1 次抽取 + 1 次重排，串行阻塞；追问轮对相似候选重复重排。
-- **改法**：重排结果按「observation + 候选序」短时缓存；抽取与重排可异步；候选分布稳定时降低重排频率。
-- **验收**：`evaluate.py` 结果不劣化，单轮 LLM 调用次数/延迟下降。
-
-#### #9 信息增益估算用均匀先验
-- **定位**：`birdid/domain/question.py:41-44`，枚举所有答案**等权平均**期望熵。
-- **改法**：用当前后验分布下各答案的边际概率加权，或对最可能答案抽样估计。
-- **验收**：追问选择与基线对比，多轮收敛成功率不下降（可看 `evaluate.py`）。
-
-#### #10 `fuse` 无法「救回」top_k 之外的正确答案
-- **定位**：`birdid/dialogue/reranker.py` 的 `fuse()` 只在 `top_k`（默认 15）子集内重分配质量。
-- **改法**：实验增大 `top_k`，或给 LLM 一个「其他/都不对」兜底项以支持子集外召回。
-- **验收**：单轮 top-1/top-3 相对 53%/87% 基线有提升或持平。
-
-### 🔵 P3 —— 数据质量
-
-#### #11 知识库是 LLM 初稿，多个字段未利用
-- **定位**：`Species.confidence`、`similar_species`（全空）、`observed_years`、`record_count` 在打分里均未使用。
-- **改法**：
-  - 优先人工复核保护级、易混种（如麻雀/树麻雀、乌鸫/紫啸鸫）档案；
-  - `confidence` 融入先验（低置信降权）；
-  - 用 `similar_species` 生成针对性追问（"是 XX 还是 YY？"）；
-  - `observed_years` 做时间衰减。
-- **验收**：易混种用例（可加到 `eval/testset.json`）的区分度提升。
-
-### ⚙️ P4 —— 工程质量
-
-#### #12 依赖未锁、无打包元数据、测试覆盖不均衡
-- **定位**：`requirements.txt` 全 `>=`；无 `pyproject.toml`；22 个测试只覆盖 domain/dialogue；`Dockerfile` 单阶段、非 root、无 healthcheck。
-- **改法**：锁依赖；加 API 端点测试；Dockerfile 加 `HEALTHCHECK` 与非 root 用户。
-- **验收**：CI 可一键安装/测试/构建；`/health`、`/chat`、`/session/*`、`/species` 均有测试。
-
----
-
-## 6. 改代码时的注意事项（坑）
-
-1. **`.env` 解析是自研的**（处理 UTF-16），替换前先理解 `llm/client.py:_load_env`。
-2. **数据加载会做词表归一化**：改 `species.json` 时，`colors/behavior/habitat` 会被 `Species` 校验器过滤掉词表外的值，`part_colors` 会被归一化；**不要**在 `species.json` 里写词表外的值然后指望打分用得到。
-3. **季节字段与 time（时段）是两码事**：`observed["time"]` 是「早晨/中午/傍晚/夜间」且当前在打分里被显式忽略（`bayes.py:167-169`）；「季节」是 `state.season`，目前是死代码（见 #1）。
-4. **`fuse()` 保持概率和为 1**：任何重排改动都要保证归一化不破坏（有单测 `test_reranker.py`）。
-5. **评测有缓存**：改了抽取 prompt 或重排 prompt 后，缓存 key 会变化自动失效；但若改动不影响 key 而想强制重跑，删掉 `birdid/eval/.extract_cache.json` 与 `.rerank_cache.json`。
-6. **静态前端同域托管**：`api/main.py` 在最后 mount `web/`，API 路由优先；前端 `API_BASE` 默认硬编码 `http://localhost:8000`（`web/app.js:2`），生产同域部署时需改为空串/同源。
-
----
-
-## 7. 建议的接力顺序（一句话路线图）
-
-```
-P0: #1 季节推导 → #2 XSS → #4 get_session bug → #3 CORS
-P1: #6 LLM 超时+日志 → #5 会话 TTL/持久化 → #7 限流
-P2: #10 fuse 召回 / #8 重排缓存 → #9 信息增益加权
-P3: #11 易混种数据复核
-P4: #12 锁依赖 + API 测试 + CI
-```
-
-每完成一项：跑 `pytest` + `evaluate.py`，把基线数字更新进本文档第 4 节。
+1. #6、#7 在 llm/client.py 和 API 增加降级日志、熔断、限流，模拟超时验证其他会话可用。当前超时针对单次请求。
+2. #11 复核新增样例、易混种和档案，分别报告原集和扩展集结果。
+3. #8、#10 比较重排缓存及候选召回。记录延迟、调用次数及前三命中率。
+4. #12 锁定依赖，增加 CI、浏览器端到端测试和容器健康检查。每次变更重跑第 2 节并更新第 4 节。

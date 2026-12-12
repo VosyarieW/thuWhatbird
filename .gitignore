@@ -12,3 +12,5 @@ build/
 *.extract_cache.json
 *.rerank_cache.json
 .eval_cache.json
+
+*.sqlite3*

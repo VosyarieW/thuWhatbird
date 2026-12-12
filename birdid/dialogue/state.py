@@ -1,7 +1,24 @@
 """Conversation state tracking."""
 from __future__ import annotations
 
+import re
+from datetime import datetime, timezone, timedelta
 from dataclasses import dataclass, field
+
+
+def season_for_month(month):
+    return "冬春夏秋"[month % 12 // 3]
+
+
+def current_season():
+    return season_for_month(datetime.now(timezone(timedelta(hours=8))).month)
+
+
+def explicit_season(text):
+    matches = re.findall(r"(?<!\d)(0?[1-9]|1[0-2])月|([春夏秋冬])(?:季|天|末|初|$)", text.strip())
+    if matches:
+        month, season = matches[-1]
+        return season or season_for_month(int(month))
 
 
 @dataclass
@@ -10,7 +27,8 @@ class State:
     asked: set[str] = field(default_factory=set)
     turn: int = 0
     history: list[dict] = field(default_factory=list)
-    season: str | None = None
+    season: str | None = field(default_factory=current_season)
+    context_start: int = 0
 
     def update(self, new_features: dict) -> set[str]:
         """Merge new features; returns the set of dimensions actually added."""
@@ -18,9 +36,12 @@ class State:
         for key, value in new_features.items():
             if value in (None, "", []):
                 continue
-            if key in self.observed:
+            if key == "part_colors":
+                self.observed.setdefault(key, {}).update(value)
+                added.add(key)
+            elif key in self.observed:
                 if isinstance(self.observed[key], list) and isinstance(value, list):
-                    merged = list(set(self.observed[key]) | set(value))
+                    merged = list(dict.fromkeys(self.observed[key] + value))
                     if len(merged) > len(self.observed[key]):
                         self.observed[key] = merged
                         added.add(key)
@@ -49,6 +70,7 @@ class State:
             "turn": self.turn,
             "history": self.history,
             "season": self.season,
+            "context_start": self.context_start,
         }
 
     @classmethod
@@ -58,5 +80,6 @@ class State:
         state.asked = set(data.get("asked", []) or [])
         state.turn = int(data.get("turn", 0) or 0)
         state.history = data.get("history", []) or []
-        state.season = data.get("season")
+        state.season = data.get("season", state.season)
+        state.context_start = data.get("context_start", 0)
         return state

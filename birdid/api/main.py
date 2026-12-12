@@ -4,12 +4,14 @@ Web and WeChat mini-program clients share this single service.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from .. import __version__
 from ..dialogue import Engine, State, Reranker
 from ..extraction import rules
 from ..extraction.llm_extractor import LLMExtractor
@@ -31,7 +33,7 @@ SPECIES = load_species()
 _llm = LLMExtractor()
 EXTRACTOR = _llm if _llm.available else rules
 RERANKER = Reranker()
-STORE = SessionStore()
+STORE = SessionStore(os.getenv("BIRDID_DB", "sessions.sqlite3"))
 
 
 def _guide_entry(s) -> GuideEntry:
@@ -68,12 +70,11 @@ def _make_engine(state: State | None = None) -> Engine:
     )
 
 
-app = FastAPI(title="THUWhatBird API", version="0.2.0")
+app = FastAPI(title="THUWhatBird API", version=__version__)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[x.strip() for x in os.getenv("BIRDID_ORIGINS", "").split(",") if x.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -88,7 +89,7 @@ def new_session():
 def get_session(session_id: str):
     data = STORE.get(session_id)
     if data is None:
-        data = STORE.get(STORE.create())
+        raise HTTPException(404, "会话不存在或已过期")
     return SessionDetail(
         session_id=session_id,
         turn=data.get("turn", 0),
@@ -99,14 +100,17 @@ def get_session(session_id: str):
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
     data = STORE.get(req.session_id)
-    state = State.from_dict(data) if data is not None else State()
+    if data is None:
+        raise HTTPException(404, "会话不存在或已过期")
+    state = State.from_dict(data)
 
     engine = _make_engine(state=state)
     resp = engine.respond(req.message)
 
     assistant = resp.question or ("识别结果" if resp.phase == "result" else "")
     engine.state.record_turn(req.message, assistant)
-    STORE.set(req.session_id, engine.state.to_dict())
+    if not STORE.set(req.session_id, engine.state.to_dict(), data["revision"]):
+        raise HTTPException(409, "会话已更新或过期，请重试")
 
     candidates = [
         CandidateOut(

@@ -12,3 +12,5 @@ birdid/tests/
 scripts/
 bird1.csv
 bird2.csv
+
+*.sqlite3*

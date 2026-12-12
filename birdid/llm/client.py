@@ -51,7 +51,7 @@ class DeepSeekClient:
         self._client = None
         if OpenAI is not None and self.api_key:
             self._client = OpenAI(
-                api_key=self.api_key,
+                api_key=self.api_key, timeout=15.0, max_retries=1,
                 base_url=self.base_url,
             )
 

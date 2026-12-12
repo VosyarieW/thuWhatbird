@@ -1,5 +1,5 @@
 // THUWhatBird Web client (vanilla JS, no build step).
-const API_BASE = window.THUWHABBIRD_API || "http://localhost:8000";
+const API_BASE = window.THUWHATBIRD_API ?? window.THUWHABBIRD_API ?? "";
 
 // ---- identify view ----
 const chatEl = document.getElementById("chat");
@@ -32,12 +32,17 @@ function scrollToBottom() {
   chatEl.scrollTop = chatEl.scrollHeight;
 }
 
-function appendMessage(role, html) {
+function escapeHtml(value) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, ch => entities[ch]);
+}
+
+function appendMessage(role, text) {
   const div = document.createElement("div");
   div.className = "msg " + role;
   const bubble = document.createElement("div");
   bubble.className = "bubble";
-  bubble.innerHTML = html;
+  bubble.textContent = text;
   div.appendChild(bubble);
   chatEl.appendChild(div);
   scrollToBottom();
@@ -51,16 +56,16 @@ function renderCards(candidates) {
       const pct = Math.round(c.probability * 100);
       const reasons = (c.reasons || []).slice(0, 2).join("；");
       const tags = [];
-      if (c.protected) tags.push(`<span class="tag">国家${c.protected}级保护</span>`);
-      if (["VU", "EN", "CR", "NT"].includes(c.iucn)) tags.push(`<span class="tag">IUCN ${c.iucn}</span>`);
+      if (c.protected) tags.push(`<span class="tag">国家保护</span>`);
+      if (["VU", "EN", "CR", "NT"].includes(c.iucn)) tags.push(`<span class="tag">IUCN ${escapeHtml(c.iucn)}</span>`);
       return `
-        <div class="candidate" data-id="${c.id}">
+        <div class="candidate" data-id="${escapeHtml(c.id)}">
           <div class="top">
-            <span class="name">${c.name_cn}${c.name_sci ? ' <small style="color:#9ca3af">' + c.name_sci + "</small>" : ""}</span>
+            <span class="name">${escapeHtml(c.name_cn)}${c.name_sci ? ' <small style="color:#9ca3af">' + escapeHtml(c.name_sci) + "</small>" : ""}</span>
             <span class="prob">${pct}%</span>
           </div>
           <div class="bar"><i style="width:${pct}%"></i></div>
-          ${reasons ? `<div class="reasons">${reasons}${tags.join("")}</div>` : ""}
+          ${reasons ? `<div class="reasons">${escapeHtml(reasons)}${tags.join("")}</div>` : ""}
           <div class="jump-hint">查看图鉴 ↗</div>
         </div>`;
     })
@@ -93,32 +98,42 @@ function renderResponse(data) {
 
 async function newSession() {
   const r = await fetch(`${API_BASE}/session/new`, { method: "POST" });
+  if (!r.ok) throw new Error("无法创建会话");
   const data = await r.json();
   sessionId = data.session_id;
   return sessionId;
 }
 
 async function sendMessage(text) {
-  if (!sessionId) await newSession();
+  if (sendBtn.disabled) return;
   appendMessage("user", text);
   input.value = "";
-  sendBtn.disabled = true;
+  sendBtn.disabled = resetBtn.disabled = true;
 
-  const typing = appendMessage("bot", '<span class="typing">识别中</span>');
+  const typing = appendMessage("bot", "识别中…");
   try {
+    if (!sessionId) await newSession();
     const r = await fetch(`${API_BASE}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ session_id: sessionId, message: text }),
     });
     const data = await r.json();
+    if (r.status === 404) {
+      sessionId = null;
+      resultsCards.replaceChildren();
+      resultsPanel.hidden = true;
+      throw new Error("会话已失效，请重新发送完整描述");
+    }
+    if (!r.ok) throw new Error(data.detail || "服务异常");
     typing.remove();
     renderResponse(data);
   } catch (err) {
     typing.remove();
-    appendMessage("bot", "请求失败，请确认后端服务已启动（" + err.message + "）");
+    if (!input.value) input.value = text;
+    appendMessage("bot", "请求失败：" + err.message);
   } finally {
-    sendBtn.disabled = false;
+    sendBtn.disabled = resetBtn.disabled = false;
     input.focus();
   }
 }
@@ -138,21 +153,21 @@ async function loadGuide() {
     speciesMap = {};
     speciesList.forEach((s) => (speciesMap[s.id] = s));
   } catch (err) {
-    guideEl.innerHTML = `<div class="guide-empty">图鉴加载失败：${err.message}</div>`;
+    guideEl.innerHTML = `<div class="guide-empty">图鉴加载失败：${escapeHtml(err.message)}</div>`;
   }
 }
 
 function badgesOf(s) {
   const b = [];
-  if (s.commonness) b.push(`<span class="badge">${s.commonness}</span>`);
-  if (s.nfga) b.push(`<span class="badge protected">国家${s.nfga}级保护</span>`);
-  if (["VU", "EN", "CR", "NT"].includes(s.iucn)) b.push(`<span class="badge iucn">IUCN ${s.iucn}</span>`);
+  if (s.commonness) b.push(`<span class="badge">${escapeHtml(s.commonness)}</span>`);
+  if (s.nfga) b.push(`<span class="badge protected">国家${escapeHtml(s.nfga)}级保护</span>`);
+  if (["VU", "EN", "CR", "NT"].includes(s.iucn)) b.push(`<span class="badge iucn">IUCN ${escapeHtml(s.iucn)}</span>`);
   return b.join("");
 }
 
 function detailOf(s) {
   const f = s.features || {};
-  const line = (k, v) => (v && v.length ? `<div class="row"><span class="k">${k}</span>：${Array.isArray(v) ? v.join("、") : v}</div>` : "");
+  const line = (k, v) => (v && v.length ? `<div class="row"><span class="k">${k}</span>：${escapeHtml(Array.isArray(v) ? v.join("、") : v)}</div>` : "");
   return `
     <div class="detail">
       ${line("体型", f.size)}
@@ -172,16 +187,16 @@ function renderSpeciesCard(s) {
   el.id = "sp-" + s.id;
   el.dataset.id = s.id;
   el.innerHTML = `
-    <img class="thumb" src="images/${s.id}.jpg"
+    <img class="thumb" src="images/${escapeHtml(s.id)}.jpg"
          onerror="this.onerror=null;this.src='images/placeholder.svg'"
-         alt="${s.name_cn}" loading="lazy" />
+         alt="${escapeHtml(s.name_cn)}" loading="lazy" />
     <div class="card-body">
       <div class="name-row">
-        <span class="cn">${s.name_cn}</span>
+        <span class="cn">${escapeHtml(s.name_cn)}</span>
         <span class="badges">${badgesOf(s)}</span>
       </div>
-      <div class="sci">${s.name_sci || ""}</div>
-      <div class="meta">${[s.residency, (s.features || {}).size].filter(Boolean).join(" · ")}</div>
+      <div class="sci">${escapeHtml(s.name_sci || "")}</div>
+      <div class="meta">${escapeHtml([s.residency, (s.features || {}).size].filter(Boolean).join(" · "))}</div>
     </div>`;
   const detail = document.createElement("div");
   detail.innerHTML = detailOf(s);
@@ -221,7 +236,7 @@ function renderGuide() {
     return;
   }
   guideEl.innerHTML = "";
-  const groups = {};
+  const groups = Object.create(null);
   list.forEach((s) => {
     (groups[s.group] = groups[s.group] || []).push(s);
   });
@@ -268,7 +283,7 @@ async function jumpToSpecies(id) {
   const card = document.getElementById("sp-" + id);
   if (card) {
     card.scrollIntoView({ behavior: "smooth", block: "center" });
-    card.querySelector(".detail").hidden = false;
+    card.querySelector(".detail").parentElement.hidden = false;
     card.classList.add("highlight");
     setTimeout(() => card.classList.remove("highlight"), 1600);
   }
@@ -285,7 +300,7 @@ resetBtn.addEventListener("click", async () => {
   chatEl.innerHTML = "";
   resultsCards.innerHTML = "";
   resultsPanel.hidden = true;
-  await newSession();
+  sessionId = null;
   appendMessage("bot", "新会话已开始。描述你看到的鸟，我帮你认出来～");
 });
 
@@ -302,6 +317,3 @@ document.querySelectorAll(".nav-item").forEach((t) => {
   el.addEventListener("input", renderGuide);
   el.addEventListener("change", renderGuide);
 });
-
-// ===================== init =====================
-newSession();

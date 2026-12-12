@@ -1,7 +1,7 @@
 """Follow-up question selection via expected information gain."""
 from __future__ import annotations
 
-import math
+from collections import defaultdict
 
 from . import bayes, ontology
 from .species import Species
@@ -24,37 +24,45 @@ def choose_dimension(
     observed: dict,
     asked: set[str],
     season: str | None = None,
+    ranked=None,
 ) -> str | None:
-    """Pick the unasked dimension with the highest expected information gain."""
-    candidates = [d for d in ontology.DIMENSIONS if d not in observed and d not in asked]
-    if not candidates:
-        return None
-
-    ranked = bayes.posterior(species_list, observed, season=season)
-    probs = [p for _, p in ranked]
-    current_h = bayes.entropy(probs)
-
-    best_dim, best_gain = None, -1.0
-    for dim in candidates:
-        answers = ontology.DIMENSIONS[dim]
-        expected_h = 0.0
-        for answer in answers:
-            obs2 = {**observed, dim: [answer]}
-            p2 = [p for _, p in bayes.posterior(species_list, obs2, season=season)]
-            expected_h += bayes.entropy(p2)
-        expected_h /= len(answers)
-        gain = current_h - expected_h
-        if gain > best_gain:
-            best_gain, best_dim = gain, dim
-
+    """Mutual information under a uniform choice among each bird's known labels."""
+    if ranked is None:
+        ranked = bayes.posterior(species_list, observed, season=season)
+    best_dim, best_gain = None, 1e-9
+    for dim in ("size", "colors", "behavior", "habitat"):
+        if dim in observed or dim in asked:
+            continue
+        answers = defaultdict(float)
+        conditional = coverage = 0.0
+        for species, prob in ranked:
+            values = getattr(species.features, dim)
+            if not values:
+                continue
+            labels = [values] if dim == "size" else values
+            coverage += prob
+            weights = [1 / len(labels)] * len(labels)
+            conditional += prob * bayes.entropy(weights)
+            for label in labels:
+                answers[label] += prob / len(labels)
+        if coverage:
+            gain = coverage * bayes.entropy([p / coverage for p in answers.values()]) - conditional
+            if gain > best_gain:
+                best_gain, best_dim = gain, dim
     return best_dim
 
 
-def build_question(dim: str | None) -> str | None:
-    if dim is None:
-        return None
-    return QUESTION_TEMPLATES.get(dim)
+def build_question(dim: str | None, ranked=None) -> str | None:
+    if not ranked or dim in (None, "size"):
+        return QUESTION_TEMPLATES.get(dim)
+    options = []
+    for species, _ in ranked[:5]:
+        for label in getattr(species.features, dim):
+            if label not in options:
+                options.append(label)
+    prompt = QUESTION_TEMPLATES[dim].split("（")[0]
+    return prompt + "（" + " / ".join(options[:5] + ["没看清"]) + "）"
 
 
 def all_asked(observed: dict, asked: set[str]) -> bool:
-    return all(d in observed or d in asked for d in ontology.DIMENSIONS)
+    return all(d in observed or d in asked for d in ("size", "colors", "behavior", "habitat"))
