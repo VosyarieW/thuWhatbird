@@ -26,14 +26,14 @@
       <main id="chat" class="chat">
         <div class="msg bot">
           <div class="bubble">
-            告诉我你看到的鸟是什么样子（颜色、大小、行为、地点、时间），我会给出推测和概率，并追问以缩小范围。<br />
+            告诉我你看到的鸟是什么样子（颜色、大小、行为、地点、时间），我会给出候选和相对匹配分数，并追问以缩小范围。<br />
             <span class="hint">示例：我看到一只黑白相间的鸟，在树上叫</span>
           </div>
         </div>
       </main>
       <footer class="input-area">
         <form id="form" class="input-row">
-          <input id="input" type="text" placeholder="描述你看到的鸟…" autocomplete="off" />
+          <input id="input" maxlength="500" type="text" placeholder="描述你看到的鸟…" autocomplete="off" />
           <button id="send-btn" type="submit">发送</button>
         </form>
       </footer>

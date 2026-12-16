@@ -6,6 +6,9 @@ import os
 from pathlib import Path
 from typing import Any
 
+from ..limits import WindowLimit
+from .resilience import BudgetExceeded
+
 try:
     from openai import OpenAI
 except ImportError:  # pragma: no cover
@@ -18,7 +21,7 @@ def _decode_env(raw: bytes) -> str:
     return raw.decode("utf-8-sig", errors="ignore")
 
 
-def _load_env() -> None:
+def load_env() -> None:
     """Load a minimal .env file from the project root if present.
 
     Handles both UTF-8 (with/without BOM) and UTF-16 (PowerShell default).
@@ -41,17 +44,19 @@ class DeepSeekClient:
         api_key: str | None = None,
         model: str | None = None,
         base_url: str | None = None,
+        budget: WindowLimit | None = None,
     ):
-        _load_env()
+        load_env()
         self.api_key = api_key or os.environ.get("DEEPSEEK_API_KEY")
         self.model = model or os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
         self.base_url = base_url or os.environ.get(
             "DEEPSEEK_BASE_URL", "https://api.deepseek.com"
         )
+        self.budget = budget
         self._client = None
         if OpenAI is not None and self.api_key:
             self._client = OpenAI(
-                api_key=self.api_key, timeout=15.0, max_retries=1,
+                api_key=self.api_key, timeout=15.0, max_retries=0 if budget is not None else 1,
                 base_url=self.base_url,
             )
 
@@ -65,6 +70,10 @@ class DeepSeekClient:
             messages=[{"role": "user", "content": prompt}],
             temperature=temperature,
         )
+        if self.budget is not None:
+            if self.budget.retry_after("model"):
+                raise BudgetExceeded
+            kwargs["max_tokens"] = 1024
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
         return self._client.chat.completions.create(**kwargs)
@@ -79,7 +88,8 @@ class DeepSeekClient:
         if not self.available:
             raise RuntimeError("DeepSeek client not configured (set DEEPSEEK_API_KEY)")
         last_err = None
-        for _ in range(retries + 1):
+        attempts = 1 if self.budget is not None else retries + 1
+        for _ in range(attempts):
             resp = self._create(prompt, temperature, json_mode=True)
             text = resp.choices[0].message.content.strip()
             try:

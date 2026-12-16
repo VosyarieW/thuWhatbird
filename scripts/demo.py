@@ -19,7 +19,7 @@ def main():
         for c in r.candidates[:3]:
             reasons = "；".join(c.reasons)
             print(f"   {c.species.name_cn} {c.probability:.0%}  | {c.species.residency} | {reasons}")
-        print("   ->", r.phase, r.question or "")
+        print("   ->", r.phase, r.message)
 
     show("看到一只黑白相间的鸟")
     show("在树上，长尾巴，很大声叫")

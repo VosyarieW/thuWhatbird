@@ -8,7 +8,10 @@ candidate. Those scores are fused with the deterministic distribution via
 """
 from __future__ import annotations
 
+import math
+
 from ..domain.species import Species
+from ..llm.resilience import Circuit
 from ..llm import DeepSeekClient
 
 
@@ -65,6 +68,7 @@ class Reranker:
         self.client = client or DeepSeekClient()
         self.lam = lam
         self.top_k = top_k
+        self.circuit = Circuit("rerank")
 
     @property
     def available(self) -> bool:
@@ -86,22 +90,25 @@ class Reranker:
         prompt = RERANK_PROMPT.format(
             observation=observation_text, candidates="\n".join(lines)
         )
-        try:
-            data = self.client.chat_json(prompt, temperature=0.0)
-        except Exception:
-            return {}
+        return self.circuit.call(lambda: self._score(prompt, top), dict)
 
-        scores = data.get("scores", {}) if isinstance(data, dict) else {}
-        reasons = data.get("reasons", {}) if isinstance(data, dict) else {}
+    def _score(self, prompt, top):
+        data = self.client.chat_json(prompt, temperature=0.0)
+        scores = data["scores"]
+        reasons = data.get("reasons", {})
+        if not isinstance(scores, dict) or not isinstance(reasons, dict):
+            raise ValueError("Invalid ranking format")
         result: dict[str, tuple[float, str]] = {}
         for i, (s, _p) in enumerate(top, 1):
             key = str(i)
             r = scores.get(key)
-            if isinstance(r, (int, float)):
+            if type(r) in (int, float) and math.isfinite(r):
                 r = max(0.0, min(1.0, float(r)))
             else:
                 continue
             result[s.id] = (r, str(reasons.get(key, "")))
+        if not result:
+            raise ValueError("No usable scores")
         return result
 
 

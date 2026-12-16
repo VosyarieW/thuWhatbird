@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -16,6 +16,9 @@ from ..dialogue import Engine, State, Reranker
 from ..extraction import rules
 from ..extraction.llm_extractor import LLMExtractor
 from ..knowledge import load_species
+from ..limits import WindowLimit
+from ..llm import DeepSeekClient
+from ..llm.client import load_env
 from .schemas import (
     CandidateOut,
     ChatRequest,
@@ -28,11 +31,17 @@ from .schemas import (
 )
 from .store import SessionStore
 
-# Shared, process-wide resources (loaded once).
+# Load .env before reading local limits. One budget covers both model stages.
+load_env()
 SPECIES = load_species()
-_llm = LLMExtractor()
+NEW_LIMIT = WindowLimit(int(os.getenv("BIRDID_NEW_PER_MIN", "12")))
+IP_LIMIT = WindowLimit(int(os.getenv("BIRDID_CHAT_PER_MIN", "60")))
+SESSION_LIMIT = WindowLimit(int(os.getenv("BIRDID_SESSION_PER_MIN", "15")))
+MODEL_LIMIT = WindowLimit(int(os.getenv("BIRDID_MODEL_PER_MIN", "120")))
+_client = DeepSeekClient(budget=MODEL_LIMIT)
+_llm = LLMExtractor(_client)
 EXTRACTOR = _llm if _llm.available else rules
-RERANKER = Reranker()
+RERANKER = Reranker(_client)
 STORE = SessionStore(os.getenv("BIRDID_DB", "sessions.sqlite3"))
 
 
@@ -77,11 +86,19 @@ app.add_middleware(
     allow_origins=[x.strip() for x in os.getenv("BIRDID_ORIGINS", "").split(",") if x.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Retry-After"],
 )
 
 
+def _check_limit(limit, key):
+    wait = limit.retry_after(key)
+    if wait:
+        raise HTTPException(429, "请求过于频繁，请稍后再试", headers={"Retry-After": str(wait)})
+
+
 @app.post("/session/new", response_model=SessionResponse)
-def new_session():
+def new_session(request: Request):
+    _check_limit(NEW_LIMIT, request.client.host if request.client else "unknown")
     return SessionResponse(session_id=STORE.create())
 
 
@@ -98,17 +115,18 @@ def get_session(session_id: str):
 
 
 @app.post("/chat", response_model=ChatResponse)
-def chat(req: ChatRequest):
+def chat(req: ChatRequest, request: Request):
+    _check_limit(IP_LIMIT, request.client.host if request.client else "unknown")
     data = STORE.get(req.session_id)
     if data is None:
         raise HTTPException(404, "会话不存在或已过期")
+    _check_limit(SESSION_LIMIT, req.session_id)
     state = State.from_dict(data)
 
     engine = _make_engine(state=state)
     resp = engine.respond(req.message)
 
-    assistant = resp.question or ("识别结果" if resp.phase == "result" else "")
-    engine.state.record_turn(req.message, assistant)
+    engine.state.record_turn(req.message, resp.message)
     if not STORE.set(req.session_id, engine.state.to_dict(), data["revision"]):
         raise HTTPException(409, "会话已更新或过期，请重试")
 
@@ -127,6 +145,8 @@ def chat(req: ChatRequest):
 
     return ChatResponse(
         phase=resp.phase,
+        message=resp.message,
+        reason=resp.reason,
         candidates=candidates,
         question=resp.question,
         confidence=resp.confidence,

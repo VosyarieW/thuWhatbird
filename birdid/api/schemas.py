@@ -1,12 +1,21 @@
 """Pydantic request/response models for the HTTP API."""
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from ..dialogue.engine import Phase
 
 
 class ChatRequest(BaseModel):
-    session_id: str
-    message: str
+    session_id: str = Field(min_length=1, max_length=128)
+    message: str = Field(min_length=1, max_length=500)
+
+    @field_validator("message")
+    @classmethod
+    def non_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("请输入观察描述")
+        return value.strip()
 
 
 class CandidateOut(BaseModel):
@@ -44,7 +53,9 @@ class GuideEntry(BaseModel):
 
 
 class ChatResponse(BaseModel):
-    phase: str  # "result" | "followup" | "unknown"
+    phase: Phase
+    reason: str
+    message: str
     candidates: list[CandidateOut] = Field(default_factory=list)
     question: str | None = None
     confidence: float = 0.0

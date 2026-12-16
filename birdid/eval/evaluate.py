@@ -1,25 +1,27 @@
-"""P3 evaluation harness.
-
-Two modes:
-  - single-turn: first-guess top-1 / top-3 / MRR (no follow-ups)
-  - multi-turn : adaptive follow-ups, measured by success rate and turns to
-                 converge, using a feature-oracle "user" that answers each
-                 question from the ground-truth species' own features.
-"""
+"""Score the app's stopping decisions and the historical first-hit metric separately."""
 import argparse
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from birdid.knowledge import load_species
 from birdid.extraction import rules
 from birdid.extraction.llm_extractor import LLMExtractor, PROMPT as LLM_PROMPT
-from birdid.dialogue import Engine
+from birdid import __version__
+from birdid.dialogue import Engine, Reranker
+from birdid.dialogue.reranker import RERANK_PROMPT, species_profile
+
+
+def cache_key(client, *parts):
+    payload = [__version__, client.model, client.base_url, *parts]
+    return hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode()).hexdigest()
+
 
 SIZE_ANSWERS = {"微型": "很小，比麻雀还小", "小型": "麻雀那么大", "中型": "鸽子那么大", "大型": "乌鸦那么大"}
 
@@ -53,17 +55,17 @@ class CachedReranker:
         return self.inner.top_k
 
     def _key(self, ranked, observation_text):
-        payload = (observation_text, tuple(s.id for s, _ in ranked))
-        return hashlib.sha1(
-            json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        ).hexdigest()
+        profiles = [(s.id, species_profile(s)) for s, _ in ranked[:self.top_k]]
+        return cache_key(self.inner.client, RERANK_PROMPT, observation_text, profiles)
 
     def rerank(self, ranked, observation_text):
         k = self._key(ranked, observation_text)
         if k in self._cache:
             return self._cache[k]
+        before = self.inner.circuit.fallbacks
         result = self.inner.rerank(ranked, observation_text)
-        self._cache[k] = result
+        if self.inner.circuit.fallbacks == before:
+            self._cache[k] = result
         return result
 
     def save(self):
@@ -88,14 +90,16 @@ class CachedExtractor:
             self._cache = json.loads(self.cache_path.read_text(encoding="utf-8"))
 
     def _key(self, text):
-        return hashlib.sha1((self.prompt + "\n" + text).encode("utf-8")).hexdigest()
+        return cache_key(self.inner.client, self.prompt, text)
 
     def extract(self, text):
         k = self._key(text)
         if k in self._cache:
             return self._cache[k]
+        before = self.inner.circuit.fallbacks
         result = self.inner.extract(text)
-        self._cache[k] = result
+        if self.inner.circuit.fallbacks == before:
+            self._cache[k] = result
         return result
 
     def save(self):
@@ -131,127 +135,121 @@ def oracle_answer(dim: str, species) -> str:
     return "记不清了"
 
 
-def make_extractor():
-    llm = LLMExtractor()
-    if llm.available:
-        return CachedExtractor(llm, prompt=LLM_PROMPT)
-    return rules
+def play(engine, case, target, season, first_hit_only=False):
+    """The expected species drives the simulated answers, never the app's decision."""
+    engine.reset()
+    engine.state.set_season(season)
+    text = case["desc"]
+    trace = []
+    while True:
+        response = engine.respond(text)
+        engine.state.record_turn(text, response.message)
+        ids = [c.species.id for c in response.candidates]
+        rank = ids.index(target.id) + 1 if target.id in ids else None
+        trace.append(dict(rank=rank, recall15=target.id in response.shortlist,
+                          phase=response.phase, reason=response.reason,
+                          score=response.confidence, first=ids[0] if ids else None))
+        if response.phase != "followup" or (first_hit_only and rank == 1):
+            break
+        if len(trace) >= engine.max_turns:
+            raise RuntimeError("Engine did not enforce its turn limit")
+        text = oracle_answer(response.question_dim, target)
+    return {**case, "turns": trace}
 
 
-def main(extractor=None, temperature=0.6, max_turns=6, offline=False, legacy=False, season=None):
-    if offline:
-        extractor = rules
-    extractor = extractor or make_extractor()
+def summarize(rows, mode):
+    """rank is observed in the five UI candidates, recall15 before model fusion."""
+    n = len(rows)
+    summary = {"count": n}
+    for name in ("first", "first_hit", "actual"):
+        if name != "first" and mode not in ("both", name):
+            continue
+        points = []
+        for row in rows:
+            turns = row["turns"]
+            end = len(turns)
+            if name == "first":
+                end = 1
+            elif name == "first_hit":
+                end = next((i for i, t in enumerate(turns, 1) if t["rank"] == 1), end)
+            points.append((end, turns[end-1]))
+        stats = {
+            "top1": sum(t["rank"] == 1 for _, t in points),
+            "top3": sum(t["rank"] is not None and t["rank"] <= 3 for _, t in points),
+            "recall15": sum(t["recall15"] for _, t in points),
+            "mrr5": sum(1 / t["rank"] for _, t in points if t["rank"]) / n,
+            "avg_turns": sum(i for i, _ in points) / n,
+        }
+        if name == "actual":
+            for phase in ("identified", "unknown", "uncertain"):
+                stats[phase] = sum(t["phase"] == phase for _, t in points)
+            decided = stats["identified"]
+            errors = sum(t["phase"] == "identified" and t["rank"] != 1 for _, t in points)
+            stats.update(wrong=errors, wrong_rate=errors/n, unknown_rate=stats["unknown"]/n,
+                         abstention_rate=(n-decided)/n, coverage=decided/n,
+                         precision=(decided-errors)/decided if decided else None)
+        summary[name] = stats
+    return summary
+
+
+def main(offline=False, legacy=False, season=None, mode="both", report=None, max_turns=10):
     species = load_species()
     by_name = {s.name_cn: s for s in species}
-
-    # Shared rerank cache so both engines reuse (and save once).
-    rerank_cache = {}
-    if RERANK_CACHE_PATH.exists():
-        rerank_cache = json.loads(RERANK_CACHE_PATH.read_text(encoding="utf-8"))
-
-    def _wrap(eng):
-        if offline:
-            eng.rerank = False
-        elif getattr(eng.reranker, "available", False):
-            eng.reranker = CachedReranker(eng.reranker, cache=rerank_cache)
-        return eng
-
-    testset = json.loads(
-        (Path(__file__).parent / "testset.json").read_text(encoding="utf-8")
-    )
+    dataset = Path(__file__).with_name("testset.json").read_bytes()
+    tests = json.loads(dataset)
     if legacy:
-        testset = testset[:30]
-    missing = {c["expected"] for c in testset} - by_name.keys()
+        tests = tests[:30]
+    missing = {c["expected"] for c in tests} - by_name.keys()
     if missing:
         raise ValueError(f"未收录的物种 {missing}")
-    total = len(testset)
-
-    # ---- single-turn ----
-    eng = _wrap(Engine(species, extractor=extractor, confidence_threshold=0.99, temperature=temperature))
-    top1 = top3 = 0
-    mrr = 0.0
-    for case in testset:
-        eng.reset()
-        eng.state.set_season(season)
-        resp = eng.respond(case["desc"])
-        names = [c.species.name_cn for c in resp.candidates]
-        rank = names.index(case["expected"]) + 1 if case["expected"] in names else None
-        top1 += rank == 1
-        top3 += rank is not None and rank <= 3
-        mrr += (1.0 / rank) if rank else 0.0
-
-    print(f"== 单轮（首猜）==")
-    print(f"  用例 {total} 条")
-    print(f"  top-1: {top1}/{total} = {top1/total:.0%}")
-    print(f"  top-3: {top3}/{total} = {top3/total:.0%}")
-    print(f"  MRR:   {mrr/total:.3f}")
-
-    # ---- multi-turn ----
-    print(f"\n== 多轮追问收敛（最多 {max_turns} 轮，oracle 用户按标准特征回答）==")
-    eng = _wrap(Engine(species, extractor=extractor, confidence_threshold=0.7, temperature=temperature))
-    success = 0
-    success3 = 0
-    turns_list = []
-    rows = []
-    for case in testset:
-        eng.reset()
-        eng.state.set_season(season)
-        expected = case["expected"]
-        text = case["desc"]
-        final_rank = None
-        first_top1_prob = None
-        turns = 0
-        hit = False
-        for _ in range(max_turns):
-            resp = eng.respond(text)
-            eng.state.record_turn(text, "")
-            turns += 1
-            probs = [(c.species.name_cn, c.probability) for c in resp.candidates]
-            if first_top1_prob is None:
-                first_top1_prob = probs[0][1] if probs else 0.0
-            names = [n for n, _ in probs]
-            rank = names.index(expected) + 1 if expected in names else None
-            final_rank = rank
-            if rank == 1:
-                hit = True
-                final_rank = 1
-                break
-            if resp.phase == "result" or resp.question is None:
-                final_rank = rank
-                break
-            text = oracle_answer(resp.question_dim, by_name[expected])
-        if final_rank is None:
-            final_rank = len(probs) + 1 if probs else None
-        if hit:
-            success += 1
-            turns_list.append(turns)
-        if final_rank is not None and final_rank <= 3:
-            success3 += 1
-        rows.append((case["desc"], expected, hit, turns, final_rank))
-
-    print(f"  收敛成功率(top-1): {success}/{total} = {success/total:.0%}")
-    print(f"  收敛成功率(top-3): {success3}/{total} = {success3/total:.0%}")
-    if turns_list:
-        print(f"  平均收敛轮数: {sum(turns_list)/len(turns_list):.1f}")
-    print()
-    for desc, exp, hit, turns, rank in rows:
-        mark = "OK" if hit else "--"
-        print(f"  [{mark}] {desc} -> {exp}  轮数={turns} 最终排名={rank}")
-
-    if isinstance(extractor, CachedExtractor):
-        extractor.save()
-        print(f"\n[extract cache saved to {extractor.cache_path}]")
-
-    # Save the last wrapped reranker's cache (both engines share the same file).
-    if isinstance(eng.reranker, CachedReranker):
-        eng.reranker.save()
-        print(f"[rerank cache saved to {eng.reranker.cache_path}]")
+    llm = None if offline else LLMExtractor()
+    online = bool(llm and llm.available)
+    extractor = CachedExtractor(llm, cache_path=CACHE_PATH, prompt=LLM_PROMPT) if online else rules
+    reranker = CachedReranker(Reranker(llm.client), cache_path=RERANK_CACHE_PATH) if online else None
+    engine = Engine(species, extractor, rerank=online, reranker=reranker, max_turns=max_turns)
+    rows = [play(engine, case, by_name[case["expected"]], season, mode == "first_hit")
+            for case in tests]
+    fallbacks = 0
+    if online:
+        for wrapper in (extractor, reranker):
+            wrapper.save()
+            fallbacks += wrapper.inner.circuit.fallbacks
+    config = dict(version=__version__, model=llm.client.model if online else "offline",
+                  season=season, mode=mode, legacy=legacy, max_turns=max_turns,
+                  threshold=engine.confidence_threshold, margin=engine.min_margin,
+                  max_skips=engine.max_skips, temperature=engine.temperature,
+                  rerank_top_k=engine.reranker.top_k, rerank_lam=engine.reranker.lam,
+                  fallbacks=fallbacks, dataset_sha256=hashlib.sha256(dataset).hexdigest())
+    summary = summarize(rows, mode)
+    print(f"模型 {config['model']}  降级 {fallbacks} 次  季节 {season or '中性'}  共 {len(rows)} 条，模拟回答")
+    for key, label in (("first", "首轮"), ("first_hit", "首次命中即停"), ("actual", "引擎自行停止")):
+        if key not in summary:
+            continue
+        s = summary[key]
+        print(f"{label}: Top-1 {s['top1']}/{len(rows)}  Top-3 {s['top3']}/{len(rows)}  "
+              f"重排前 Recall@15 {s['recall15']}/{len(rows)}  MRR@5 {s['mrr5']:.3f}  "
+              f"平均 {s['avg_turns']:.2f} 轮")
+        if key == "actual":
+            precision = f"{s['precision']:.1%}" if s['precision'] is not None else "无定论样例"
+            print(f"定论 {s['identified']}（覆盖 {s['coverage']:.1%}，准确率 {precision}），"
+                  f"错误定论 {s['wrong']}（占全部 {s['wrong_rate']:.1%}），"
+                  f"候选待确认 {s['uncertain']}，无法识别 {s['unknown']}，"
+                  f"总拒答率 {s['abstention_rate']:.1%}")
+    if report:
+        Path(report).write_text(json.dumps(dict(config=config, summary=summary, cases=rows),
+                                          ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return summary
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="仅规则，禁用重排")
     parser.add_argument("--legacy", action="store_true", help="仅原始 30 条")
-    parser.add_argument("--season", choices=list("春夏秋冬"), help="固定季节，默认中性")
-    main(**vars(parser.parse_args()))
+    parser.add_argument("--season", choices=list("春夏秋冬"), help="默认季节中性，显式描述可覆盖")
+    parser.add_argument("--mode", choices=("actual", "first_hit", "both"), default="both")
+    parser.add_argument("--report", type=Path, help="输出 JSON 配置、汇总与逐轮明细")
+    parser.add_argument("--max-turns", type=int, default=10)
+    args = parser.parse_args()
+    if args.max_turns < 1:
+        parser.error("--max-turns 必须为正整数")
+    main(**vars(args))

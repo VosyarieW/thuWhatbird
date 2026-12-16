@@ -30,7 +30,7 @@ def _intro() -> str:
     return (
         "THUWhatBird - 清华校园鸟类识别助手\n"
         "告诉我你看到的鸟是什么样子（颜色、大小、行为、地点、时间），"
-        "我会给出推测和概率，并继续追问以缩小范围。\n"
+        "我会给出候选与相对匹配分数，并继续追问以缩小范围。\n"
         "输入 quit / 退出 结束。\n"
         '示例：我看到一只黑白相间的鸟，在树上叫'
     )
@@ -61,27 +61,19 @@ def main():
             continue
 
         resp = engine.respond(text)
-        engine.state.record_turn(text, "")
+        engine.state.record_turn(text, resp.message)
 
-        if resp.phase == "unknown":
-            print("\n根据当前描述没找到匹配的鸟。请补充颜色、体型或行为等细节。")
-            continue
-
-        if resp.phase == "result":
-            print("\n【识别结果】")
-        else:
-            print("\n【初步推测】")
-        print(_render_candidates(resp.candidates))
-
-        if resp.phase == "result":
+        if resp.candidates:
+            title = {"identified": "识别结果", "uncertain": "候选待确认"}.get(resp.phase, "初步推测")
+            print(f"\n【{title} · 相对匹配分数】")
+            print(_render_candidates(resp.candidates))
+        print(resp.message)
+        if resp.phase == "identified":
             top = resp.candidates[0]
             if top.species.protected:
                 print(f"\n注意：{top.species.name_cn} 属国家 {top.species.nfga} 级保护动物。")
             if top.species.iucn in ("VU", "EN", "CR", "NT"):
                 print(f"IUCN 等级：{top.species.iucn}")
-            print("\n如果还不确定，可以继续补充更多特征。")
-        else:
-            print(f"\n[追问] {resp.question}")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ..domain import ontology
 from ..llm import DeepSeekClient
+from ..llm.resilience import Circuit
 from . import rules
 
 PROMPT = """你是观鸟专家，从用户对一只鸟的描述中提取结构化特征用于识别。只输出 JSON。
@@ -37,6 +38,7 @@ PROMPT = """你是观鸟专家，从用户对一只鸟的描述中提取结构�
 class LLMExtractor:
     def __init__(self, client: DeepSeekClient | None = None):
         self.client = client or DeepSeekClient()
+        self.circuit = Circuit("extract")
 
     @property
     def available(self) -> bool:
@@ -45,11 +47,16 @@ class LLMExtractor:
     def extract(self, text: str) -> dict:
         if not self.available:
             return rules.extract(text)
-        try:
+
+        def run():
             data = self.client.chat_json(PROMPT.format(text=text), temperature=0.0)
+            if not isinstance(data, dict) or not data.keys() & {
+                "size", "colors", "part_colors", "behavior", "habitat", "time", "marks"
+            }:
+                raise ValueError("Missing feature fields")
             return self._normalize(data)
-        except Exception:
-            return rules.extract(text)
+
+        return self.circuit.call(run, lambda: rules.extract(text))
 
     def _normalize(self, data: dict) -> dict:
         observed: dict = {}

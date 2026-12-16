@@ -74,7 +74,8 @@ function renderCards(candidates) {
 
 function updateResults(data) {
   if (data.candidates && data.candidates.length) {
-    resultsTitle.textContent = data.phase === "result" ? "识别结果" : "推测结果";
+    const title = { identified: "识别结果", uncertain: "候选待确认" }[data.phase] || "初步候选";
+    resultsTitle.textContent = title + " · 相对匹配分数";
     resultsCards.innerHTML = renderCards(data.candidates);
     resultsPanel.hidden = false;
     resultsCards.querySelectorAll(".candidate").forEach((el) => {
@@ -84,20 +85,25 @@ function updateResults(data) {
 }
 
 function renderResponse(data) {
-  if (data.phase === "unknown") {
-    appendMessage("bot", "根据当前描述没找到匹配的鸟。请补充颜色、体型或行为等细节。");
-    return;
+  if (data.phase === "unknown" || !data.candidates?.length) {
+    resultsCards.replaceChildren();
+    resultsPanel.hidden = true;
+  } else {
+    updateResults(data);
   }
-  updateResults(data);
-  if (data.question) {
-    appendMessage("bot", "🔍 " + data.question);
-  } else if (data.phase === "result") {
-    appendMessage("bot", "识别完成，结果已显示在上方。");
+  appendMessage("bot", data.question ? "🔍 " + data.question : data.message);
+}
+
+function checkQuota(response) {
+  if (response.status === 429) {
+    const seconds = response.headers.get("Retry-After") || "60";
+    throw new Error("请求较频繁，请在 " + seconds + " 秒后重试。");
   }
 }
 
 async function newSession() {
   const r = await fetch(`${API_BASE}/session/new`, { method: "POST" });
+  checkQuota(r);
   if (!r.ok) throw new Error("无法创建会话");
   const data = await r.json();
   sessionId = data.session_id;
@@ -119,6 +125,7 @@ async function sendMessage(text) {
       body: JSON.stringify({ session_id: sessionId, message: text }),
     });
     const data = await r.json();
+    checkQuota(r);
     if (r.status === 404) {
       sessionId = null;
       resultsCards.replaceChildren();

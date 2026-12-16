@@ -1,10 +1,10 @@
-# THUWhatBird v0.3.0 — 清华校园鸟类识别问答智能体
+# THUWhatBird v0.4.0 — 清华校园鸟类识别问答智能体
 
-一个基于对话的校园鸟类识别智能体。用户用自然语言描述看到的鸟（如"看到一只黑白相间的鸟"），智能体结合清华校园鸟类名录，给出**推测物种及概率**，并通过**主动追问**（颜色、地点、体型、行为）逐步缩小范围，再次推理直至给出可信结果。
+一个基于对话的校园鸟类识别智能体。用户用自然语言描述看到的鸟（如"看到一只黑白相间的鸟"），智能体结合清华校园鸟类名录，给出**候选物种及相对匹配分数**，并通过**主动追问**（颜色、地点、体型、行为）逐步缩小范围，证据不足时保留候选或提示暂时无法识别。
 
 ## 功能特性
 
-- **概率可解释**：每个候选物种都给出归一化概率（所有候选概率之和恒为 100%），并附匹配依据
+- **匹配依据**：所有鸟种的归一化分数之和为 100%，页面最多展示前五名。分数尚未经过真实准确率校准。
 - **主动追问**：基于信息增益选择最能区分候选鸟种的下一问，而非固定模板
 - **语义理解**：LLM 抽取结构化特征 + LLM 语义重排序，能理解"黄嘴""长尾巴""头顶羽冠""凿木头"等自由描述
 - **混合推理**：概率由确定性贝叶斯模型计算（可复现、可单测），LLM 只做语言理解与语义排序
@@ -74,9 +74,9 @@ python -m uvicorn birdid.api.main:app --reload
   │           归一化：softmax，概率和 = 100%（纯 Python，可复现）
   ▼
 [LLM 重排序]  对确定性前 K 名，用 LLM 语义比对完整档案，产出相关性分 + 理由
-  │           融合：final = softmax(λ·logit_确定 + (1-λ)·logit_LLM)
+  │           融合：在已评分的候选内按 λ 线性混合，保留该子集总分
   ▼
-[决策]        top1 ≥ 阈值 ? 输出结果 : 按信息增益选下一问 → 回到抽取
+[决策]        有把握时给出结论，否则追问、列出待确认候选或说明信息不足
 ```
 
 职责边界：**所有概率计算是确定性代码**（`domain/bayes.py`），不依赖网络、可单测；DeepSeek 只负责「语言理解」（特征抽取）与「语义排序」（重排序）。
@@ -90,11 +90,13 @@ Web 版由 **FastAPI 后端**（`birdid/api/`）与**纯静态前端**（`web/`�
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | `POST` | `/session/new` | 新建会话，返回 `session_id` |
-| `POST` | `/chat` | 识别一轮：`{session_id, message}` → `{phase, candidates[], question, confidence}` |
+| `POST` | `/chat` | 识别一轮：`{session_id, message}` → `{phase, reason, message, candidates[], question, confidence}` |
 | `GET` | `/session/{id}` | 会话历史与当前轮次 |
 | `GET` | `/species` | 全部 208 种图鉴条目 |
 | `GET` | `/health` | 健康检查（LLM 可用性、物种数） |
 
+- **升级注意**：v0.3 的 `result` 已拆分。收到 `identified` 才显示识别结果，`uncertain` 只展示待确认候选，`unknown` 清空旧结果，`followup` 显示追问。各状态均有可显示的 `message` 和机器可读的 `reason`。请同步更新前后端。
+- 每条消息 1–500 字符。HTTP 429 时根据 `Retry-After` 秒数重试。默认调用上限和模型降级见 [HANDOFF.md](HANDOFF.md)。
 - 会话为匿名 `session_id`（SQLite 默认保存 24 小时，详见 HANDOFF.md 第 5 节）
 - `candidates[]` 每个元素含 `id / name_cn / name_sci / probability / reasons / protected / iucn`
 - `id` 为稳定键（学名大写下划线，如 `PICA_SERICA`），用于前端跳转图鉴
@@ -148,18 +150,18 @@ Web 版由 **FastAPI 后端**（`birdid/api/`）与**纯静态前端**（`web/`�
 
 ### 3. LLM 重排序（`dialogue/reranker.py`）
 
-确定性打分的前 K=15 名连同完整档案（名/体型/主色/部位色/行为/栖息地/**叫声/特征**/居留型）交给 LLM，返回每个候选的相关性分与一句理由，再与确定性分布融合：
+确定性打分的前 K=15 名连同完整档案（名/体型/主色/行为/栖息地/**叫声/特征**/居留型）交给 LLM，返回每个候选的相关性分与一句理由，再与确定性分布融合：
 
 ```
-final_logit = λ · logit_确定 + (1-λ) · logit_LLM
-final_prob  = softmax(final_logit)     # 仍由代码归一化，和 = 1
+M = 获得模型评分的候选原始总分
+final_i = λ × 原分数_i + (1-λ) × M × 相关性_i / 相关性之和
 ```
 
-λ 默认为 0.5，可通过 `Engine(rerank_lam=...)` 调整；`λ=1` 即纯确定性（离线模式）。
+其余候选保持原分数。没有有效正分时保留原始排序。λ 默认为 0.5，可通过 `Engine(rerank_lam=...)` 调整；`λ=1` 只采用确定性分数，关闭重排需另设 `rerank=False`。
 
 ### 4. 信息增益追问（`domain/question.py`）
 
-根据当前候选概率和已知标签估算信息增益。首选达到 70%、没有可区分的维度或达到轮数上限时停止。
+根据当前候选与已知标签估算信息增益。只有具备有效线索、首选达到 70% 且领先第二名至少 10 个百分点时才给出定论。遇到连续两次跳过、无可用问题或达到轮数上限时，按线索是否充足返回待确认或未知。
 
 ## 数据管线
 
@@ -178,7 +180,14 @@ final_prob  = softmax(final_logit)     # 仍由代码归一化，和 = 1
 
 ## 评测
 
-运行 `python birdid/eval/evaluate.py --offline` 评测 60 条，追加 `--legacy` 仅测原 30 条。原集离线首选命中 10/30，多轮前三 23/30。完整结果、部署配置和后续任务见 [HANDOFF.md](HANDOFF.md)。可用 `node scripts/test_web.cjs` 检查前端渲染。
+默认对比首轮、首次首选命中即停和引擎自行停止。离线评测使用知识库模拟用户回答。
+
+```bash
+python birdid/eval/evaluate.py --offline --report report.json
+python birdid/eval/evaluate.py --offline --legacy --mode actual
+```
+
+60 条离线样例自行停止后，首选命中 21 条，前三命中 36 条，3 条给出定论，57 条待确认。分母、局限与线上评测说明见 [HANDOFF.md](HANDOFF.md)。
 
 ## 目录结构
 
@@ -207,7 +216,7 @@ birdid/
 │   └── store.py             #     SQLite 会话存储
 ├── cli/main.py              #   命令行界面
 ├── eval/                    #   评测集 + 评测脚本 + 缓存
-└── tests/                   #   27 个单元测试
+└── tests/                   #   Python 单元与接口测试
 
 web/                         # 静态前端（无构建）
 ├── index.html               #   侧边栏 + 识别/图鉴视图
@@ -223,8 +232,10 @@ web/                         # 静态前端（无构建）
 
 | 参数 | 默认 | 说明 |
 |------|------|------|
-| `confidence_threshold` | 0.70 | top1 超过该值即给出结论 |
-| `max_turns` | 10 | 最大追问轮数 |
+| `confidence_threshold` | 0.70 | 首选最低匹配分数 |
+| `min_margin` | 0.10 | 首选与第二名的最低分差 |
+| `max_skips` | 2 | 连续跳过次数上限 |
+| `max_turns` | 10 | 自动追问停止的总轮数，含首轮 |
 | `temperature` | 0.6 | softmax 锐度（<1 更尖锐） |
 | `rerank` | True | 是否启用 LLM 重排序 |
 | `rerank_lam` | 0.5 | 融合权重（0=全信 LLM，1=纯确定性） |
@@ -234,9 +245,10 @@ web/                         # 静态前端（无构建）
 
 ```bash
 python -m pytest birdid/tests/ -v
+node scripts/test_web.cjs
 ```
 
-27 个测试覆盖：概率归一化、颜色/体型/季节/常见度打分、信息增益选问、规则抽取、引擎流程、重排序融合（λ=1 行为不变、概率和恒 1）、知识库加载。
+测试覆盖：概率归一化、颜色/体型/季节/常见度打分、信息增益选问、规则抽取、引擎流程、重排序融合（λ=1 行为不变、概率和恒 1）、知识库加载。
 
 ## 许可与数据来源
 

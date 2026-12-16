@@ -112,7 +112,7 @@ def test_engine_result_on_strong_match():
     ]
     eng = Engine(species, extractor=rules, confidence_threshold=0.7, rerank=False)
     resp = eng.respond("黑白相间的鸟在树上")
-    assert resp.phase in ("result", "followup")
+    assert resp.phase == "identified"
     assert resp.candidates[0].species.name_cn == "喜鹊"
 
 
