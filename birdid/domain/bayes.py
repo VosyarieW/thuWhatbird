@@ -85,8 +85,12 @@ def _part_color_likelihood(species_pc: dict, user_pc: dict) -> float:
         color = str(color)
         if part in species_pc:
             db = species_pc[part]
-            if color in db or db in color:
+            # "红棕" and "棕红" carry the same two colors. A single shared
+            # color is weaker evidence than a full match.
+            if color in db or set(color) == set(db):
                 scores.append(1.0)
+            elif db in color:
+                scores.append(0.6)
             else:
                 scores.append(0.25)
         else:

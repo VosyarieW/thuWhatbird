@@ -30,6 +30,8 @@ class State:
     season: str | None = field(default_factory=current_season)
     context_start: int = 0
     skips: int = 0
+    pending_part: str = ""
+    places: list[str] = field(default_factory=list)
 
     def update(self, new_features: dict) -> set[str]:
         """Merge new features; returns the set of dimensions actually added."""
@@ -72,6 +74,8 @@ class State:
             "history": self.history,
             "season": self.season,
             "context_start": self.context_start,
+            "pending_part": self.pending_part,
+            "places": self.places,
             "skips": self.skips,
         }
 
@@ -85,4 +89,6 @@ class State:
         state.season = data.get("season", state.season)
         state.context_start = data.get("context_start", 0)
         state.skips = int(data.get("skips", 0))
+        state.pending_part = data.get("pending_part", "")
+        state.places = data.get("places", [])
         return state

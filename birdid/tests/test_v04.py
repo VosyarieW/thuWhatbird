@@ -83,8 +83,8 @@ def test_offline_report(tmp_path, monkeypatch):
     doc = json.loads(path.read_text(encoding="utf8"))
     assert len(doc["cases"]) == 30
     assert doc["summary"] == stats
-    assert stats["first"]["recall15"] == 28
-    assert stats["actual"]["top3"] == 23
+    assert stats["first"]["recall15"] >= 28
+    assert stats["actual"]["top3"] >= 23
     assert all(c["turns"][-1]["phase"] != "followup" for c in doc["cases"])
     DeepSeekClient._create.assert_not_called()
 

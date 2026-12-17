@@ -1,6 +1,7 @@
 """Dialogue orchestration: extract -> score -> decide (answer vs follow-up)."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -9,6 +10,7 @@ from ..domain.species import Species
 from .reranker import Reranker, format_observed, fuse
 from .state import State, explicit_season
 from ..extraction import rules
+from .. import campus
 
 
 @dataclass
@@ -56,7 +58,7 @@ def _reasons(species: Species, observed: dict) -> list[str]:
     if observed.get("part_colors") and f.part_colors:
         matched = [
             p for p, c in observed["part_colors"].items()
-            if p in f.part_colors and (c in f.part_colors[p] or f.part_colors[p] in c)
+            if p in f.part_colors and (c in f.part_colors[p] or set(c) == set(f.part_colors[p]))
         ]
         if matched:
             reasons.append(f"部位颜色匹配 {','.join(matched)}")
@@ -76,6 +78,20 @@ def _reasons(species: Species, observed: dict) -> list[str]:
     if species.residency:
         reasons.append(species.residency)
     return reasons
+
+
+def detail_question(ranked, state):
+    """One extra observable distinction when broad questions have run out."""
+    if any(dim.startswith("part:") for dim in state.asked):
+        return None, None
+    for part, label in (("beak", "嘴"), ("head", "头部"), ("tail", "尾巴"), ("wing", "翅膀")):
+        if part in state.observed.get("part_colors", {}):
+            continue
+        colors = [bird.features.part_colors.get(part) for bird, _ in ranked[:3]]
+        if len(set(colors)) > 1 and all(colors):
+            state.pending_part = label
+            return "part:" + part, f"还能看清它的{label}是什么颜色吗？（没看清可以跳过）"
+    return None, None
 
 
 class Engine:
@@ -121,11 +137,17 @@ class Engine:
 
     def _observation_text(self, text: str) -> str:
         start = max(self.state.context_start, len(self.state.history) - self.max_turns)
-        raw = " ".join([h["user"] for h in self.state.history[start:]] + [text])
+        raw = " ".join([campus.split_location(h["user"])[0] for h in self.state.history[start:]] + [text])
         return f"结构化特征：{format_observed(self.state.observed)}\n用户原话：{raw}"
 
     def respond(self, text: str) -> Response:
         state = self.state
+        if state.pending_part and re.fullmatch("[黑白灰褐棕红橙黄绿蓝紫]{1,2}色?[的。]?", text.strip()):
+            text = state.pending_part + text.strip()
+        state.pending_part = ""
+        text, places = campus.split_location(text)
+        if places:
+            state.places = places
         text, corrected = rules.correct(text, state.observed)
         season = explicit_season(text)
         if season:
@@ -133,7 +155,9 @@ class Engine:
         clean = text.strip(" ，,。！？!?…")
         skipped = clean in SKIPS
         state.skips = state.skips + 1 if skipped else 0
-        features = self.extractor.extract(text) if clean and not skipped else {}
+        location_only = places and not re.sub(
+            r"附近|那里|这里|那边|楼下|看到|看见|发现|一只|[在我了有的鸟旁边刚才，。 ]", "", clean)
+        features = self.extractor.extract(text) if clean and not skipped and not location_only else {}
         if corrected or any(word in text for word in ("看错了", "更正", "改成")):
             state.context_start = len(state.history) + 1
             if not corrected:
@@ -187,7 +211,11 @@ class Engine:
             candidates, confidence = [], 0.0
         common = dict(candidates=candidates, confidence=confidence, shortlist=shortlist)
         second = ranked[1][1] if len(ranked) > 1 else 0.0
-        if (evidence and not skipped and confidence >= self.confidence_threshold
+        # A distinctive mark unsupported by the leading profile needs confirmation.
+        marks = state.observed.get("marks", [])
+        supported = all(any(bayes._mark_similarity(m, ref) >= 0.5
+                            for ref in top[0].features.marks) for m in marks)
+        if (evidence and supported and not skipped and confidence >= self.confidence_threshold
                 and confidence - second >= self.min_margin):
             return Response(phase="identified", reason="threshold", **common)
 
@@ -200,6 +228,12 @@ class Engine:
                 self.species_list, state.observed, state.asked, season=state.season, ranked=ranked
             )
             qtext = question.build_question(dim, ranked)
+            if (state.places and "habitat" not in state.observed
+                    and "habitat" not in state.asked and not skipped):
+                dim, qtext = "habitat", campus.ask(state.places)
+            if (not qtext and evidence and not skipped and state.history
+                    and state.history[-1]["user"].strip("。 ") not in SKIPS):
+                dim, qtext = detail_question(ranked, state)
             if qtext:
                 state.mark_asked(dim)
                 return Response(phase="followup", question=qtext, question_dim=dim,

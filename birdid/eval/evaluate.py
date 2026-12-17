@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 if __name__ == "__main__":
@@ -114,6 +115,10 @@ class CachedExtractor:
 
 def oracle_answer(dim: str, species) -> str:
     f = species.features
+    # A brief sighting may not show detailed colors. Do not reveal new
+    # profile fields to the engine just because it can now ask about them.
+    if dim.startswith("part:"):
+        return "没看清"
     if dim == "size":
         return SIZE_ANSWERS.get(f.size, "中等大小")
     if dim == "colors":
@@ -135,7 +140,7 @@ def oracle_answer(dim: str, species) -> str:
     return "记不清了"
 
 
-def play(engine, case, target, season, first_hit_only=False):
+def play(engine, case, target, season, first_hit_only=False, diagnostics=False):
     """The expected species drives the simulated answers, never the app's decision."""
     engine.reset()
     engine.state.set_season(season)
@@ -149,6 +154,15 @@ def play(engine, case, target, season, first_hit_only=False):
         trace.append(dict(rank=rank, recall15=target.id in response.shortlist,
                           phase=response.phase, reason=response.reason,
                           score=response.confidence, first=ids[0] if ids else None))
+        if diagnostics:
+            # Save a snapshot: later corrections can mutate nested features in place.
+            trace[-1].update(
+                input=text, observed=deepcopy(engine.state.observed), season=engine.state.season,
+                question=response.question, question_dim=response.question_dim,
+                shortlist=list(response.shortlist),
+                candidates=[{"id": c.species.id, "name": c.species.name_cn,
+                             "score": c.probability} for c in response.candidates],
+            )
         if response.phase != "followup" or (first_hit_only and rank == 1):
             break
         if len(trace) >= engine.max_turns:
@@ -192,7 +206,10 @@ def summarize(rows, mode):
     return summary
 
 
-def main(offline=False, legacy=False, season=None, mode="both", report=None, max_turns=10):
+def main(offline=False, legacy=False, season=None, mode="both", report=None, max_turns=10,
+         diagnostics=False):
+    if diagnostics and (not report or mode == "first_hit"):
+        raise ValueError("诊断需要 --report，且须按引擎实际停止评测")
     species = load_species()
     by_name = {s.name_cn: s for s in species}
     dataset = Path(__file__).with_name("testset.json").read_bytes()
@@ -207,7 +224,7 @@ def main(offline=False, legacy=False, season=None, mode="both", report=None, max
     extractor = CachedExtractor(llm, cache_path=CACHE_PATH, prompt=LLM_PROMPT) if online else rules
     reranker = CachedReranker(Reranker(llm.client), cache_path=RERANK_CACHE_PATH) if online else None
     engine = Engine(species, extractor, rerank=online, reranker=reranker, max_turns=max_turns)
-    rows = [play(engine, case, by_name[case["expected"]], season, mode == "first_hit")
+    rows = [play(engine, case, by_name[case["expected"]], season, mode == "first_hit", diagnostics)
             for case in tests]
     fallbacks = 0
     if online:
@@ -221,6 +238,11 @@ def main(offline=False, legacy=False, season=None, mode="both", report=None, max
                   rerank_top_k=engine.reranker.top_k, rerank_lam=engine.reranker.lam,
                   fallbacks=fallbacks, dataset_sha256=hashlib.sha256(dataset).hexdigest())
     summary = summarize(rows, mode)
+    if diagnostics:
+        from birdid.eval.diagnostics import diagnose
+        summary["diagnostics"] = diagnose(rows)
+        for case in rows:
+            case["expected_id"] = by_name[case["expected"]].id
     print(f"模型 {config['model']}  降级 {fallbacks} 次  季节 {season or '中性'}  共 {len(rows)} 条，模拟回答")
     for key, label in (("first", "首轮"), ("first_hit", "首次命中即停"), ("actual", "引擎自行停止")):
         if key not in summary:
@@ -248,8 +270,12 @@ if __name__ == "__main__":
     parser.add_argument("--season", choices=list("春夏秋冬"), help="默认季节中性，显式描述可覆盖")
     parser.add_argument("--mode", choices=("actual", "first_hit", "both"), default="both")
     parser.add_argument("--report", type=Path, help="输出 JSON 配置、汇总与逐轮明细")
+    parser.add_argument("--diagnostics", action="store_true",
+                        help="附加特征、提问、排名及分组诊断，需配合 --report")
     parser.add_argument("--max-turns", type=int, default=10)
     args = parser.parse_args()
     if args.max_turns < 1:
         parser.error("--max-turns 必须为正整数")
+    if args.diagnostics and (not args.report or args.mode == "first_hit"):
+        parser.error("--diagnostics 需要 --report，且不支持 --mode first_hit")
     main(**vars(args))

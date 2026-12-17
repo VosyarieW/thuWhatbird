@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 from ..domain import ontology
+from ..campus import split_location
 
 _COLOR_MORPHEMES = {
     "黑": "黑", "乌": "黑", "墨": "黑",
@@ -42,8 +43,8 @@ _BEHAVIOR_RULES = [
 ]
 
 _HABITAT_RULES = [
-    ("树上", "树林"), ("树", "树林"), ("林", "树林"), ("灌丛", "灌丛"), ("灌木", "灌丛"),
-    ("草坪", "草坪"), ("草地", "草坪"), ("地上", "草坪"),
+    ("灌木间", "灌丛"), ("树上", "树林"), ("树", "树林"), ("林", "树林"), ("灌丛", "灌丛"), ("灌木", "灌丛"),
+    ("草坪", "草坪"), ("草地", "草坪"),
     ("湖", "水域"), ("水", "水域"), ("河", "水域"), ("塘", "水域"), ("溪", "水域"),
     ("湿地", "湿地"), ("芦苇", "湿地"),
     ("楼", "建筑"), ("屋顶", "建筑"), ("建筑", "建筑"), ("屋檐", "建筑"),
@@ -83,7 +84,12 @@ def _extract_multi(text: str, rules) -> list[str]:
 
 def extract(text: str) -> dict:
     """Extract observed features from free text into ontology vocabulary."""
+    text, _ = split_location(text)
+    text = text.replace("人造草坪", "人工球场").replace("人造草面", "人工球场")
     observed: dict = {}
+    marks = [label for pattern, label in MARKS if re.search(pattern, text)]
+    if marks:
+        observed["marks"] = marks
 
     colors = _extract_colors(text.replace("乌鸦", ""))
     if colors:
@@ -126,6 +132,16 @@ def extract(text: str) -> dict:
 
     return observed
 
+MARKS = [
+    (r"悬停|定点飞行", "悬停"),
+    (r"羽冠|冠羽|头[顶上].{0,4}一撮毛", "羽冠"),
+    (r"尾[巴羽]?特别长|尾[巴羽]?很长|长的尾羽|长尾", "长尾"),
+    (r"翅膀?上?.{0,3}白斑|翼上白斑", "翼上白斑"),
+    (r"腹部.{0,2}纵纹", "腹部纵纹"),
+    (r"白色?眼圈", "白眼圈"),
+    (r"尾巴.{0,4}上下摆动", "上下摆尾"),
+]
+
 PARTS = {"肚子": "belly", "腹部": "belly", "嘴巴": "beak", "嘴": "beak",
          "翅膀": "wing", "头部": "head", "尾巴": "tail", "背部": "back",
          "胸部": "breast", "腿": "leg", "脖子": "neck", "头顶": "head"}
@@ -134,8 +150,24 @@ _COLOR = "[" + "".join(ontology.COLORS) + "]"
 
 
 def part_colors(text):
-    pairs = re.findall(f"({_PART})(?:是|为|呈|的|是个)?({_COLOR}{{1,2}})", text)
-    return {PARTS[part]: color for part, color in pairs}
+    parts = {**PARTS, "脑袋": "head", "头": "head", "背": "back", "腹": "belly",
+             "胸": "breast", "肚皮": "belly", "眼睛": "eye", "眼部": "eye",
+             "尾巴末端": "tail", "尾羽": "tail", "胸腹": "breast"}
+    pattern = "|".join(sorted(parts, key=len, reverse=True))
+    result = {}
+    def save(part, color):
+        result[parts[part]] = color
+        if part == "胸腹":
+            result["belly"] = color
+    forward = re.sub(f"{_COLOR}{{1,2}}色?的?大?({pattern})", " ", text)
+    for match in re.finditer(f"({pattern})(?:和({pattern}))?(?:是|为|呈|的|是个)?({_COLOR}{{1,2}})", forward):
+        first, second, color = match.groups()
+        save(first, color)
+        if second:
+            save(second, color)
+    for color, part in re.findall(f"({_COLOR}{{1,2}})色?的?大?({pattern})", text):
+        save(part, color)
+    return result
 
 
 def correct(text, observed):
