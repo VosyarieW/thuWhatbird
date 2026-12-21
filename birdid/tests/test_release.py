@@ -77,7 +77,16 @@ def test_endpoints(tmp_path, monkeypatch):
     client = TestClient(main.app)
     assert client.get("/").status_code == 200
     assert client.get("/health").json()["species_count"] == 208
-    assert len(client.get("/species").json()) == 208
+    entries = client.get("/species").json()
+    guide = {s["name_cn"]: s["aliases"] for s in entries}
+    for name in ("鸳鸯", "沼泽山雀", "大斑啄木鸟"):
+        assert next(s for s in entries if s["name_cn"] == name)["commonness"] == "常见"
+        assert next(b for b in main.SPECIES if b.name_cn == name).commonness == "偶见"
+    assert len(guide) == 208
+    assert "小白鹭" in guide["白鹭"]
+    assert "红尾斑鸫" in guide["红尾鸫"]
+    assert "灰脸鵟鹰" in guide["灰脸𫛭鹰"]
+    assert "普通鵟" in guide["普通𫛭"]
     assert client.get("/session/missing").status_code == 404
     assert client.post("/chat", json={"session_id": "missing", "message": "黑"}).status_code == 404
     sid = client.post("/session/new").json()["session_id"]

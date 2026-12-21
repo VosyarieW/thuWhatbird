@@ -39,6 +39,7 @@ class GuideFeatures(BaseModel):
 
 
 class GuideEntry(BaseModel):
+    aliases: list[str] = Field(default_factory=list)
     id: str
     name_cn: str
     name_en: str = ""

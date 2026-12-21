@@ -66,3 +66,16 @@ def test_short_part_reply_after_restore():
     e.respond("黄色")
     assert e.state.observed["part_colors"][dim.split(":")[1]] == "黄"
     assert not e.state.pending_part
+
+
+def test_public_place_phrases():
+    for place in ("主楼北侧林地", "紫荆学生公寓", "-文北楼", "牡丹园", "近春园荒岛"):
+        extractor = Mock()
+        e = Engine(load_species(), extractor, rerank=False)
+        result = e.respond(f"我在清华大学{place}看到一只鸟")
+        assert result.question and not result.candidates
+        extractor.extract.assert_not_called()
+    assert campus.split_location("近春园荒岛")[1] == ["近春园荒岛"]
+    assert "草地" in campus.ask(["紫荆学生公寓"])
+    assert "树上" in campus.ask(["文北楼"])
+    assert rules.extract("在紫荆学生公寓看到一只紫色的鸟")["colors"] == ["紫"]

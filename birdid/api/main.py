@@ -45,9 +45,27 @@ RERANKER = Reranker(_client)
 STORE = SessionStore(os.getenv("BIRDID_DB", "sessions.sqlite3"))
 
 
+# Guide display only. Keep ranking priors frozen until independent evaluation.
+_CAMPUS_COMMON = {"Aix galericulata", "Dendrocopos major", "Poecile palustris"}
+
+
+# Search variants from the 2026 BirdReport list with identical scientific names.
+# Keep reviewed names and identification logic unchanged.
+_GUIDE_VARIANTS = {
+    "Butastur indicus": "灰脸鵟鹰",
+    "Buteo japonicus": "普通鵟",
+    "Turdus naumanni": "红尾斑鸫",
+}
+
+
 def _guide_entry(s) -> GuideEntry:
     f = s.features
+    aliases = list(s.aliases)
+    variant = _GUIDE_VARIANTS.get(s.name_sci)
+    if variant and variant != s.name_cn and variant not in aliases:
+        aliases.append(variant)
     return GuideEntry(
+        aliases=aliases,
         id=s.id,
         name_cn=s.name_cn,
         name_en=s.name_en,
@@ -56,7 +74,7 @@ def _guide_entry(s) -> GuideEntry:
         nfga=s.nfga,
         iucn=s.iucn,
         residency=s.residency,
-        commonness=s.commonness,
+        commonness="常见" if s.name_sci in _CAMPUS_COMMON else s.commonness,
         features=GuideFeatures(
             size=f.size,
             colors=f.colors,

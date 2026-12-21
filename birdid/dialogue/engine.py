@@ -156,7 +156,7 @@ class Engine:
         skipped = clean in SKIPS
         state.skips = state.skips + 1 if skipped else 0
         location_only = places and not re.sub(
-            r"附近|那里|这里|那边|楼下|看到|看见|发现|一只|[在我了有的鸟旁边刚才，。 ]", "", clean)
+            r"清华大学[-－]?|附近|那里|这里|那边|楼下|看到|看见|发现|一只|[在我了有的鸟旁边刚才，。 ]", "", clean)
         features = self.extractor.extract(text) if clean and not skipped and not location_only else {}
         if corrected or any(word in text for word in ("看错了", "更正", "改成")):
             state.context_start = len(state.history) + 1

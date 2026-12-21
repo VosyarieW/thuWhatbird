@@ -225,7 +225,7 @@ function filteredSpecies() {
     if (c !== "all" && s.commonness !== c) return false;
     if (r !== "all" && s.residency !== r) return false;
     if (q) {
-      const hay = `${s.name_cn} ${s.name_sci} ${s.name_en}`.toLowerCase();
+      const hay = `${s.name_cn} ${s.name_sci} ${s.name_en} ${(s.aliases || []).join(" ")}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
