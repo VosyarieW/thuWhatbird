@@ -10,6 +10,7 @@ const element = () => ({
 const elements = {};
 const document = { getElementById: id => elements[id] ??= element(),
   createElement: element, querySelectorAll: () => [] };
+document.getElementById("guide-photos").value="all";
 const ctx = vm.createContext({ window: {}, document });
 vm.runInContext(fs.readFileSync(__dirname + "/../web/app.js", "utf8"), ctx);
 assert.equal(vm.runInContext("API_BASE", ctx), "");
@@ -17,10 +18,11 @@ const sample = '<img src=x onerror=alert(1)>';
 assert.equal(ctx.appendMessage("user", sample).textContent, sample);
 const cards = ctx.renderCards([{id: '" data-test="', name_cn: sample,
   name_sci: sample, reasons: [sample], probability: 0.6}]);
-assert(!cards.includes("<img") && !cards.includes('" data-test="'));
+assert(!cards.includes("<img src=x") && cards.includes("images/placeholder.svg") && !cards.includes('" data-test="'));
 assert(cards.includes("&lt;img") && cards.includes("60%"));
 assert(!ctx.detailOf({features: {marks: [sample]}}).includes("<img"));
 const candidates = [{ id: "A", name_cn: "甲", probability: .2 }];
+assert(ctx.renderCards(candidates).includes("images/A.jpg"));
 const lastText = () => elements.chat.children.at(-1).children[0].textContent;
 ctx.renderResponse({phase: "followup", candidates, question: "什么颜色？"});
 assert(lastText().includes("什么颜色？"));

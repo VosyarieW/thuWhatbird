@@ -16,6 +16,7 @@ const identifyView = document.getElementById("identify-view");
 const guideView = document.getElementById("guide-view");
 const guideEl = document.getElementById("guide");
 const guideSearch = document.getElementById("guide-search");
+const guidePhotos = document.getElementById("guide-photos");
 const guideGroup = document.getElementById("guide-group");
 const guideCommonness = document.getElementById("guide-commonness");
 const guideResidency = document.getElementById("guide-residency");
@@ -49,6 +50,13 @@ function appendMessage(role, text) {
   return bubble;
 }
 
+function resultPhoto(c) {
+  const src = /^[A-Za-z0-9_-]+$/.test(c.id) ? c.id + ".jpg" : "placeholder.svg";
+  return `<button class="result-photo" aria-label="放大${escapeHtml(c.name_cn)}照片">
+    <img src="images/${src}" alt="${escapeHtml(c.name_cn)}"
+      onerror="this.onerror=null;this.src='images/placeholder.svg'"></button>`;
+}
+
 function renderCards(candidates) {
   if (!candidates || !candidates.length) return "";
   return candidates
@@ -60,8 +68,9 @@ function renderCards(candidates) {
       if (["VU", "EN", "CR", "NT"].includes(c.iucn)) tags.push(`<span class="tag">IUCN ${escapeHtml(c.iucn)}</span>`);
       return `
         <div class="candidate" data-id="${escapeHtml(c.id)}">
+          ${resultPhoto(c)}
           <div class="top">
-            <span class="name">${escapeHtml(c.name_cn)}${c.name_sci ? ' <small style="color:#9ca3af">' + escapeHtml(c.name_sci) + "</small>" : ""}</span>
+            <button class="name">${escapeHtml(c.name_cn)}${c.name_sci ? ' <small style="color:#9ca3af">' + escapeHtml(c.name_sci) + "</small>" : ""}</button>
             <span class="prob">${pct}%</span>
           </div>
           <div class="bar"><i style="width:${pct}%"></i></div>
@@ -77,9 +86,18 @@ function updateResults(data) {
     const title = { identified: "识别结果", uncertain: "候选待确认" }[data.phase] || "初步候选";
     resultsTitle.textContent = title + " · 相对匹配分数";
     resultsCards.innerHTML = renderCards(data.candidates);
-    resultsPanel.hidden = false;
+    resultsCards.scrollLeft = 0;
+    const compare = document.getElementById("compare-results");
+    const top = data.candidates.slice(0,3);
+    compare.hidden = top.length < 2;
+    compare.textContent = top.length === 3 ? "对比前三名" : "对比两种";
+    compare.onclick = () => compareResults(top);
+    resultsPanel.hidden = identifyView.hidden === true;
     resultsCards.querySelectorAll(".candidate").forEach((el) => {
-      el.addEventListener("click", () => jumpToSpecies(el.dataset.id));
+      el.addEventListener("click", e => {
+        if (e.target.closest(".result-photo")) enlarge(el.querySelector("img"));
+        else jumpToSpecies(el.dataset.id);
+      });
     });
   }
 }
@@ -206,6 +224,7 @@ function renderSpeciesCard(s) {
       <div class="meta">${escapeHtml([s.residency, (s.features || {}).size].filter(Boolean).join(" · "))}</div>
     </div>`;
   const detail = document.createElement("div");
+  attachGallery(el, s);
   detail.innerHTML = detailOf(s);
   detail.hidden = true;
   el.appendChild(detail);
@@ -221,6 +240,7 @@ function filteredSpecies() {
   const c = guideCommonness.value;
   const r = guideResidency.value;
   return speciesList.filter((s) => {
+    if (guidePhotos.value !== "all" && !hasPhotos(s.id,guidePhotos.value)) return false;
     if (g !== "all" && s.group !== g) return false;
     if (c !== "all" && s.commonness !== c) return false;
     if (r !== "all" && s.residency !== r) return false;
@@ -283,6 +303,7 @@ async function jumpToSpecies(id) {
   await loadGuide();
   // reset filters so the target is definitely visible
   guideSearch.value = "";
+  guidePhotos.value = "all";
   guideGroup.value = "all";
   guideCommonness.value = "all";
   guideResidency.value = "all";
@@ -314,13 +335,13 @@ resetBtn.addEventListener("click", async () => {
 document.querySelectorAll(".nav-item").forEach((t) => {
   t.addEventListener("click", () => {
     if (t.dataset.view === "guide") {
-      loadGuide().then(renderGuide);
+      Promise.all([loadGuide(),readyAlbums]).then(renderGuide);
     }
     showView(t.dataset.view);
   });
 });
 
-[guideSearch, guideGroup, guideCommonness, guideResidency].forEach((el) => {
+[guideSearch, guidePhotos, guideGroup, guideCommonness, guideResidency].forEach((el) => {
   el.addEventListener("input", renderGuide);
-  el.addEventListener("change", renderGuide);
+
 });

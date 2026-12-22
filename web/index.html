@@ -13,12 +13,14 @@
       <button class="nav-item active" data-view="identify">🔍 识别</button>
       <button class="nav-item" data-view="guide">📖 图鉴</button>
     </nav>
+    <a href="credits.html" target="_blank" rel="noopener" style="color:inherit;font-size:13px;text-align:center">照片署名与许可 ↗</a>
     <button id="reset-btn" class="ghost-btn" title="开始新的识别">新会话</button>
   </aside>
 
   <div class="main">
     <section id="results" class="results-panel" hidden>
-      <div class="results-title" id="results-title">推测结果</div>
+      <div class="result-head"><div class="results-title" id="results-title">推测结果</div>
+        <button id="compare-results" class="ghost-btn" hidden></button></div>
       <div id="results-cards" class="candidates"></div>
     </section>
 
@@ -42,6 +44,12 @@
     <div id="guide-view" class="view" hidden>
       <div class="guide-toolbar">
         <input id="guide-search" type="text" placeholder="搜索中文名 / 别名 / 学名 / 英文名…" autocomplete="off" />
+        <select id="guide-photos" aria-label="照片筛选">
+          <option value="all">照片：全部</option>
+          <option value="multi">多张照片</option>
+          <option value="sex">可对比雌雄</option>
+          <option value="age">可对比幼鸟与成鸟</option>
+        </select>
         <select id="guide-group">
           <option value="all">全部</option>
           <option value="wild">野生鸟类</option>
@@ -67,6 +75,10 @@
     </div>
   </div>
 
+  <link rel="stylesheet" href="gallery.css">
+  <dialog id="atlas" aria-label="鸟类图册"></dialog>
+  <dialog id="zoom" aria-label="查看大图"></dialog>
+  <script src="gallery.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
