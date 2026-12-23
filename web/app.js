@@ -57,10 +57,10 @@ function resultPhoto(c) {
       onerror="this.onerror=null;this.src='images/placeholder.svg'"></button>`;
 }
 
-function renderCards(candidates) {
+function renderCards(candidates, allowChoice = false) {
   if (!candidates || !candidates.length) return "";
   return candidates
-    .map((c) => {
+    .map((c, i) => {
       const pct = Math.round(c.probability * 100);
       const reasons = (c.reasons || []).slice(0, 2).join("；");
       const tags = [];
@@ -75,6 +75,7 @@ function renderCards(candidates) {
           </div>
           <div class="bar"><i style="width:${pct}%"></i></div>
           ${reasons ? `<div class="reasons">${escapeHtml(reasons)}${tags.join("")}</div>` : ""}
+          ${allowChoice && i < 3 ? `<button type="button" class="photo-vote">更像第${"一二三"[i]}张</button>` : ""}
           <div class="jump-hint">查看图鉴 ↗</div>
         </div>`;
     })
@@ -85,7 +86,13 @@ function updateResults(data) {
   if (data.candidates && data.candidates.length) {
     const title = { identified: "识别结果", uncertain: "候选待确认" }[data.phase] || "初步候选";
     resultsTitle.textContent = title + " · 相对匹配分数";
-    resultsCards.innerHTML = renderCards(data.candidates);
+    const allowChoice = data.phase !== "identified";
+    resultsCards.innerHTML = renderCards(data.candidates, allowChoice);
+    const actions = document.getElementById("photo-actions");
+    actions.hidden = !allowChoice;
+    actions.onclick = e => {
+      if (e.target.matches("button")) sendMessage(e.target.textContent);
+    };
     resultsCards.scrollLeft = 0;
     const compare = document.getElementById("compare-results");
     const top = data.candidates.slice(0,3);
@@ -95,7 +102,8 @@ function updateResults(data) {
     resultsPanel.hidden = identifyView.hidden === true;
     resultsCards.querySelectorAll(".candidate").forEach((el) => {
       el.addEventListener("click", e => {
-        if (e.target.closest(".result-photo")) enlarge(el.querySelector("img"));
+        if (e.target.closest(".photo-vote")) sendMessage(e.target.textContent);
+        else if (e.target.closest(".result-photo")) enlarge(el.querySelector("img"));
         else jumpToSpecies(el.dataset.id);
       });
     });

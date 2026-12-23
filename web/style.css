@@ -214,3 +214,8 @@ body {
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(47,125,92,0.5); } 100% { box-shadow: 0 0 0 3px rgba(47,125,92,0.15); } }
 
 .guide-empty { color: var(--muted); text-align: center; padding: 40px; }
+
+#photo-actions { margin-top: 5px; font-size: 12px; color: var(--muted); }
+.photo-vote { background: #e4f4ef; color: #155343; padding: 7px 10px; border-radius: 9px;
+  border: 0; cursor: pointer; font-size: 13px; }
+.photo-vote:hover, .photo-vote:focus-visible { background: #c8e9de; }

@@ -14,11 +14,16 @@ def current_season():
     return season_for_month(datetime.now(timezone(timedelta(hours=8))).month)
 
 
-def explicit_season(text):
+def observation_date(text):
     matches = re.findall(r"(?<!\d)(0?[1-9]|1[0-2])月|([春夏秋冬])(?:季|天|末|初|$)", text.strip())
     if matches:
         month, season = matches[-1]
-        return season or season_for_month(int(month))
+        return (season, None) if season else (season_for_month(int(month)), int(month))
+    return None, None
+
+
+def explicit_season(text):
+    return observation_date(text)[0]
 
 
 @dataclass
@@ -31,6 +36,9 @@ class State:
     context_start: int = 0
     skips: int = 0
     pending_part: str = ""
+    month: int | None = None
+    shown: list[str] = field(default_factory=list)
+    preference: dict[str, float] = field(default_factory=dict)
     places: list[str] = field(default_factory=list)
 
     def update(self, new_features: dict) -> set[str]:
@@ -75,6 +83,9 @@ class State:
             "season": self.season,
             "context_start": self.context_start,
             "pending_part": self.pending_part,
+            "month": self.month,
+            "shown": self.shown,
+            "preference": self.preference,
             "places": self.places,
             "skips": self.skips,
         }
@@ -90,5 +101,8 @@ class State:
         state.context_start = data.get("context_start", 0)
         state.skips = int(data.get("skips", 0))
         state.pending_part = data.get("pending_part", "")
+        state.month = data.get("month")
+        state.shown = data.get("shown", [])
+        state.preference = data.get("preference", {})
         state.places = data.get("places", [])
         return state

@@ -157,7 +157,12 @@ def log_likelihood(species: Species, observed: dict) -> float:
     f = species.features
     l = 0.0
     if observed.get("colors"):
-        l += math.log(_color_likelihood(f.colors, observed["colors"]))
+        # A correctly described bill or leg need not be a main plumage color.
+        accents = {c for part, color in observed.get("part_colors", {}).items()
+                   if part in ("beak", "leg", "eye") for c in color
+                   if c in f.part_colors.get(part, "") and c not in f.colors}
+        plumage = [c for c in observed["colors"] if c not in accents]
+        l += math.log(_color_likelihood(f.colors, plumage))
     if observed.get("part_colors"):
         l += math.log(_part_color_likelihood(f.part_colors, observed["part_colors"]))
     if observed.get("marks"):
@@ -167,7 +172,9 @@ def log_likelihood(species: Species, observed: dict) -> float:
     if observed.get("behavior"):
         l += math.log(_set_likelihood(f.behavior, observed["behavior"]))
     if observed.get("habitat"):
-        l += math.log(_set_likelihood(f.habitat, observed["habitat"]))
+        # Flying is compatible with almost every site. Keep a more specific location.
+        sites = [h for h in observed["habitat"] if h != "空中"]
+        l += math.log(_set_likelihood(f.habitat, sites or observed["habitat"]))
     if observed.get("time"):
         # time-of-day is weakly discriminative; ignore in scoring for now
         pass
@@ -189,12 +196,13 @@ def posterior(
     observed: dict,
     season: str | None = None,
     temperature: float = 1.0,
+    log_adjustments: dict[str, float] | None = None,
 ) -> list[tuple[Species, float]]:
     """Return [(species, probability)] sorted by probability, summing to 1."""
     if not species_list:
         return []
     logits = [
-        log_prior(s, season) + log_likelihood(s, observed)
+        log_prior(s, season) + log_likelihood(s, observed) + (log_adjustments or {}).get(s.id, 0.0)
         for s in species_list
     ]
     probs = _softmax(logits, temperature)
