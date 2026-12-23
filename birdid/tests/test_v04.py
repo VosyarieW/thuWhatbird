@@ -260,3 +260,91 @@ def test_ip_block_before_inference(api, monkeypatch):
     assert send(c, sid, "白").status_code == 429
     mock.extract.assert_not_called()
     assert main.STORE.get(sid)["revision"] == 0
+
+
+def test_session_revision_and_undo(api):
+    main, c = api
+    sid = c.post("/session/new").json()["session_id"]
+    url = "/session/" + sid
+    req = {"session_id": sid, "message": "黑白相间", "revision": 0}
+    first = c.post("/chat", json=req).json()
+    assert first["revision"] == 1 and "没看清" in first["choices"]
+    assert c.post("/chat", json=req).status_code == 409
+    assert c.delete(url + "?revision=0").status_code == 409
+    assert c.post(url + "/undo?revision=0").status_code == 409
+    key = next(k for k, v in first["observations"].items() if v == "白")
+    edited = c.post("/chat", json={**req, "revision": 1, "remove": key}).json()
+    assert main.STORE.get(sid)["observed"]["colors"] == ["黑"]
+    assert c.get(url).json()["latest"] == edited
+    restored = c.post(url + "/undo?revision=2").json()
+    assert restored["latest"] == {**first, "revision": 3}
+    assert restored["turn"] == len(restored["history"]) == 1
+    empty = c.post(url + "/undo?revision=3").json()
+    assert not empty["can_undo"] and not empty["latest"] and not empty["history"]
+    assert c.delete(url + "?revision=4").is_success
+    assert c.get(url).status_code == 404
+
+
+def test_session_location_skip_and_expiry(api):
+    main, c = api
+    sid = c.post("/session/new").json()["session_id"]
+    first = send(c, sid, "工字厅").json()
+    assert "工字厅" in first["observations"].values()
+    assert "没看清" in first["choices"]
+    second = send(c, sid, "没看清").json()
+    assert second["question"] != first["question"]
+    main.STORE.ttl = -1
+    expired = c.post("/session/new").json()["session_id"]
+    assert send(c, expired, "白色").status_code == 404
+
+
+def test_whole_color_edit_and_undo(api, monkeypatch):
+    main, c = api
+    sid = c.post("/session/new").json()["session_id"]
+    first = send(c, sid, "黑白相间，麻雀大小，在树上").json()
+    # Even an extractor that misses the new color must not leave the old one.
+    monkeypatch.setattr(main, "EXTRACTOR", SimpleNamespace(extract=lambda text: {}))
+    edited = send(c, sid, "看错了，其实是黄色").json()
+    obs = main.STORE.get(sid)["observed"]
+    assert obs["colors"] == ["黄"] and obs["size"] == "小型"
+    assert "树林" in obs["habitat"]
+    assert set(edited["observations"].values()).isdisjoint({"黑", "白"})
+    assert c.get("/session/" + sid).json()["latest"] == edited
+    restored = c.post(f"/session/{sid}/undo?revision=2").json()
+    assert restored["latest"] == {**first, "revision": 3}
+    assert set(main.STORE.get(sid)["observed"]["colors"]) == {"黑", "白"}
+
+
+def test_whole_color_edit_clears_color_marks_only():
+    from birdid.dialogue import Engine
+    engine = Engine([], rules, rerank=False)
+    engine.respond("黑白相间，嘴黑色，白眼圈，长尾巴")
+    engine.respond("刚才看错了，其实是黄色的。")
+    assert engine.state.observed == {"colors": ["黄"], "marks": ["长尾"]}
+    assert rules.replacement_colors("看错了，肚子是黄色") is None
+
+
+def test_cue_feedback_and_undo(api):
+    main, client = api
+    sid = client.post("/session/new").json()["session_id"]
+    first = send(client, sid, "扇形羽冠").json()
+    assert any(row["label"] == "扇形羽冠" and row["status"] == "相符"
+               for row in first["candidates"][0]["evidence"])
+    second = send(client, sid, "没有扇形羽冠").json()
+    assert "未见扇形羽冠" in second["observations"].values()
+    assert "羽冠" not in second["observations"].values()
+    restored = client.post(f"/session/{sid}/undo?revision=2").json()
+    assert restored["latest"] == {**first, "revision": 3}
+    response = client.post("/chat", json={"session_id":sid, "message":"扇形羽冠",
+                                          "remove":"cues:0", "revision":3}).json()
+    assert "羽冠" not in response["observations"].values()
+    assert "cues" not in main.STORE.get(sid)["observed"]
+
+
+def test_generic_small_bird_refinement(api):
+    main, client = api
+    sid = client.post("/session/new").json()["session_id"]
+    first = send(client, sid, "黄绿色小鸟，翅膀上有浅色横纹，在树叶间跳").json()
+    assert first["question"].startswith("和麻雀相比")
+    send(client, sid, "差不多大")
+    assert main.STORE.get(sid)["observed"]["size"] == "小型"

@@ -10,6 +10,9 @@ class ChatRequest(BaseModel):
     session_id: str = Field(min_length=1, max_length=128)
     message: str = Field(min_length=1, max_length=500)
 
+    revision: int | None = Field(default=None, ge=0)
+    remove: str | None = Field(default=None, max_length=200)
+
     @field_validator("message")
     @classmethod
     def non_blank(cls, value: str) -> str:
@@ -19,6 +22,7 @@ class ChatRequest(BaseModel):
 
 
 class CandidateOut(BaseModel):
+    evidence: list[dict[str, str]] = Field(default_factory=list)
     id: str
     name_cn: str
     name_sci: str = ""
@@ -54,6 +58,10 @@ class GuideEntry(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    tips: list[str] = Field(default_factory=list)
+    revision: int
+    choices: list[str]
+    observations: dict[str, str]
     phase: Phase
     reason: str
     message: str
@@ -68,6 +76,9 @@ class SessionResponse(BaseModel):
 
 class SessionDetail(BaseModel):
     session_id: str
+    revision: int
+    latest: ChatResponse | None = None
+    can_undo: bool
     turn: int
     history: list[dict] = Field(default_factory=list)
 

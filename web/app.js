@@ -85,7 +85,7 @@ function renderCards(candidates, allowChoice = false) {
 function updateResults(data) {
   if (data.candidates && data.candidates.length) {
     const title = { identified: "识别结果", uncertain: "候选待确认" }[data.phase] || "初步候选";
-    resultsTitle.textContent = title + " · 相对匹配分数";
+    resultsTitle.textContent = title + " · 相对匹配分数（非识别概率）";
     const allowChoice = data.phase !== "identified";
     resultsCards.innerHTML = renderCards(data.candidates, allowChoice);
     const actions = document.getElementById("photo-actions");
@@ -98,7 +98,7 @@ function updateResults(data) {
     const top = data.candidates.slice(0,3);
     compare.hidden = top.length < 2;
     compare.textContent = top.length === 3 ? "对比前三名" : "对比两种";
-    compare.onclick = () => compareResults(top);
+    compare.onclick = () => compareResults(top, data.tips);
     resultsPanel.hidden = identifyView.hidden === true;
     resultsCards.querySelectorAll(".candidate").forEach((el) => {
       el.addEventListener("click", e => {
@@ -124,50 +124,6 @@ function checkQuota(response) {
   if (response.status === 429) {
     const seconds = response.headers.get("Retry-After") || "60";
     throw new Error("请求较频繁，请在 " + seconds + " 秒后重试。");
-  }
-}
-
-async function newSession() {
-  const r = await fetch(`${API_BASE}/session/new`, { method: "POST" });
-  checkQuota(r);
-  if (!r.ok) throw new Error("无法创建会话");
-  const data = await r.json();
-  sessionId = data.session_id;
-  return sessionId;
-}
-
-async function sendMessage(text) {
-  if (sendBtn.disabled) return;
-  appendMessage("user", text);
-  input.value = "";
-  sendBtn.disabled = resetBtn.disabled = true;
-
-  const typing = appendMessage("bot", "识别中…");
-  try {
-    if (!sessionId) await newSession();
-    const r = await fetch(`${API_BASE}/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session_id: sessionId, message: text }),
-    });
-    const data = await r.json();
-    checkQuota(r);
-    if (r.status === 404) {
-      sessionId = null;
-      resultsCards.replaceChildren();
-      resultsPanel.hidden = true;
-      throw new Error("会话已失效，请重新发送完整描述");
-    }
-    if (!r.ok) throw new Error(data.detail || "服务异常");
-    typing.remove();
-    renderResponse(data);
-  } catch (err) {
-    typing.remove();
-    if (!input.value) input.value = text;
-    appendMessage("bot", "请求失败：" + err.message);
-  } finally {
-    sendBtn.disabled = resetBtn.disabled = false;
-    input.focus();
   }
 }
 
@@ -330,14 +286,6 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   const text = input.value.trim();
   if (text) sendMessage(text);
-});
-
-resetBtn.addEventListener("click", async () => {
-  chatEl.innerHTML = "";
-  resultsCards.innerHTML = "";
-  resultsPanel.hidden = true;
-  sessionId = null;
-  appendMessage("bot", "新会话已开始。描述你看到的鸟，我帮你认出来～");
 });
 
 document.querySelectorAll(".nav-item").forEach((t) => {

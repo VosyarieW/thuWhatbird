@@ -118,3 +118,13 @@ def detail(ranked, state):
         state.pending_part = "尾下"
         return "part:undertail", "尾巴根部下方的羽毛是什么颜色？（没看清可跳过）"
     return None, None
+
+
+def remove_related_marks(observed, removed):
+    """Drop duplicate rule labels when their source cue is withdrawn."""
+    linked = {"扇形羽冠": "羽冠", "黑白冠羽": "羽冠", "白眼圈": "白眼圈", "上下摆尾": "上下摆尾"}
+    stale = {linked.get(k) for k in removed} - {linked.get(k) for k in observed.get("cues", [])}
+    if stale and observed.get("marks"):
+        observed["marks"] = [m for m in observed["marks"] if m not in stale]
+        if not observed["marks"]:
+            del observed["marks"]

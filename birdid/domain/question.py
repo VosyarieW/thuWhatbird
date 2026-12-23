@@ -19,6 +19,20 @@ QUESTION_TEMPLATES = {
 }
 
 
+def known_position(observed):
+    return set(observed.get("behavior", ())) & {"地栖", "树栖", "水栖"}
+
+
+def distinguishes(dim, ranked):
+    """Only ask about differences supported by at least two leading profiles."""
+    profiles = set()
+    for bird, _ in ranked[:5]:
+        value = getattr(bird.features, dim)
+        if value:
+            profiles.add(value if dim == "size" else frozenset(value))
+    return len(profiles) > 1
+
+
 def choose_dimension(
     species_list: list[Species],
     observed: dict,
@@ -31,7 +45,7 @@ def choose_dimension(
         ranked = bayes.posterior(species_list, observed, season=season)
     best_dim, best_gain = None, 1e-9
     for dim in ("size", "colors", "behavior", "habitat"):
-        if dim in observed or dim in asked:
+        if dim in observed or dim in asked or not distinguishes(dim, ranked):
             continue
         answers = defaultdict(float)
         conditional = coverage = 0.0
@@ -52,7 +66,7 @@ def choose_dimension(
     return best_dim
 
 
-def build_question(dim: str | None, ranked=None) -> str | None:
+def build_question(dim: str | None, ranked=None, observed=None) -> str | None:
     if not ranked or dim in (None, "size"):
         return QUESTION_TEMPLATES.get(dim)
     options = []
@@ -61,6 +75,14 @@ def build_question(dim: str | None, ranked=None) -> str | None:
             if label not in options:
                 options.append(label)
     prompt = QUESTION_TEMPLATES[dim].split("（")[0]
+    positions = known_position(observed or {})
+    if dim == "habitat" and positions:
+        location = {"地栖": "地面", "树栖": "树上", "水栖": "水边"}
+        where = location[next(iter(positions))] if len(positions) == 1 else "附近"
+        prompt = f"你看到它在{where}活动时，周围是什么环境？"
+        if "地栖" in positions:
+            options = [x for x in options if x != "空中"]
+            options = list(dict.fromkeys(options[:4] + ["其他地方"]))
     return prompt + "（" + " / ".join(options[:5] + ["没看清"]) + "）"
 
 

@@ -72,6 +72,9 @@ def _size_likelihood(species_size: str, user_size: str) -> float:
         return 1.0
     if not species_size:
         return UNKNOWN_FEATURE
+    if user_size == "偏小":
+        # A vague comparison is weaker than an explicit size reference.
+        return 1.0 if species_size in ("微型", "小型") else 0.65
     return 1.0 if species_size == user_size else SIZE_MISMATCH
 
 

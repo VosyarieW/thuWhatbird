@@ -79,3 +79,51 @@ def test_public_place_phrases():
     assert "草地" in campus.ask(["紫荆学生公寓"])
     assert "树上" in campus.ask(["文北楼"])
     assert rules.extract("在紫荆学生公寓看到一只紫色的鸟")["colors"] == ["紫"]
+
+
+def test_colloquial_size_and_activity():
+    for text in ("很小", "小小的", "看到一只小鸟"):
+        assert rules.extract(text)["size"] == "偏小"
+    assert "size" not in rules.extract("嘴很小")
+    assert rules.extract("麻雀那么大")["size"] == "小型"
+    assert rules.extract("跟鸽子差不多")["size"] == "中型"
+    assert "树栖" in rules.extract("站在树枝上")["behavior"]
+    assert "水栖" in rules.extract("在水里游")["behavior"]
+    for action in ("找吃的", "啄东西"):
+        assert set(rules.extract("在地面上" + action)["behavior"]) == {"地栖", "觅食"}
+    assert bayes._size_likelihood("中型", "小型") < bayes._size_likelihood("中型", "偏小") < 1
+    e = Engine([], rules, rerank=False)
+    e.respond("跟鸽子差不多")
+    e.respond("小鸟在树上")
+    assert e.state.observed["size"] == "中型"
+
+
+def test_compound_input_with_partial_model_and_offline():
+    partial = Mock()
+    partial.extract.return_value = {"colors": ["棕", "褐"], "behavior": ["觅食"]}
+    for extractor in (rules, partial):
+        e = Engine(load_species(), extractor, rerank=False)
+        text = "棕褐色，很小，在地上觅食"
+        r = e.respond(text)
+        assert e.state.observed["size"] == "偏小"
+        assert set(e.state.observed["behavior"]) == {"地栖", "觅食"}
+        assert "habitat" not in e.state.observed
+        assert r.question_dim == "part:head"
+        e.state.record_turn(text, r.message)
+        e.load_state(State.from_dict(e.state.to_dict()))
+        assert not e.respond("没看清").question
+
+
+def test_environment_prompt_checks_position_and_candidate_difference():
+    from birdid.domain import question
+    birds = load_species()
+    pair = [birds[0].model_copy(deep=True) for _ in range(2)]
+    for bird, env in zip(pair, ["树林", "草坪"]):
+        bird.features.habitat = [env]
+    e = Engine(pair, rules, rerank=False, confidence_threshold=1)
+    r = e.respond("工字厅，在地上找吃的")
+    assert r.question_dim == "habitat" and "周围" in r.question
+    assert "具体在哪" not in r.question and "出现在哪里" not in r.question
+    assert e.respond("没看清").question_dim != "habitat"
+    pair[0].features.habitat = ["草坪"]
+    assert not question.distinguishes("habitat", [(b, 0.5) for b in pair])

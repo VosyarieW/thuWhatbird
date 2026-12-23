@@ -47,3 +47,9 @@ class SessionStore:
                 "WHERE id=? AND revision=? AND expires>?",
                 (json.dumps(state, ensure_ascii=False), now + self.ttl, sid, revision, now))
             return result.rowcount == 1
+
+    def delete(self, sid, revision):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            return db.execute(
+                "DELETE FROM sessions WHERE id=? AND revision=? AND expires>?",
+                (sid, revision, time.time())).rowcount == 1
