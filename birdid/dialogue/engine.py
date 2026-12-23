@@ -9,7 +9,7 @@ from ..domain import bayes, question
 from ..domain.species import Species
 from .reranker import Reranker, format_observed, fuse
 from .state import State, observation_date
-from . import compare
+from . import compare, evidence as details
 from ..extraction import rules
 from .. import campus
 
@@ -36,6 +36,7 @@ class Response:
     confidence: float = 0.0
     reason: str = ""
     # Pre-fusion shortlist for evaluation only. Never exposed by the HTTP API.
+    tips: list[str] = field(default_factory=list)
     shortlist: tuple[str, ...] = ()
 
     @property
@@ -45,6 +46,8 @@ class Response:
         if self.phase == "identified":
             return f"最可能是{self.candidates[0].species.name_cn}。可以对照图鉴里的特征确认。"
         if self.phase == "uncertain":
+            if self.tips:
+                return "目前还分不清这几种鸟。下次重点观察" + "、".join(self.tips) + "。"
             return "目前还分不清这几种鸟。可以对照候选图鉴，或补充嘴、尾巴等特征。"
         return "线索还不够，暂时无法识别。想起颜色、大小或动作后，可以继续补充。"
 
@@ -62,10 +65,10 @@ def _reasons(species: Species, observed: dict) -> list[str]:
             if p in f.part_colors and (c in f.part_colors[p] or set(c) == set(f.part_colors[p]))
         ]
         if matched:
-            reasons.append(f"部位颜色匹配 {','.join(matched)}")
+            reasons.append(f"部位颜色匹配 {'、'.join(details.NAMES.get(k, '局部') for k in matched)}")
     if observed.get("marks") and f.marks:
         if any(
-            um in sm or sm in um or len(set(um) & set(sm)) > 0
+            um in sm or sm in um
             for um in observed["marks"] for sm in f.marks
         ):
             reasons.append("特征描述匹配")
@@ -85,7 +88,8 @@ def detail_question(ranked, state):
     """One extra observable distinction when broad questions have run out."""
     if any(dim.startswith("part:") for dim in state.asked):
         return None, None
-    for part, label in (("beak", "嘴"), ("head", "头部"), ("tail", "尾巴"), ("wing", "翅膀")):
+    for part in ("beak", "head", "tail", "wing"):
+        label = details.PARTS[part]
         if part in state.observed.get("part_colors", {}):
             continue
         colors = [bird.features.part_colors.get(part) for bird, _ in ranked[:3]]
@@ -170,8 +174,22 @@ class Engine:
         state.skips = state.skips + 1 if skipped else 0
         location_only = places and not re.sub(
             r"清华大学[-－]?|附近|那里|这里|那边|楼下|看到|看见|发现|一只|[在我了有的鸟旁边刚才，。 ]", "", clean)
-        features = self.extractor.extract(text) if clean and not photo and not skipped and not location_only else {}
-        if corrected or any(word in text for word in ("看错了", "更正", "改成")):
+        replacement = rules.replacement_colors(text) if not corrected else None
+        if replacement:
+            # Explicit color-only edits must not depend on probabilistic extraction.
+            features = {"colors": replacement}
+            marks = [m for m in state.observed.get("marks", []) if not rules.extract(m).get("colors")]
+            if marks:
+                state.observed["marks"] = marks
+            else:
+                state.observed.pop("marks", None)
+        elif clean and not photo and not skipped and not location_only:
+            features = self.extractor.extract(text)
+            if self.extractor is not rules:
+                features = rules.supplement(text, features)
+        else:
+            features = {}
+        if replacement or corrected or any(word in text for word in ("看错了", "更正", "改成")):
             state.preference = {}
             state.context_start = len(state.history) + 1
             if not corrected:
@@ -190,6 +208,9 @@ class Engine:
                     state.observed["behavior"] = actions
                 else:
                     state.observed.pop("behavior", None)
+        if (features.get("size") == "偏小" and state.observed.get("size")
+                and not corrected and not any(w in text for w in ("看错", "更正", "改成"))):
+            features.pop("size")
         state.update(features)
 
         ranked = self._rank()
@@ -211,7 +232,7 @@ class Engine:
         for s, p in ranked[:5]:
             reason = llm_reasons.get(s.id)
             if reason:
-                candidates.append(Candidate(species=s, probability=p, reasons=[reason]))
+                candidates.append(Candidate(species=s, probability=p, reasons=[details.chinese(reason)]))
             else:
                 candidates.append(
                     Candidate(species=s, probability=p, reasons=_reasons(s, state.observed))
@@ -248,20 +269,22 @@ class Engine:
             dim = question.choose_dimension(
                 self.species_list, state.observed, state.asked, season=state.season, ranked=ranked
             )
-            qtext = question.build_question(dim, ranked)
-            if (state.places and "habitat" not in state.observed
-                    and "habitat" not in state.asked and not skipped):
+            qtext = question.build_question(dim, ranked, state.observed)
+            if (state.places and not question.known_position(state.observed)
+                    and "habitat" not in state.observed and "habitat" not in state.asked
+                    and not skipped and (not evidence or question.distinguishes("habitat", ranked))):
                 dim, qtext = "habitat", campus.ask(state.places)
             elif evidence and not skipped and (photo or not qtext):
                 pair_dim, pair_text = compare.difference(ranked, state)
                 if pair_text:
                     dim, qtext = pair_dim, pair_text
-            if (not qtext and evidence and not skipped and state.history
-                    and state.history[-1]["user"].strip("。 ") not in SKIPS):
+            if (not qtext and evidence and not skipped
+                    and (not state.history or state.history[-1]["user"].strip("。 ") not in SKIPS)):
                 dim, qtext = detail_question(ranked, state)
             if qtext:
                 state.mark_asked(dim)
                 return Response(phase="followup", question=qtext, question_dim=dim,
                                 reason="need_evidence", **common)
             reason = "no_question"
-        return Response(phase="uncertain" if evidence else "unknown", reason=reason, **common)
+        tips = details.suggestions(candidates, state.observed, state.asked) if evidence else []
+        return Response(phase="uncertain" if evidence else "unknown", reason=reason, tips=tips, **common)

@@ -11,8 +11,8 @@ GROUPS = [
     "白鹡鸰 灰鹡鸰 黄鹡鸰 黄头鹡鸰", "家燕 金腰燕 崖沙燕", "灰椋鸟 丝光椋鸟 八哥 乌鸫",
     "小嘴乌鸦 大嘴乌鸦 秃鼻乌鸦 达乌里寒鸦",
 ]
-PARTS = {"beak": "嘴", "belly": "肚子", "wing": "翅膀", "tail": "尾巴",
-         "head": "头部", "back": "背部", "neck": "脖子", "breast": "胸部"}
+from .evidence import PARTS as LABELS
+PARTS = {k: LABELS[k] for k in ("beak","belly","wing","tail","head","back","neck","breast")}
 
 
 def difference(ranked, state):

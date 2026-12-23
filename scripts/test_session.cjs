@@ -1,0 +1,106 @@
+// Run against a local offline test server with Playwright and Edge installed.
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+(async () => {
+ const browser = await chromium.launch({channel:"msedge",headless:true});
+ try {
+  for (const width of [390,1280]) {
+   const ctx = await browser.newContext({viewport:{width,height:800},hasTouch:width<500});
+   const p = await ctx.newPage();
+   const errors = [];
+   p.on("pageerror",e=>errors.push(e.message));
+   p.setDefaultTimeout(4500);
+   const url = process.env.TEST_URL || "http://127.0.0.1:8054";
+   await p.goto(url);
+   const click = label => p.getByRole("button",{name:label,exact:true}).click();
+   await click("黑白相间");
+   await p.waitForSelector("#facts button");
+   const cards = () => p.locator("#results-cards").innerText();
+   const before = await cards();
+   assert(before.length);
+   await click("没看清");
+   await p.waitForFunction(()=>revision===2 && !busy);
+   await click("↶ 回退");
+   await p.waitForFunction(()=>revision===3 && !busy);
+   assert.equal(await cards(),before);
+   await p.reload();
+   await click("恢复最新会话");
+   await p.waitForSelector("#facts button");
+   assert.equal(await cards(),before);
+   await p.fill("#input","看错了，其实是黄色");
+   await p.click("#send-btn");
+   await p.waitForFunction(()=>revision===4 && !busy);
+   assert.deepEqual(await p.locator("#facts button").allTextContents(),["↶ 回退","黄 ×"]);
+   await click("↶ 回退");
+   await p.waitForFunction(()=>revision===5 && !busy);
+   assert.equal(await cards(),before);
+   const other = await ctx.newPage();
+   await other.goto(url);
+   await other.getByText("恢复最新会话").click();
+   await other.waitForSelector("#facts button");
+   await p.locator("#facts button").nth(1).click();
+   await p.waitForFunction(()=>revision===6 && !busy);
+   await other.fill("#input","麻雀大小");
+   await other.click("#send-btn");
+   await other.waitForSelector("#notice:has-text('其他页面')");
+   await other.getByText("恢复最新会话").click();
+   await other.waitForFunction(()=>revision===6 && !busy);
+   assert.equal(await other.inputValue("#input"),"麻雀大小");
+   await ctx.setOffline(true);
+   await p.fill("#input","在树上");
+   await p.click("#send-btn");
+   await p.waitForSelector("#notice button");
+   await ctx.setOffline(false);
+   await click("重试");
+   await p.waitForFunction(()=>revision===7 && !busy);
+   await p.route("**/chat", route => route.fulfill({
+     status:429, headers:{"Retry-After":"1"}, body:"{}"
+   }), {times:1});
+   await p.fill("#input","白色");
+   await p.click("#send-btn");
+   await p.waitForSelector("#notice:has-text('请求频繁')");
+   await p.waitForSelector("#notice:has-text('现在可以重试')");
+   assert.equal(await p.inputValue("#input"),"白色");
+   await p.reload();
+   await click("清除会话");
+   await p.waitForFunction(()=>!sessionId && !busy);
+   await other.click("#send-btn");
+   await other.waitForSelector("#notice:has-text('已过期')");
+   assert.equal(await other.inputValue("#input"),"麻雀大小");
+   await p.fill("#input","棕褐色，很小，在地上觅食");
+   await p.click("#send-btn");
+   await p.waitForFunction(()=>revision===1 && !busy);
+   const facts = await p.locator("#facts").innerText();
+   for (const label of ["棕","褐","体型偏小","地面活动","觅食"]) assert(facts.includes(label));
+   assert.match(await p.locator("#chat .bot").last().innerText(), /头部/);
+   await click("没看清");
+   await p.waitForFunction(()=>revision===2 && !busy);
+   assert.doesNotMatch(await p.locator("#chat .bot").last().innerText(), /头部|多大|出现在哪里/);
+   await click("对比前三名");
+   await p.waitForSelector("#atlas .matrix");
+   assert.equal(await p.locator(".matrix thead th").count(),4);
+   assert(await p.locator(".compare-body aside").count());
+   assert(await p.locator(".badge-yes").count());
+   assert(await p.locator(".badge-missing").count());
+   assert(await p.locator(".matrix").evaluate(el=>{
+     const first=el.querySelector("tbody th");
+     const x=first.getBoundingClientRect().x;
+     el.scrollLeft=200;
+     return Math.abs(first.getBoundingClientRect().x-x)<1;
+   }));
+   await p.locator(".matrix .result-photo").first().click();
+   await p.waitForSelector("#zoom[open]");
+   await p.keyboard.press("Escape");
+   await p.keyboard.press("Escape");
+   await click("更像第一张");
+   await p.waitForFunction(()=>revision===3 && !busy);
+   await click("撤销图片选择");
+   await p.waitForFunction(()=>revision===4 && !busy);
+   await click("↶ 回退");
+   await p.waitForFunction(()=>revision===5 && !busy);
+   assert.deepEqual(errors,[]);
+   console.log(width,"passed");
+   await ctx.close();
+  }
+ } finally {await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

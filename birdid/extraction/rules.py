@@ -33,12 +33,12 @@ _SIZE_RULES = [
 _BEHAVIOR_RULES = [
     ("树上", "树栖"), ("树枝", "树栖"), ("树干", "树栖"), ("攀", "攀爬"),
     ("啄木", "攀爬"), ("凿", "攀爬"), ("钻", "攀爬"), ("敲", "攀爬"),
-    ("地上", "地栖"), ("地面", "地栖"), ("草坪", "地栖"),
+    ("地上", "地栖"), ("地面", "地栖"), ("人造草面", "地栖"), ("跑道", "地栖"), ("草坪", "地栖"),
     ("水里", "水栖"), ("水面", "水栖"), ("游泳", "水栖"), ("潜水", "潜泳"),
     ("飞", "飞行"), ("空中", "飞行"), ("盘旋", "飞行"),
     ("叫", "鸣叫"), ("鸣", "鸣叫"), ("唱", "鸣叫"),
     ("一群", "集群"), ("群", "集群"), ("成群", "集群"),
-    ("觅食", "觅食"), ("吃", "觅食"),
+    ("觅食", "觅食"), ("找吃的", "觅食"), ("啄东西", "觅食"), ("吃", "觅食"),
     ("站", "站立"),
 ]
 
@@ -46,7 +46,7 @@ _HABITAT_RULES = [
     ("灌木间", "灌丛"), ("树上", "树林"), ("树", "树林"), ("林", "树林"), ("灌丛", "灌丛"), ("灌木", "灌丛"),
     ("草坪", "草坪"), ("草地", "草坪"),
     ("湖", "水域"), ("水", "水域"), ("河", "水域"), ("塘", "水域"), ("溪", "水域"),
-    ("湿地", "湿地"), ("芦苇", "湿地"),
+    ("湿地", "湿地"), ("浅滩", "湿地"), ("芦苇", "湿地"),
     ("楼", "建筑"), ("屋顶", "建筑"), ("建筑", "建筑"), ("屋檐", "建筑"),
     ("空中", "空中"), ("天上", "空中"), ("飞", "空中"),
 ]
@@ -82,6 +82,32 @@ def _extract_multi(text: str, rules) -> list[str]:
     return found
 
 
+def approximate_size(text):
+    # Avoid interpreting a tiny bill, eye or patch as a small bird.
+    if re.search(r"(?:嘴|头|眼睛?|翅膀|尾巴|斑点|脚|声音|叫声)(?:也|都|看起来)?(?:很小|小小的)", text):
+        return False
+    return bool(re.search(
+        r"(?:^|[，,。；、 ]|体型|个头|身形|鸟|它|看起来|一只)(?:很小|小小的)(?=$|[，,。！；、 ]|一只|的?鸟|在)"
+        r"|小鸟(?!大小)", text))
+
+
+def supplement(text, features):
+    """Fill missing fields without replacing model-provided descriptions."""
+    features = dict(features or {})
+    fallback = extract(text)
+    for key in ("size", "colors", "habitat", "behavior"):
+        if key in fallback and not features.get(key):
+            features[key] = fallback[key]
+    if features.get("behavior"):
+        features["behavior"] = list(features["behavior"])
+    for action in fallback.get("behavior", []):
+        if action in ("地栖", "树栖", "水栖", "觅食") and action not in features["behavior"]:
+            features["behavior"].append(action)
+    if fallback.get("size") == "偏小" and features.get("size") in ("微型", "小型"):
+        features["size"] = "偏小"
+    return features
+
+
 def extract(text: str) -> dict:
     """Extract observed features from free text into ontology vocabulary."""
     text, _ = split_location(text)
@@ -102,6 +128,8 @@ def extract(text: str) -> dict:
     size = _extract_single(text, _SIZE_RULES) or next((v for v in ontology.SIZES if v in text), None)
     if size:
         observed["size"] = size
+    elif approximate_size(text):
+        observed["size"] = "偏小"
 
     behaviors = _extract_multi(text, _BEHAVIOR_RULES)
     for label in ontology.BEHAVIORS:
@@ -144,7 +172,7 @@ MARKS = [
 
 PARTS = {"肚子": "belly", "腹部": "belly", "嘴巴": "beak", "嘴": "beak",
          "翅膀": "wing", "头部": "head", "尾巴": "tail", "背部": "back",
-         "胸部": "breast", "腿": "leg", "脖子": "neck", "头顶": "head"}
+         "胸部": "breast", "腿": "leg", "脖子": "neck", "颈部": "neck", "喉部": "throat", "头顶": "head"}
 _PART = "|".join(PARTS)
 _COLOR = "[" + "".join(ontology.COLORS) + "]"
 
@@ -168,6 +196,17 @@ def part_colors(text):
     for color, part in re.findall(f"({_COLOR}{{1,2}})色?的?大?({pattern})", text):
         save(part, color)
     return result
+
+
+def replacement_colors(text):
+    """Recognize an unambiguous whole-bird color correction, never a body part."""
+    match = re.fullmatch(
+        rf"(?:我)?(?:刚才|之前)?(?:我)?(?:看错了?|说错了?|更正一下|更正|改成)"
+        rf"[，,。！!：: ]*(?:其实|实际上|应该|正确的)?(?:它|整体|颜色)?(?:是|为|改成)?"
+        rf"({_COLOR}{{1,2}}色?(?:(?:和|、|与){_COLOR}{{1,2}}色?)?)(?:相间)?的?[。！! ]*",
+        text.strip(),
+    )
+    return _extract_colors(match[1]) if match else None
 
 
 def correct(text, observed):

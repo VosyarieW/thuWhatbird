@@ -88,7 +88,7 @@ function enlarge(img) {
   zoom.showModal();
 }
 
-async function compareResults(top) {
+async function legacyCompareResults(top) {
   atlas.innerHTML='<header><strong>候选对比</strong><button>关闭 ×</button></header><article>正在加载图鉴…</article>';
   atlas.querySelector('button').onclick=()=>atlas.close();
   const body=atlas.querySelector('article');
@@ -104,4 +104,35 @@ async function compareResults(top) {
         escapeHtml(v):'<mark>'+escapeHtml(v)+'</mark>').join('、')||'暂无记录'));
     }).join('')+'<p>绿色表示并非所有候选都具备该项记录。点击照片可放大。</p>';
   body.querySelectorAll('.result-photo').forEach(b=>b.onclick=()=>enlarge(b.querySelector('img')));
+}
+
+function compareResults(top, tips = []) {
+  if (!top.every(c => c.evidence?.length)) return legacyCompareResults(top);
+  const e = escapeHtml;
+  const rows = new Map();
+  top.forEach((c, i) => c.evidence.forEach(item => {
+    if (!rows.has(item.label)) rows.set(item.label, {seen:item.observed, cells:[]});
+    rows.get(item.label).cells[i] = item;
+  }));
+  const kinds = {"相符":"yes","部分相符":"some","矛盾":"no","未观察":"missing","资料不足":"unknown"};
+  const profiles = [...rows].sort((a,b)=>Number(!!b[1].seen)-Number(!!a[1].seen));
+  const table = profiles.map(([label, row]) => {
+    const cells = top.map((c,i) => {
+      const item = row.cells[i], status = item?.status || "资料不足";
+      return '<td><span class="badge-'+kinds[status]+'">'+e(status)+'</span><br>'+
+        e(item?.reference || '图鉴未记录')+'</td>';
+    });
+    return '<tr><th scope="row">'+e(label)+'<small>'+e(row.seen || '待观察')+'</small></th>'+cells.join('')+'</tr>';
+  }).join('');
+  atlas.innerHTML = '<header><strong>候选对比</strong><button>关闭 ×</button></header><article class="compare-body">'+
+    (tips.length ? '<aside><b>下次重点观察</b><ol>'+tips.map(t=>'<li>'+e(t)+'</li>').join('')+'</ol></aside>' : '')+
+    '<p>相对匹配分数仅用于候选排序，不代表真实识别概率。点击照片可放大。</p>'+
+    '<div class="matrix" tabindex="0" aria-label="候选特征对照"><table><thead><tr><th>特征<small>你的观察</small></th>'+
+    top.map(c=>'<th scope="col">'+resultPhoto(c)+e(c.name_cn)+'<small>相对匹配 '+Math.round(c.probability*100)+'%</small></th>').join('')+
+    '</tr></thead><tbody>'+table+'<tr><th scope="row">匹配理由</th>'+
+    top.map(c=>'<td>'+e(c.reasons.join('、')||'暂无说明')+'</td>').join('')+
+    '</tr></tbody></table></div><p>未观察表示你还没提供这项线索。资料不足表示图鉴或当前线索不足以判断。矛盾表示与图鉴所列特征不一致。</p></article>';
+  atlas.querySelector('header button').onclick=()=>atlas.close();
+  atlas.querySelectorAll('.result-photo').forEach(b=>b.onclick=()=>enlarge(b.querySelector('img')));
+  atlas.showModal();
 }

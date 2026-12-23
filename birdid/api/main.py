@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from copy import deepcopy
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -30,6 +31,7 @@ from .schemas import (
     SessionResponse,
 )
 from .store import SessionStore
+from ..dialogue.evidence import NAMES as PART_NAMES, explain, chinese, ACTIVITY
 
 # Load .env before reading local limits. One budget covers both model stages.
 load_env()
@@ -127,27 +129,113 @@ def get_session(session_id: str):
         raise HTTPException(404, "会话不存在或已过期")
     return SessionDetail(
         session_id=session_id,
+        revision=data["revision"],
+        can_undo=bool(data.get("undo")),
+        latest=data.get("latest"),
         turn=data.get("turn", 0),
         history=data.get("history", []),
     )
 
 
+def _checked(sid, revision):
+    data = STORE.get(sid)
+    if data is None:
+        raise HTTPException(404, "会话已过期或被清除")
+    if revision is not None and revision != data["revision"]:
+        raise HTTPException(409, "会话已更新，请同步")
+    return data
+
+
+@app.delete("/session/{session_id}")
+def clear(session_id: str, revision: int):
+    _checked(session_id, revision)
+    if not STORE.delete(session_id, revision):
+        raise HTTPException(409, "会话已更新，请同步")
+    return {"cleared": True}
+
+
+@app.post("/session/{session_id}/undo", response_model=SessionDetail)
+def undo(session_id: str, revision: int):
+    data = _checked(session_id, revision)
+    stack = data.get("undo", [])
+    if not stack:
+        raise HTTPException(400, "没有可回退的记录")
+    previous = stack.pop()
+    previous["history"] = data["history"][:-1]
+    previous["undo"] = stack
+    if previous.get("latest"):
+        previous["latest"]["revision"] = revision + 1
+    if not STORE.set(session_id, previous, revision):
+        raise HTTPException(409, "会话已更新，请同步")
+    return get_session(session_id)
+
+
+def _choices(resp):
+    if not resp.question:
+        return []
+    if resp.question_dim == "size":
+        options = ["比麻雀还小", "麻雀大小", "鸽子大小", "乌鸦大小"]
+    elif resp.question_dim.startswith("part:"):
+        options = ["黑色", "白色", "灰色", "黄色", "红色", "褐色"]
+    else:
+        options = resp.question.split("（")[-1].rstrip("）").split(" / ")
+    return ["没看清"] + list(dict.fromkeys(x for x in options if x != "没看清"))
+
+
+def _observations(state):
+    for key, value in state.observed.items():
+        if isinstance(value, dict):
+            for part, color in value.items():
+                yield f"{key}:{part}", PART_NAMES.get(part, "局部") + str(color)
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                labels = ACTIVITY
+                yield f"{key}:{i}", labels.get(item, str(item)) if key == "behavior" else chinese(item)
+        else:
+            yield key, "体型偏小" if key == "size" and value == "偏小" else str(value)
+    for i, place in enumerate(state.places):
+        yield f"places:{i}", place
+
+
+def _remove(state, token):
+    labels = dict(_observations(state))
+    if token not in labels:
+        raise HTTPException(400, "这条观察已不存在")
+    key, _, index = token.partition(":")
+    if key == "places":
+        state.places.pop(int(index))
+    else:
+        value = state.observed[key]
+        if isinstance(value, list):
+            value.pop(int(index))
+        elif isinstance(value, dict):
+            value.pop(index)
+        if not index or not value:
+            del state.observed[key]
+        state.asked.discard(key)
+    state.context_start = len(state.history) + 1
+    return "移除观察：" + labels[token]
+
+
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest, request: Request):
     _check_limit(IP_LIMIT, request.client.host if request.client else "unknown")
-    data = STORE.get(req.session_id)
-    if data is None:
-        raise HTTPException(404, "会话不存在或已过期")
+    data = _checked(req.session_id, req.revision)
     _check_limit(SESSION_LIMIT, req.session_id)
+    stack = data.pop("undo", [])
+    snapshot = deepcopy({k: v for k, v in data.items() if k not in ("history", "revision")})
     state = State.from_dict(data)
-
     engine = _make_engine(state=state)
-    resp = engine.respond(req.message)
-
-    engine.state.record_turn(req.message, resp.message)
-    if not STORE.set(req.session_id, engine.state.to_dict(), data["revision"]):
-        raise HTTPException(409, "会话已更新或过期，请重试")
-
+    if req.remove is not None:
+        if req.revision is None:
+            raise HTTPException(400, "请提供会话版本")
+        message = _remove(state, req.remove)
+        state.preference = {}
+        resp = engine.respond("")
+    else:
+        message = req.message
+        resp = engine.respond(message)
+    engine.state.record_turn(message, resp.message)
     candidates = [
         CandidateOut(
             id=c.species.id,
@@ -155,13 +243,18 @@ def chat(req: ChatRequest, request: Request):
             name_sci=c.species.name_sci,
             probability=c.probability,
             reasons=c.reasons,
+            evidence=explain(c.species.features, engine.state.observed),
             protected=c.species.protected,
             iucn=c.species.iucn,
         )
         for c in resp.candidates
     ]
 
-    return ChatResponse(
+    result = ChatResponse(
+        revision=data["revision"] + 1,
+        choices=_choices(resp),
+        tips=resp.tips,
+        observations=dict(_observations(engine.state)),
         phase=resp.phase,
         message=resp.message,
         reason=resp.reason,
@@ -169,6 +262,11 @@ def chat(req: ChatRequest, request: Request):
         question=resp.question,
         confidence=resp.confidence,
     )
+    updated = engine.state.to_dict()
+    updated.update(latest=result.model_dump(), undo=stack[-19:] + [snapshot])
+    if not STORE.set(req.session_id, updated, data["revision"]):
+        raise HTTPException(409, "会话已更新或过期，请同步")
+    return result
 
 
 @app.get("/species", response_model=list[GuideEntry])
