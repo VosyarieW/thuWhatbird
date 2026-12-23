@@ -86,6 +86,7 @@ def extract(text: str) -> dict:
     """Extract observed features from free text into ontology vocabulary."""
     text, _ = split_location(text)
     text = text.replace("人造草坪", "人工球场").replace("人造草面", "人工球场")
+    text = text.replace("不停地", "不停").replace("不断地", "不断")
     observed: dict = {}
     marks = [label for pattern, label in MARKS if re.search(pattern, text)]
     if marks:

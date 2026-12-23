@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import math
 
-from . import ontology
+from . import ontology, fieldmarks
 from .species import Species
 
 # Likelihood floors so a single mismatch never wipes a candidate out (a user
@@ -36,9 +36,9 @@ def _season_factor(species: Species, season: str | None) -> float:
     return 1.0
 
 
-def log_prior(species: Species, season: str | None) -> float:
+def log_prior(species: Species, season: str | None, strength=1.0) -> float:
     weight = ontology.COMMONNESS_WEIGHT.get(species.commonness, 0.3)
-    return math.log(max(weight, 1e-3)) + math.log(_season_factor(species, season))
+    return strength * math.log(max(weight, 1e-3)) + math.log(_season_factor(species, season))
 
 
 def _jaccard(species_vals: list[str], user_vals: list[str]) -> float:
@@ -201,8 +201,11 @@ def posterior(
     """Return [(species, probability)] sorted by probability, summing to 1."""
     if not species_list:
         return []
+    # Strong localized evidence can outweigh encounter frequency, never the season.
+    strength = 0.45 if observed.get("cues") else 1.0
     logits = [
-        log_prior(s, season) + log_likelihood(s, observed) + (log_adjustments or {}).get(s.id, 0.0)
+        log_prior(s, season, strength) + log_likelihood(s, observed)
+        + fieldmarks.score(s, observed) + (log_adjustments or {}).get(s.id, 0.0)
         for s in species_list
     ]
     probs = _softmax(logits, temperature)

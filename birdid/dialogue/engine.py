@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
-from ..domain import bayes, question
+from ..domain import bayes, question, fieldmarks
 from ..domain.species import Species
 from .reranker import Reranker, format_observed, fuse
 from .state import State, observation_date
@@ -24,7 +24,7 @@ class Candidate:
 Phase = Literal["followup", "identified", "uncertain", "unknown"]
 SKIPS = {"没看清", "没有看清", "没看清楚", "没看到", "不知道", "我不知道", "不清楚",
          "记不清", "记不清了", "不记得", "不记得了", "没注意", "没特别注意", "不确定", "跳过"}
-EVIDENCE = ("size", "colors", "part_colors", "behavior", "habitat", "marks")
+EVIDENCE = ("cues", "size", "colors", "part_colors", "behavior", "habitat", "marks")
 
 
 @dataclass
@@ -50,7 +50,8 @@ class Response:
 
 
 def _reasons(species: Species, observed: dict) -> list[str]:
-    reasons = []
+    reasons = ["关键特征：" + key for key in observed.get("cues", [])
+               if fieldmarks.CUES[key].supports(species)]
     f = species.features
     if observed.get("colors") and f.colors:
         overlap = set(f.colors) & set(observed["colors"])
@@ -154,12 +155,16 @@ class Engine:
     def respond(self, text: str) -> Response:
         state = self.state
         photo = compare.feedback(text, state)
+        if state.pending_part == "尾下" and text.strip() in ("鲜红", "鲜红色"):
+            text = "红色"
         if state.pending_part and re.fullmatch("[黑白灰褐棕红橙黄绿蓝紫]{1,2}色?[的。]?", text.strip()):
             text = state.pending_part + text.strip()
         state.pending_part = ""
         text, places = campus.split_location(text)
         if places:
             state.places = places
+        original = text
+        text, positive, negative = fieldmarks.parse(text)
         text, corrected = rules.correct(text, state.observed)
         season, month = observation_date(text)
         if season:
@@ -171,7 +176,9 @@ class Engine:
         location_only = places and not re.sub(
             r"清华大学[-－]?|附近|那里|这里|那边|楼下|看到|看见|发现|一只|[在我了有的鸟旁边刚才，。 ]", "", clean)
         features = self.extractor.extract(text) if clean and not photo and not skipped and not location_only else {}
-        if corrected or any(word in text for word in ("看错了", "更正", "改成")):
+        if corrected or any(word in original for word in ("看错了", "更正", "改成")):
+            state.observed.pop("cues", None)
+            state.observed.pop("denied", None)
             state.preference = {}
             state.context_start = len(state.history) + 1
             if not corrected:
@@ -190,6 +197,7 @@ class Engine:
                     state.observed["behavior"] = actions
                 else:
                     state.observed.pop("behavior", None)
+        fieldmarks.update(state.observed, positive, negative)
         state.update(features)
 
         ranked = self._rank()
@@ -233,7 +241,8 @@ class Engine:
         marks = state.observed.get("marks", [])
         supported = all(any(bayes._mark_similarity(m, ref) >= 0.5
                             for ref in top[0].features.marks) for m in marks)
-        if (evidence and not photo and supported and not skipped
+        supported = supported and fieldmarks.supported(top[0], state.observed)
+        if (evidence and not photo and not negative and supported and not skipped
                 and confidence >= self.confidence_threshold and confidence - second >= self.min_margin):
             # A photo must never be the deciding evidence. New field observations
             # can still settle the ID if the unassisted ranking independently agrees.
@@ -249,11 +258,14 @@ class Engine:
                 self.species_list, state.observed, state.asked, season=state.season, ranked=ranked
             )
             qtext = question.build_question(dim, ranked)
-            if (state.places and "habitat" not in state.observed
+            if (state.places and "水栖" not in state.observed.get("behavior", [])
+                    and "habitat" not in state.observed
                     and "habitat" not in state.asked and not skipped):
                 dim, qtext = "habitat", campus.ask(state.places)
-            elif evidence and not skipped and (photo or not qtext):
-                pair_dim, pair_text = compare.difference(ranked, state)
+            elif evidence and not skipped:
+                pair_dim, pair_text = fieldmarks.detail(ranked, state)
+                if not pair_text and (photo or not qtext):
+                    pair_dim, pair_text = compare.difference(ranked, state)
                 if pair_text:
                     dim, qtext = pair_dim, pair_text
             if (not qtext and evidence and not skipped and state.history
