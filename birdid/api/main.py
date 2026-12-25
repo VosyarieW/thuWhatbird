@@ -10,6 +10,8 @@ from copy import deepcopy
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
+from .. import annual
 from fastapi.staticfiles import StaticFiles
 
 from .. import __version__
@@ -115,6 +117,31 @@ def _check_limit(limit, key):
     wait = limit.retry_after(key)
     if wait:
         raise HTTPException(429, "请求过于频繁，请稍后再试", headers={"Retry-After": str(wait)})
+
+
+REPORT_LIMIT = WindowLimit(12)
+REPORT_NAMES = annual.catalog([_guide_entry(b) for b in SPECIES])
+
+
+@app.post("/annual/import")
+async def annual_import(request: Request):
+    from fastapi.responses import JSONResponse
+
+    _check_limit(REPORT_LIMIT, request.client.host if request.client else "unknown")
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > annual.MAX_BYTES:
+            raise HTTPException(413, "文件不能超过 5 MB。")
+        data.extend(chunk)
+    try:
+        result = await run_in_threadpool(annual.analyze, bytes(data), REPORT_NAMES)
+    except (UnicodeError, ValueError) as exc:
+        if type(exc) is ValueError and str(exc).startswith(("工作表", "最多", "前 10", "暂不")):
+            raise HTTPException(422, str(exc)) from None
+        raise HTTPException(422, "无法解析文件，请检查日期、编码或另存为 CSV。") from None
+    except Exception:
+        raise HTTPException(422, "文件损坏或格式不支持，请使用未加密的 XLS 或 CSV。") from None
+    return JSONResponse(result, headers={"Cache-Control": "no-store"})
 
 
 @app.post("/session/new", response_model=SessionResponse)

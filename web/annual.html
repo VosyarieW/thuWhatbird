@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的校园观鸟年报 · THUWhatBird</title>
+<link rel="stylesheet" href="annual.css">
+<script defer src="annual.js"></script>
+</head>
+<body>
+<header><a href="./">← THUWhatBird</a><span>清华园　/　观鸟手记</span></header>
+<main>
+<section id="intro">
+<div class="welcome"><small>TSINGHUA　/　BIRD JOURNAL</small>
+<h1>在清华园，<br>与飞鸟相遇的一年</h1>
+<p>把你的观鸟清单，变成一份校园四季手记。</p></div>
+<div class="paper"><h2>导入个人观鸟明细</h2>
+<p>每行一种鸟，至少包含日期、地点、鸟名或学名。可选数量和清单编号。支持 CSV 及 Excel 97–2003 XLS 首张工作表，限 5 MB、3 万行。</p>
+<p>文件将发送至当前服务，仅在内存中解析，不入库、不调用模型。请先去除姓名、联系方式、坐标等无关列。</p>
+<div class="actions"><label class="button">选择文件<input id="file" type="file" accept=".csv,.xls"></label>
+<button id="demo">体验示例</button><a download href="annual-sample.csv">下载示例 CSV</a></div></div>
+</section>
+<p role="status" id="status"></p>
+<section id="controls" hidden>
+<div class="actions"><label>观鸟年份 <select id="years"></select></label><button id="print">打印 / 保存 PDF</button><button id="clear">清空并重新导入</button></div>
+<p id="summary"></p><details id="check"><summary id="checkTitle"></summary><div id="places"></div></details>
+</section>
+<article id="report" hidden></article>
+<footer>THUWhatBird · 北京清华大学校园　<a href="credits.html" target="_blank" rel="noopener">图片署名与许可</a></footer>
+</main></body></html>

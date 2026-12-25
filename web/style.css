@@ -219,3 +219,6 @@ body {
 .photo-vote { background: #e4f4ef; color: #155343; padding: 7px 10px; border-radius: 9px;
   border: 0; cursor: pointer; font-size: 13px; }
 .photo-vote:hover, .photo-vote:focus-visible { background: #c8e9de; }
+
+.sidebar .nav .annual-link { display:flex;align-items:center;text-decoration:none;color:var(--accent);padding:9px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px;white-space:nowrap }
+@media(max-width:680px){.sidebar .nav .annual-link,.sidebar .nav-item{padding:6px;font-size:13px}}
