@@ -21,10 +21,18 @@
 <button id="demo">体验示例</button><a download href="annual-sample.csv">下载示例 CSV</a></div></div>
 </section>
 <p role="status" id="status"></p>
-<section id="controls" hidden>
+<div id="reader" hidden>
+<nav aria-label="年报章节" id="progress"></nav>
+<div class="bar"><a href="./">← 清华园</a><span id="edition"></span><button id="settings">年份与数据</button></div>
+<article id="report" aria-label="我的年度报告"></article>
+<div class="bar"><button id="prev" aria-label="上一页">←</button><span id="page" aria-live="polite"></span><button id="next">下一页 →</button></div>
+</div>
+<dialog id="controls" aria-label="年份与数据">
+<button id="close">返回年报 ×</button>
 <div class="actions"><label>观鸟年份 <select id="years"></select></label><button id="print">打印 / 保存 PDF</button><button id="clear">清空并重新导入</button></div>
-<p id="summary"></p><details id="check"><summary id="checkTitle"></summary><div id="places"></div></details>
-</section>
-<article id="report" hidden></article>
+<p id="warning" role="status"></p><p id="summary"></p><details id="check"><summary id="checkTitle"></summary><div id="places"></div></details>
+<p>同日同地点按清单编号区分，无编号用时间，再缺失则合为一次。同一清单同一鸟种保留首行。常见鸟和地点按记录天数排序，同天数按首次记录排序。</p>
+<a href="credits.html" target="_blank" rel="noopener">图片署名与许可</a>
+</dialog>
 <footer>THUWhatBird · 北京清华大学校园　<a href="credits.html" target="_blank" rel="noopener">图片署名与许可</a></footer>
 </main></body></html>

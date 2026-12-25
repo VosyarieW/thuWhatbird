@@ -19,10 +19,18 @@ function draw() {
     .sort((a,b) => a[0].localeCompare(b[0]));
   const report = el("report");
   report.replaceChildren();
-  report.hidden = !rows.length;
+  el("reader").hidden = !rows.length;
+  document.body.classList.toggle("reading", !!rows.length);
+  el("close").disabled = !rows.length;
+  el("status").hidden = !!rows.length;
+  el("edition").textContent = (sample ? "示例 · " : "") + year + " 观鸟手记";
+  el("settings").textContent = el("places").querySelector("input:not(:checked)") ? "核对地点 · 年份" : "年份与数据";
   el("print").disabled = !rows.length;
-  el("status").textContent = rows.length ? "" : "该年暂无可统计的校内明细，请核实待确认地点或切换年份。";
-  if (!rows.length) return;
+  el("warning").textContent = rows.length ? "" : "该年暂无可统计的校内明细，请核实待确认地点或切换年份。";
+  if (!rows.length) {
+    if (!el("controls").open) el("controls").showModal();
+    return;
+  }
   const species = frequency(rows,2), sites = frequency(rows,1);
   const days = new Set(rows.map(r=>r[0])), events = new Set(rows.map(r=>r[4]));
   const counts = rows.filter(r=>r[3]!=null);
@@ -39,28 +47,98 @@ function draw() {
   const names = id => escapeText(guide.get(id).name_cn);
   const photo = id => "images/"+encodeURIComponent(id)+".jpg";
   const credit = sample ? "模拟数据 · " : "";
-  report.innerHTML = `
-    <div class="hero"><img src="${photo(top.id)}" alt="${names(top.id)}">
-    <small>${credit}${year} / 清华园观鸟手记</small>
-    <h1>这一年，<br>遇见 ${species.length} 种鸟</h1>
-    <p>从 ${rows[0][0].slice(5)} 到 ${rows.at(-1)[0].slice(5)}，你有 ${days.size} 天留下了观鸟记录。</p>
-    <p>${names(top.id)} 出现在其中 ${species[0][1]} 天，是你最常记录的鸟之一。</p></div>
-    <div class="cards">${[[events.size,"份清单"],[rows.length,"条鸟种记录"],[sites.length,"个地点标签"],[counts.length?total:"—","只次 · 已填数量"]].map(([v,k])=>`<div><strong>${v}</strong>${k}</div>`).join("")}</div>
-    <section class="paper"><em>01　/　十二个月</em><h2>${busy} 月，记录最丰富</h2>
-      <p>每月分别统计不同鸟种，同一种鸟在当月只算一次。零表示没有导入记录。</p>
-      <div class="chart">${months.map((s,i)=>`<div>${s.size}<i class="${s.size===peak?"high":""}" style="height:${s.size/peak*103}px"></i>${i+1}月</div>`).join("")}</div>
-    </section>
-    <div class="pair"><section class="paper"><em>02　/　熟悉的身影</em><h2>常遇见的鸟</h2>
-      <ol>${species.slice(0,5).map(([id,n])=>`<li><img alt="" src="${photo(id)}"><b>${names(id)}</b>${n} 天</li>`).join("")}</ol></section>
-    <section class="paper"><em>03　/　校园足迹</em><h2>常去的观鸟地</h2>
-      ${sites.slice(0,5).map(([site,n])=>`<div class="rank"><b>${escapeText(site)}</b>${n} 天</div>`).join("")}
-      <p>地点及鸟种均按不同日期计数。相同天数按首次记录排序。</p></section></div>
-    <section class="paper"><em>04　/　年度名录</em><h2>今年第一次记录它们</h2>
-      <div class="list">${[...first].map(([id,d])=>`<div>${d.slice(5)}　${names(id)}</div>`).join("")}</div>
-      <p>${rows.length-counts.length} 条缺少明确数量，仅计入鸟种和清单。只次可能重复包含同一个体。</p>
-      <p>同日同地点按清单编号区分，无编号用时间，再缺失则合为一次。同一清单同一鸟种保留首行。</p>
-    </section>`;
+  const byDate = new Map();
+  for (const [d,,id] of rows) {
+    if (!byDate.has(d)) byDate.set(d,new Set());
+    byDate.get(d).add(id);
+  }
+  const [best, seen] = [...byDate].sort((a,b)=>b[1].size-a[1].size)[0];
+  const date = d => Number(d.slice(5,7))+" 月 "+Number(d.slice(8))+" 日";
+  const pictures = ids => ids.slice(0,4).map(id=>`<img src="${photo(id)}" alt="${names(id)}">`).join("");
+  const start = rows[0][0], debut = [...byDate.get(start)];
+  const local = rows.filter(r=>r[1]===sites[0][0]);
+  const localBirds = frequency(local,2);
+  const pages = [
+    ["序章", "hero", species.at(-1)[0], `
+      <h1>这一年，在清华园<br>遇见 <strong>${species.length}</strong> 种鸟</h1>
+      <p>${days.size} 天，你为飞鸟停下脚步。<br>${events.size} 份清单，留下 ${rows.length} 条鸟种记录。</p>
+      <small>滑动翻页　·　也可以用方向键</small>`],
+    ["初遇", "dawn", debut[0], `
+      <h1>${date(start)}<br>翻开第一份记录</h1>
+      <p>在${escapeText(rows[0][1])}，你记下了${names(debut[0])}。</p>
+      <p>这一天，${debut.length} 种鸟写进了你的年报。</p>`],
+    ["丰收的一天", "gold", [...seen].at(-1), `
+      <h1>一天遇见 <strong>${seen.size}</strong> 种鸟</h1>
+      <p>${date(best)}，是你记录鸟种最多的日子${[...byDate.values()].filter(v=>v.size===seen.size).length>1?"之一":""}。</p>
+      <div class="flock">${pictures([...seen])}</div>
+      <p>${[...seen].slice(0,4).map(names).join("、")}${seen.size>4?"……":""}</p>`],
+    ["十二个月", "season", [...months.find(m=>m.size===peak)][0], `
+      <h1>${busy.split("、").length===12?"每个月，鸟种数都一样":busy+" 月，鸟种最丰富"}</h1>
+      <p>单月最多记录 ${peak} 种鸟。每根柱子代表当月不同鸟种数。</p>
+      <div class="chart">${months.map((m,i)=>`<div>${m.size}<i class="${m.size===peak?"high":""}" style="--bar:${m.size/peak}"></i>${i+1}月</div>`).join("")}</div>
+      <small>0 表示当月没有导入的校内记录</small>`],
+    ["校园足迹", "trail", (localBirds.find(([id])=>id!==top.id) || localBirds[0])[0], `
+      <h1>在${escapeText(sites[0][0])}<br>留下 <strong>${sites[0][1]}</strong> 天记录</h1>
+      <p>走过 ${sites.length} 个地点，这里是你最常记录的地方之一。<br>仅在这里，就遇见了 ${localBirds.length} 种鸟。</p>
+      ${sites.slice(0,5).map(([site,n])=>`<div class="rank"><b>${escapeText(site)}</b>${n} 天</div>`).join("")}`],
+    ["熟悉的身影", "friend", top.id, `
+      <h1>${names(top.id)}，你好</h1>
+      <p>${days.size} 个观鸟日里，有 ${species[0][1]} 天见过它。</p>
+      <ol>${species.slice(0,5).map(([id,n])=>`<li><img alt="" src="${photo(id)}"><b>${names(id)}</b>${n} 天</li>`).join("")}</ol>`],
+    ["年度名录", "end", (species.find(([id])=>id!==top.id && !debut.includes(id) && !seen.has(id)) || species.at(-1))[0], `
+      <h1>把 ${species.length} 种相遇，留在 ${year}</h1>
+      <p>按年内首次记录排列 · 截至 ${date(rows.at(-1)[0])}</p>
+      <div class="list" tabindex="0" aria-label="年度鸟种名录">${[...first].map(([id,d])=>`<div>${d.slice(5)}　${names(id)}</div>`).join("")}</div>
+      <small>${counts.length?"累计 "+total+" 只次，可能包含重复个体。":""}${rows.length-counts.length} 条未填明确数量。</small>
+      <p>来年，清华园再见。</p><button id="save">保存 PDF</button>`]
+  ];
+  report.innerHTML = pages.map(([title,theme,id,content],i)=>`
+    <section class="slide ${theme}" hidden>
+      <img class="scene" src="${photo(id)}" alt="${names(id)}">
+      <div class="copy"><em>${credit}${year}　/　0${i+1}　${title}</em>${content}</div>
+      <span class="caption">图鉴　·　${names(id)}</span>
+    </section>`).join("");
+  el("progress").innerHTML = pages.map(([title],i)=>`<button aria-label="第 ${i+1} 页 ${title}" title="${title}"></button>`).join("");
+  [...el("progress").children].forEach((b,i)=>b.onclick=()=>turn(i));
+  el("save").onclick = ()=>window.print();
+  turn(0);
 }
+
+let current = 0;
+function turn(index) {
+  const slides = el("report").children;
+  if (index<0 || index>=slides.length) return;
+  current = index;
+  [...slides].forEach((slide,i)=>{
+    slide.hidden = i!==index;
+    el("progress").children[i].setAttribute("aria-current",String(i===index));
+  });
+  slides[index].scrollTop = 0;
+  el("prev").disabled = index===0;
+  el("next").textContent = index===slides.length-1 ? "重温 ↺" : "下一页 →";
+  el("page").textContent = `0${index+1}　/　0${slides.length}`;
+}
+el("next").onclick = ()=>turn((current+1)%el("report").children.length);
+el("prev").onclick = ()=>turn(current-1);
+el("settings").onclick = ()=>el("controls").showModal();
+el("close").onclick = ()=>el("controls").close();
+el("controls").oncancel = e=>{if(el("reader").hidden)e.preventDefault()};
+document.addEventListener("keydown",e=>{
+  if (el("reader").hidden || el("controls").open || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key==="ArrowRight") turn(current+1);
+  if (e.key==="ArrowLeft") turn(current-1);
+});
+let touch;
+el("report").addEventListener("touchstart",e=>{
+  touch = e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+el("report").addEventListener("touchend",e=>{
+  if (!touch) return;
+  const dx = touch.clientX-e.changedTouches[0].clientX;
+  const dy = touch.clientY-e.changedTouches[0].clientY;
+  touch = null;
+  if (Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.4) turn(current+Math.sign(dx));
+});
 
 function reset() {
   imported = null;
@@ -68,7 +146,10 @@ function reset() {
   el("report").replaceChildren();
   el("places").replaceChildren();
   el("years").replaceChildren();
-  el("report").hidden = el("controls").hidden = true;
+  el("controls").close();
+  document.body.classList.remove("reading");
+  el("reader").hidden = true;
+  el("status").hidden = false;
   el("intro").hidden = false;
   el("file").value = el("status").textContent = el("summary").textContent = "";
 }
@@ -105,7 +186,7 @@ async function load(file) {
       label.append(box,document.createTextNode(place));
       el("places").append(label);
     }
-    el("controls").hidden = false;
+
     el("intro").hidden = true;
     draw();
   } catch (err) {
@@ -119,4 +200,4 @@ el("file").onchange = e=>{if(e.target.files.length)load(e.target.files[0])};
 el("demo").onclick = ()=>load(null);
 el("years").onchange = draw;
 el("clear").onclick = reset;
-el("print").onclick = ()=>window.print();
+el("print").onclick = ()=>{el("controls").close();window.print()};
