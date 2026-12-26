@@ -16,8 +16,24 @@ h1{font-size:clamp(30px,5vw,58px);margin:24px 0}
 h2{margin:8px 0 14px;font-size:25px}
 p{margin:10px 0;font-size:15px}
 .paper,details{padding:clamp(18px,3vw,34px);border-radius:20px;background:#fffdf6;margin:16px 0}
-button,.button,select{position:relative;font:inherit;color:inherit;background:#e5efe5;padding:9px 18px;border:0;border-radius:24px;cursor:pointer}
-.button,#print{color:white;background:#14634e}
+button,.button,.button-link,select{position:relative;font:inherit;color:inherit;background:#e5efe5;padding:9px 18px;border:0;border-radius:24px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.button,#print,.primary{color:white;background:#14634e}
+.merge-opt{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;cursor:pointer}
+.journal-box{margin:14px 0;padding:14px;border-radius:16px;background:#fffdf6;border:1px solid #e2dfd1}
+.journal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.journal-head h3{margin:0;font-size:16px}
+.journal-ops{display:flex;gap:8px;flex-wrap:wrap}
+.journal-ops button{padding:5px 12px;font-size:13px}
+.journal-ops .danger{background:#fbe9e4;color:#98381d}
+.journal-list{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.journal-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:#f4f2e9;font-size:13px}
+.journal-meta{color:#4d6b62;min-width:118px}
+.journal-species{flex:1;min-width:120px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.journal-species select{padding:4px 10px;font-size:13px;background:#fff}
+.journal-tag{font-size:11px;padding:2px 7px;border-radius:10px;background:#e3efe9;color:#185a47}
+.journal-tag.tentative{background:#f7edd6;color:#8a5d17}
+.journal-del{padding:4px 10px;font-size:13px;background:#ede9db;color:#7a331d}
+.journal-del:hover{background:#f4d5ca}
 .button:focus-within{outline:3px solid #c79043}
 .button input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 .actions{margin:18px 0 0;gap:10px}

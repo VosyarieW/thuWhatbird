@@ -1,10 +1,24 @@
 const notice = document.getElementById("notice");
 const facts = document.getElementById("facts");
 const choices = document.getElementById("choices");
+const journalBadge = document.getElementById("journal-count");
 const storageKey = "thuwhatbird.session:" + API_BASE;
 const welcome = chatEl.innerHTML;
 let revision = 0, busy = false, pending = false, blockedUntil = 0;
 let firstMessage = "";
+
+function updateJournalBadge() {
+  if (!journalBadge || !window.BirdJournal) return;
+  const n = window.BirdJournal.count();
+  journalBadge.textContent = String(n);
+  journalBadge.hidden = n === 0;
+}
+
+function syncJournal(data) {
+  if (!sessionId || !window.BirdJournal) return;
+  window.BirdJournal.syncSession(sessionId, data);
+  updateJournalBadge();
+}
 
 function remember() {
   try {
@@ -72,6 +86,10 @@ function resetLocal() {
   resultsPanel.hidden = true;
   resultsCards.replaceChildren();
   controls(null, false);
+updateJournalBadge();
+window.addEventListener("storage", e => {
+  if (!e.key || e.key === window.BirdJournal?.STORAGE_KEY) updateJournalBadge();
+});
 }
 
 function restore(detail) {
@@ -84,6 +102,7 @@ function restore(detail) {
     appendMessage("bot", h.assistant);
   }
   updateResults(detail.latest || {});
+  syncJournal(detail.latest || {});
   controls(detail.latest, detail.can_undo);
   remember();
 }
@@ -141,6 +160,7 @@ async function run(action, text, remove) {
       input.placeholder = "描述你看到的鸟…";
       appendMessage("user", remove ? "移除观察：" + text : text);
       renderResponse(data);
+      syncJournal(data);
       controls(data, true);
     }
     if (notice.textContent === "处理中…") notice.replaceChildren();
@@ -169,6 +189,10 @@ resetBtn.onclick = () => {
   if (!sessionId || confirm("清除本次观察和对话，开始新会话？")) run("clear");
 };
 controls(null, false);
+updateJournalBadge();
+window.addEventListener("storage", e => {
+  if (!e.key || e.key === window.BirdJournal?.STORAGE_KEY) updateJournalBadge();
+});
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved?.sessionId) {

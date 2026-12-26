@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的校园观鸟年报 · THUWhatBird</title>
 <link rel="stylesheet" href="annual.css">
+<script defer src="journal.js"></script>
 <script defer src="annual.js"></script>
 </head>
 <body>
@@ -13,8 +14,12 @@
 <section id="intro">
 <div class="welcome"><small>TSINGHUA　/　BIRD JOURNAL</small>
 <h1>在清华园，<br>与飞鸟相遇的一年</h1>
-<p>把你的观鸟清单，变成一份校园四季手记。</p></div>
-<div class="paper"><h2>导入个人观鸟明细</h2>
+<p>每次对话识鸟都会自动记入本机，点开即可生成你的校园四季手记，无需手动上传文件。</p></div>
+<div class="paper" id="auto-card"><h2>自动识鸟记录</h2>
+<p id="auto-desc">在识别页与智能体完成识鸟对话后，结果会自动保存在当前浏览器中（同一场对话自动去重更新）。下次点开年度报告将直接展示，无需上传文件。</p>
+<div class="actions"><button id="auto-open" class="primary" hidden>生成我的识鸟年报</button>
+<a class="button-link" href="./">去识鸟 →</a></div></div>
+<div class="paper"><h2>或导入个人观鸟明细</h2>
 <p>每行一种鸟，至少包含日期、地点、鸟名或学名。可选数量和清单编号。支持 CSV 及 Excel 97–2003 XLS 首张工作表，限 5 MB、3 万行。</p>
 <p>文件将发送至当前服务，仅在内存中解析，不入库、不调用模型。请先去除姓名、联系方式、坐标等无关列。</p>
 <div class="actions"><label class="button">选择文件<input id="file" type="file" accept=".csv,.xls"></label>
@@ -29,8 +34,14 @@
 </div>
 <dialog id="controls" aria-label="年份与数据">
 <button id="close">返回年报 ×</button>
-<div class="actions"><label>观鸟年份 <select id="years"></select></label><button id="print">打印 / 保存 PDF</button><button id="clear">清空并重新导入</button></div>
+<div class="actions"><label>观鸟年份 <select id="years"></select></label><button id="print">打印 / 保存 PDF</button><button id="clear">切换数据 / 重新导入</button></div>
+<label id="merge-wrap" class="merge-opt" hidden><input id="merge-journal" type="checkbox"> 同时合并本机自动识鸟记录（<span id="merge-count">0</span> 条）</label>
 <p id="warning" role="status"></p><p id="summary"></p><details id="check"><summary id="checkTitle"></summary><div id="places"></div></details>
+<section id="journal-box" class="journal-box" hidden>
+<div class="journal-head"><h3 id="journal-title">我的自动识鸟记录</h3>
+<div class="journal-ops"><button id="export-csv" type="button">导出 CSV</button><button id="wipe-journal" type="button" class="danger">清空全部</button></div></div>
+<div id="journal-list" class="journal-list"></div>
+</section>
 <p>同日同地点按清单编号区分，无编号用时间，再缺失则合为一次。同一清单同一鸟种保留首行。常见鸟和地点按记录天数排序，同天数按首次记录排序。</p>
 <a href="credits.html" target="_blank" rel="noopener">图片署名与许可</a>
 </dialog>

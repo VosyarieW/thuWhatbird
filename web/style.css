@@ -220,5 +220,6 @@ body {
   border: 0; cursor: pointer; font-size: 13px; }
 .photo-vote:hover, .photo-vote:focus-visible { background: #c8e9de; }
 
-.sidebar .nav .annual-link { display:flex;align-items:center;text-decoration:none;color:var(--accent);padding:9px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px;white-space:nowrap }
+.sidebar .nav .annual-link { display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--accent);padding:9px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px;white-space:nowrap }
+.journal-badge { display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;line-height:1 }
 @media(max-width:680px){.sidebar .nav .annual-link,.sidebar .nav-item{padding:6px;font-size:13px}}

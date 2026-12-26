@@ -12,7 +12,7 @@
     <nav class="nav">
       <button class="nav-item active" data-view="identify">🔍 识别</button>
       <button class="nav-item" data-view="guide">📖 图鉴</button>
-      <a class="annual-link" href="annual.html" target="_blank" rel="noopener">年度报告 ↗</a>
+      <a class="annual-link" href="annual.html" target="_blank" rel="noopener">年度报告 <span id="journal-count" class="journal-badge" hidden></span>↗</a>
     </nav>
     <a href="credits.html" target="_blank" rel="noopener" style="color:inherit;font-size:13px;text-align:center">照片署名与许可 ↗</a>
     <button id="reset-btn" class="ghost-btn" title="开始新的识别">新会话</button>
@@ -87,6 +87,7 @@
   <dialog id="atlas" aria-label="鸟类图册"></dialog>
   <dialog id="zoom" aria-label="查看大图"></dialog>
   <script src="gallery.js"></script>
+  <script src="journal.js"></script>
   <script src="app.js"></script>
   <script src="session.js"></script>
 </body>
