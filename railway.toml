@@ -1,0 +1,13 @@
+"$schema" = "https://railway.com/railway.schema.json"
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# 应用自带 /health 端点（返回 2xx），Railway 用它判定部署是否健康
+healthcheckPath = "/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+# 注意：若挂载了持久卷（存 SQLite），卷会把副本数钉在 1，不要设 numReplicas > 1

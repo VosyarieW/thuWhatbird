@@ -1,0 +1,64 @@
+# THUWhatBird 生产部署（路线 A：香港服务器 + 域名 + Caddy 自动 HTTPS）
+#
+# 使用步骤（详见 docs/DEPLOY.md）：
+#   1) cp .env.production.example .env  并填写 BIRDID_DOMAIN、DEEPSEEK_API_KEY
+#   2) docker compose up -d --build
+#
+# 首次启动前请确认：域名已解析到本机公网 IP，且 80/443 端口已在安全组/防火墙放行。
+
+services:
+  birdid:
+    build: .
+    restart: unless-stopped
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      # 会话库存到持久卷，容器重启不丢数据
+      BIRDID_DB: /data/sessions.sqlite3
+      # 限流（60 秒滑动窗口，0 表示关闭该配额）。上线建议先调保守。
+      BIRDID_NEW_PER_MIN: ${BIRDID_NEW_PER_MIN:-12}
+      BIRDID_CHAT_PER_MIN: ${BIRDID_CHAT_PER_MIN:-60}
+      BIRDID_SESSION_PER_MIN: ${BIRDID_SESSION_PER_MIN:-15}
+      BIRDID_MODEL_PER_MIN: ${BIRDID_MODEL_PER_MIN:-120}
+    # 通过反代读取真实客户端 IP，供按 IP 限流使用
+    command:
+      - uvicorn
+      - birdid.api.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --proxy-headers
+      - --forwarded-allow-ips=*
+    volumes:
+      - birdid-data:/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      BIRDID_DOMAIN: ${BIRDID_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      birdid:
+        condition: service_healthy
+
+volumes:
+  birdid-data:
+  caddy-data:
+  caddy-config:
